@@ -467,8 +467,18 @@ public:
 	// The major civ whose start is the exact mirror spot of this one's (NO_PLAYER if none, or fair quests are off).
 	PlayerTypes GetMirrorMajor(PlayerTypes ePlayer);
 	void ReadTeamerMirrorTwins();
-	// TeamerBalance mode on a mirror map: every major civ's start has a twin on the exact mirror spot.
+	// TeamerBalance mode on a mirror map (ReadTeamerMirrorTwins): the starts pair up on mirror spots,
+	// each pair on two teams; the bigger team's extra players and one odd city-state may be unpaired.
 	bool IsTeamerMirrorMap();
+	// TeamerBalance mode with exactly two teams, each starting on its own half of the map.
+	bool IsTeamerHalvesSplit();
+	// The half of the map a plot is on: -1 west, 1 east, 0 on the mirror line (a turned map has none).
+	int GetTeamerPlotSide(const CvPlot* pPlot);
+	static int GetTeamerPlotSideOf(const CvPlot* pPlot, bool bRotated);
+	// The odd city-state of a mirror map (no twin): it counts as standing on the middle line.
+	bool IsTeamerUnpairedCityState(PlayerTypes ePlayer);
+	// Game start: tells every human which ticked rules this map turned off.
+	void TeamerMapNotice();
 	// The major civ on the mirror start (only on a TeamerBalance mirror map, else NO_PLAYER).
 	PlayerTypes GetMirrorStartTwin(PlayerTypes ePlayer);
 	// The plot on the exact left-right mirror spot (same row), NULL off the map.
@@ -840,6 +850,8 @@ protected:
 	std::vector<int> m_aiTeamerMirrorTwin;
 	bool m_bTeamerMirrorTwinsRead;
 	bool m_bTeamerRotated;	// the map is turned 180 degrees, not mirrored (read from the starts, not saved)
+	bool m_bTeamerMirrorMap;	// the starts make a mirror map (read from the starts, not saved)
+	bool m_bTeamerHalvesSplit;	// two teams, one per half (read from the starts, not saved)
 #endif
 #ifdef TEAMER_BALANCE_WONDER_BANS
 	// Not saved: rebuilt from the lobby options (which the save holds) on first use after reset/load.

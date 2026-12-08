@@ -868,11 +868,16 @@ void CvGame::setInitialItems(CvGameInitialItemsOverrides& kInitialItemOverrides)
 #ifdef TEAMER_BALANCE_MIRRORED_CITY_STATES
 	m_bTeamerMirrorTwinsRead = false;	// the map script has just set the starting plots
 	m_bTeamerRotated = false;
+	m_bTeamerMirrorMap = false;
+	m_bTeamerHalvesSplit = false;
 #endif
 	initFreeUnits(kInitialItemOverrides);
 
 #ifdef TEAMER_BALANCE_REVEAL_OWN_HALF
 	FairRevealOwnHalves();
+#endif
+#ifdef TEAMER_BALANCE_MIRRORED_CITY_STATES
+	TeamerMapNotice();
 #endif
 #ifdef TEAMER_BALANCE_START_ITEMS
 	TeamerStartItems();
@@ -1291,6 +1296,8 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_aiTeamerMirrorTwin.clear();
 	m_bTeamerMirrorTwinsRead = false;
 	m_bTeamerRotated = false;
+	m_bTeamerMirrorMap = false;
+	m_bTeamerHalvesSplit = false;
 #endif
 #ifdef TEAMER_BALANCE_WONDER_BANS
 	m_abFairWonderBanned.clear();
@@ -8111,17 +8118,16 @@ bool CvGame::IsFairWarBlocked(TeamTypes eTeamA, TeamTypes eTeamB)
 
 #ifdef TEAMER_BALANCE_REVEAL_OWN_HALF
 //	--------------------------------------------------------------------------------
-// TeamerBalance: with GAMEOPTION_REVEAL_OWN_HALF each civ starts knowing its half of the map, the
-// plots on its start's side of the vertical middle line (the two halves of a mirror map; the
-// plots right on the line count for both sides). Hex centres of odd rows sit half a plot to
-// the right, so positions are doubled to stay whole: centre2 = 2x + (y odd), middle = W - 1.
+// TeamerBalance: with GAMEOPTION_REVEAL_OWN_HALF each civ starts knowing its half of the map: the
+// plots on its start's side of the middle line, and the plots right on the line (GetTeamerPlotSide).
+// Only when the two teams start on different halves (IsTeamerHalvesSplit): otherwise a team spread
+// over both halves would see the whole map.
 void CvGame::FairRevealOwnHalves()
 {
-	if(!isTeamerOption(TEAMER_OPTION_REVEAL_OWN_HALF))
+	if(!isTeamerOption(TEAMER_OPTION_REVEAL_OWN_HALF) || !IsTeamerHalvesSplit())
 		return;
 
 	CvMap& kMap = GC.getMap();
-	const int iMiddle2 = kMap.getGridWidth() - 1;
 	const int iNumPlots = kMap.numPlots();
 
 	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
@@ -8131,24 +8137,16 @@ void CvGame::FairRevealOwnHalves()
 		if(pStart == NULL)
 			continue;
 
-		// A turned (180 degree) map splits its halves by column: west = 2x < W (= iMiddle2 + 1).
-		const bool bRotated = IsTeamerRotatedMap();
-		const int iStart2 = 2 * pStart->getX() + (pStart->getY() & 1);
-		if(!bRotated && iStart2 == iMiddle2)
+		const int iSide = GetTeamerPlotSide(pStart);
+		if(iSide == 0)
 			continue;	// a start right on the middle line has no half
-		const bool bLeft = bRotated ? (2 * pStart->getX() < iMiddle2 + 1) : (iStart2 < iMiddle2);
 		const TeamTypes eTeam = kPlayer.getTeam();
 
 		for(int iI = 0; iI < iNumPlots; iI++)
 		{
 			CvPlot* pPlot = kMap.plotByIndexUnchecked(iI);
-			const int iPlot2 = 2 * pPlot->getX() + (pPlot->getY() & 1);
-			bool bMine;
-			if(bRotated)
-				bMine = (bLeft == (2 * pPlot->getX() < iMiddle2 + 1));
-			else
-				bMine = bLeft ? (iPlot2 <= iMiddle2) : (iPlot2 >= iMiddle2);
-			if(bMine)
+			const int iPlotSide = GetTeamerPlotSide(pPlot);
+			if(iPlotSide == iSide || iPlotSide == 0)
 				pPlot->setRevealed(eTeam, true);
 		}
 	}
@@ -8162,7 +8160,7 @@ void CvGame::FairRevealOwnHalves()
 // are saved, so a loaded game finds the same pairs. NO_PLAYER when there is none or the option is off.
 PlayerTypes CvGame::GetMirrorTwin(PlayerTypes ePlayer)
 {
-	if(ePlayer < MAX_MAJOR_CIVS || ePlayer >= MAX_CIV_PLAYERS || !isTeamerOption(TEAMER_OPTION_MIRRORED_CS))
+	if(ePlayer < MAX_MAJOR_CIVS || ePlayer >= MAX_CIV_PLAYERS || !isTeamerOption(TEAMER_OPTION_MIRRORED_CS) || !IsTeamerMirrorMap())
 		return NO_PLAYER;
 
 	ReadTeamerMirrorTwins();
@@ -8174,7 +8172,7 @@ PlayerTypes CvGame::GetMirrorTwin(PlayerTypes ePlayer)
 // mirror maps place every start's twin on the other side). Used to give mirrored players the same quests.
 PlayerTypes CvGame::GetMirrorMajor(PlayerTypes ePlayer)
 {
-	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !isTeamerOption(TEAMER_OPTION_FAIR_CS_QUESTS) || !isTeamerOption(TEAMER_OPTION_MIRRORED_CS))
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !isTeamerOption(TEAMER_OPTION_FAIR_CS_QUESTS) || !isTeamerOption(TEAMER_OPTION_MIRRORED_CS) || !IsTeamerMirrorMap())
 		return NO_PLAYER;
 
 	ReadTeamerMirrorTwins();
@@ -8190,7 +8188,7 @@ void CvGame::ReadTeamerMirrorTwins()
 
 	// Two kinds of mirror map: mirrored left-right (same row, x1 + x2 + (y odd) = W - 1) or turned
 	// 180 degrees (Mirror Map: Pangaea "Rotated": x1 + x2 = W - 1, y1 + y2 = H - 1). Whichever pairs
-	// more majors' starting plots is the map's kind.
+	// more majors' starting plots (then more city-states') is the map's kind; a tie stays left-right.
 	const int iWidth = GC.getMap().getGridWidth();
 	const int iHeight = GC.getMap().getGridHeight();
 	int iBestPairs = -1;
@@ -8228,10 +8226,10 @@ void CvGame::ReadTeamerMirrorTwins()
 		}
 	}
 	int iPairs = 0;
-	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	for(int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 	{
 		if(m_aiTeamerMirrorTwin[iPlayer] != NO_PLAYER)
-			iPairs++;
+			iPairs += (iPlayer < MAX_MAJOR_CIVS) ? 1000 : 1;
 	}
 	if(iPairs > iBestPairs)
 	{
@@ -8243,6 +8241,173 @@ void CvGame::ReadTeamerMirrorTwins()
 	m_aiTeamerMirrorTwin = aiBest;
 	m_bTeamerRotated = bBestRotated;
 	m_bTeamerMirrorTwinsRead = true;
+
+	// Is it a mirror map? Every paired major's twin is on another team, there is at least one pair,
+	// the unpaired majors all start on one half (the bigger team's extra players: the KEK mirror maps
+	// leave the smaller team's spots empty), and every city-state but at most one has a twin (the odd
+	// one stands on the middle line, or near it on a turned map). With fewer than two city-states
+	// every major must be paired. On any other map the city-states don't pair up by chance.
+	int iPairedMajors = 0;
+	int iUnpairedMajors = 0;
+	int iUnpairedSide = 0;
+	int iCityStates = 0;
+	int iUnpairedCityStates = 0;
+	bool bMirror = true;
+	// Do the halves split the teams? Exactly two teams, all of a team's starts on one half, the other
+	// team on the other half.
+	TeamTypes aeTeam[2] = {NO_TEAM, NO_TEAM};
+	int aiSide[2] = {0, 0};
+	bool bHalves = true;
+	for(int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		CvPlot* pStart = kPlayer.isEverAlive() ? kPlayer.getStartingPlot() : NULL;
+		if(pStart == NULL)
+			continue;
+		const PlayerTypes eTwin = (PlayerTypes)m_aiTeamerMirrorTwin[iPlayer];
+		if(kPlayer.isMinorCiv())
+		{
+			iCityStates++;
+			if(eTwin == NO_PLAYER)
+				iUnpairedCityStates++;
+			continue;
+		}
+		if(iPlayer >= MAX_MAJOR_CIVS)
+			continue;
+
+		const int iSide = GetTeamerPlotSideOf(pStart, m_bTeamerRotated);
+		if(eTwin != NO_PLAYER)
+		{
+			iPairedMajors++;
+			if(GET_PLAYER(eTwin).getTeam() == kPlayer.getTeam())
+				bMirror = false;
+		}
+		else
+		{
+			iUnpairedMajors++;
+			if(iSide == 0 || (iUnpairedSide != 0 && iSide != iUnpairedSide))
+				bMirror = false;
+			iUnpairedSide = iSide;
+		}
+
+		const TeamTypes eTeam = kPlayer.getTeam();
+		int iSlot = -1;
+		for(int iI = 0; iI < 2; iI++)
+		{
+			if(aeTeam[iI] == eTeam || aeTeam[iI] == NO_TEAM)
+			{
+				iSlot = iI;
+				break;
+			}
+		}
+		if(iSlot < 0 || iSide == 0)
+		{
+			bHalves = false;	// a third team, or a start on the middle line
+			continue;
+		}
+		if(aeTeam[iSlot] == NO_TEAM)
+		{
+			aeTeam[iSlot] = eTeam;
+			aiSide[iSlot] = iSide;
+		}
+		else if(aiSide[iSlot] != iSide)
+			bHalves = false;	// a team on both halves
+	}
+	if(iPairedMajors < 2)
+		bMirror = false;
+	if(iCityStates >= 2 ? (iUnpairedCityStates > 1) : (iUnpairedMajors > 0))
+		bMirror = false;
+	if(aeTeam[1] == NO_TEAM || aiSide[0] == aiSide[1])
+		bHalves = false;
+	m_bTeamerMirrorMap = bMirror;
+	m_bTeamerHalvesSplit = bHalves;
+}
+
+//	--------------------------------------------------------------------------------
+// The half of the map a plot is on: -1 west, 1 east, 0 on the middle line. Hex centres of odd rows sit
+// half a plot to the east, so positions are doubled to stay whole: centre2 = 2x + (y odd), and the
+// mirror line is centre2 = W - 1. A turned (180 degree) map has no such line: its halves split by
+// column, west = 2x < W.
+int CvGame::GetTeamerPlotSideOf(const CvPlot* pPlot, bool bRotated)
+{
+	if(pPlot == NULL)
+		return 0;
+	const int iWidth = GC.getMap().getGridWidth();
+	if(bRotated)
+		return (2 * pPlot->getX() < iWidth) ? -1 : 1;
+	const int iTwice = 2 * pPlot->getX() + (pPlot->getY() & 1) - (iWidth - 1);
+	return (iTwice < 0) ? -1 : ((iTwice > 0) ? 1 : 0);
+}
+
+//	--------------------------------------------------------------------------------
+int CvGame::GetTeamerPlotSide(const CvPlot* pPlot)
+{
+	ReadTeamerMirrorTwins();
+	return GetTeamerPlotSideOf(pPlot, m_bTeamerRotated);
+}
+
+//	--------------------------------------------------------------------------------
+bool CvGame::IsTeamerHalvesSplit()
+{
+	if(!isTeamerOption(TEAMER_OPTION_MODE))
+		return false;
+	ReadTeamerMirrorTwins();
+	return m_bTeamerHalvesSplit;
+}
+
+//	--------------------------------------------------------------------------------
+bool CvGame::IsTeamerUnpairedCityState(PlayerTypes ePlayer)
+{
+	if(ePlayer < MAX_MAJOR_CIVS || ePlayer >= MAX_CIV_PLAYERS || !IsTeamerMirrorMap())
+		return false;
+	return m_aiTeamerMirrorTwin[ePlayer] == NO_PLAYER;
+}
+
+//	--------------------------------------------------------------------------------
+// Game start: the ticked rules this map can't use (not a mirror map, or the teams don't start one per
+// half) are off for the whole game. Every human gets one notice that lists them.
+void CvGame::TeamerMapNotice()
+{
+	if(!isTeamerOption(TEAMER_OPTION_MODE))
+		return;
+
+	std::vector<const char*> aszOff;
+	if(!IsTeamerMirrorMap())
+	{
+		if(isTeamerOption(TEAMER_OPTION_MIRRORED_CS))
+			aszOff.push_back("TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES");
+		if(isTeamerOption(TEAMER_OPTION_FAIR_CS_QUESTS))
+			aszOff.push_back("TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS");
+	}
+	if(!IsTeamerHalvesSplit())
+	{
+		if(isTeamerOption(TEAMER_OPTION_REVEAL_OWN_HALF))
+			aszOff.push_back("TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF");
+		if(isTeamerOption(TEAMER_OPTION_CS_QUESTS_OWN_SIDE))
+			aszOff.push_back("TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE");
+	}
+	if(aszOff.empty())
+		return;
+
+	CvString strRules;
+	for(uint iI = 0; iI < aszOff.size(); iI++)
+	{
+		if(iI > 0)
+			strRules += ", ";
+		strRules += Localization::Lookup(aszOff[iI]).toUTF8();
+	}
+
+	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		CvNotifications* pNotifications = (kPlayer.isAlive() && kPlayer.isHuman()) ? kPlayer.GetNotifications() : NULL;
+		if(pNotifications == NULL)
+			continue;
+		Localization::String strText = Localization::Lookup("TXT_KEY_TEAMER_MAP_RULES_OFF");
+		strText << strRules.c_str();
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY");
+		pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
+	}
 }
 
 //	--------------------------------------------------------------------------------
@@ -8258,17 +8423,7 @@ bool CvGame::IsTeamerMirrorMap()
 	if(!isTeamerOption(TEAMER_OPTION_MODE))
 		return false;
 	ReadTeamerMirrorTwins();
-	int iMajors = 0;
-	for(int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
-	{
-		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-		if(!kPlayer.isEverAlive() || kPlayer.isMinorCiv() || kPlayer.getStartingPlot() == NULL)
-			continue;
-		if(m_aiTeamerMirrorTwin[iPlayer] == NO_PLAYER)
-			return false;
-		iMajors++;
-	}
-	return iMajors >= 2;
+	return m_bTeamerMirrorMap;
 }
 
 //	--------------------------------------------------------------------------------

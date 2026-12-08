@@ -3750,7 +3750,8 @@ bool CvMinorCivAI::IsEnabledQuest(MinorCivQuestTypes eQuest)
 /// Is eQuest valid for this minor to give to ePlayer?
 #ifdef TEAMER_BALANCE_CS_QUEST_SIDES
 /// TeamerBalance: which half of the map a player belongs to, by its starting plot (its capital if it
-/// has none): -1 west, 1 east, 0 on the centre line (the mirror line x + (y odd)/2 = (width - 1) / 2).
+/// has none): -1 west, 1 east, 0 on the centre line (CvGame::GetTeamerPlotSide). The odd city-state of a
+/// mirror map has no twin and counts as on the centre line too, so both teams get its quests.
 int CvMinorCivAI::GetTeamerMapSide(PlayerTypes ePlayer)
 {
 	if(ePlayer < 0 || ePlayer >= MAX_CIV_PLAYERS)
@@ -3765,14 +3766,9 @@ int CvMinorCivAI::GetTeamerMapSide(PlayerTypes ePlayer)
 	}
 	if(pPlot == NULL)
 		return 0;
-	if(GC.getGame().IsTeamerRotatedMap())
-		return (2 * pPlot->getX() < GC.getMap().getGridWidth()) ? -1 : 1;	// turned map: halves split by column
-	const int iTwice = 2 * pPlot->getX() + (pPlot->getY() & 1) - (GC.getMap().getGridWidth() - 1);
-	if(iTwice < 0)
-		return -1;
-	if(iTwice > 0)
-		return 1;
-	return 0;
+	if(GC.getGame().IsTeamerUnpairedCityState(ePlayer))
+		return 0;
+	return GC.getGame().GetTeamerPlotSide(pPlot);
 }
 #endif
 
@@ -3795,8 +3791,9 @@ bool CvMinorCivAI::IsValidQuestForPlayer(PlayerTypes ePlayer, MinorCivQuestTypes
 		return false;
 
 #ifdef TEAMER_BALANCE_CS_QUEST_SIDES
-	// TeamerBalance: a city-state only gives quests to majors on its own half of the map
-	if(GC.getGame().isTeamerOption(TEAMER_OPTION_CS_QUESTS_OWN_SIDE))
+	// TeamerBalance: a city-state only gives quests to majors on its own half of the map (when the two
+	// teams start on different halves: CvGame::IsTeamerHalvesSplit)
+	if(GC.getGame().isTeamerOption(TEAMER_OPTION_CS_QUESTS_OWN_SIDE) && GC.getGame().IsTeamerHalvesSplit())
 	{
 		const int iMySide = GetTeamerMapSide(GetPlayer()->GetID());
 		const int iTheirSide = GetTeamerMapSide(ePlayer);

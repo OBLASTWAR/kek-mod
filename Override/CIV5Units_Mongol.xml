@@ -125254,7 +125254,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -125272,7 +125272,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -125302,7 +125302,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: some rules are off</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Off for this game, because this map doesn't fit them: {1_Rules}. Mirrored city-states and fair quests need a mirror map; the half-map rules need each team to start on its own half.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -125353,7 +125359,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -127853,7 +127859,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -127871,7 +127877,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -127901,7 +127907,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: einige Regeln sind aus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>In diesem Spiel aus, weil die Karte nicht dazu passt: {1_Rules}. Gespiegelte Stadtstaaten und faire Aufträge brauchen eine Spiegelkarte; die Regeln für Kartenhälften brauchen jedes Team auf seiner eigenen Hälfte.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -127952,7 +127964,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -131103,7 +131115,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -131121,7 +131133,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -131151,7 +131163,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: algunas reglas están desactivadas</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Desactivadas en esta partida porque este mapa no encaja con ellas: {1_Rules}. Las ciudades-estado reflejadas y las misiones justas necesitan un mapa espejo; las reglas de mitades necesitan que cada equipo empiece en su propia mitad.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -131202,7 +131220,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -134353,7 +134371,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -134371,7 +134389,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -134401,7 +134419,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance : certaines règles sont désactivées</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Désactivées pour cette partie, car cette carte ne s'y prête pas : {1_Rules}. Les cités-États en miroir et les quêtes équitables demandent une carte miroir ; les règles de moitiés demandent que chaque équipe commence sur sa propre moitié.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -134452,7 +134476,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -137603,7 +137627,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -137621,7 +137645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -137651,7 +137675,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: alcune regole sono disattivate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Disattivate in questa partita perché la mappa non è adatta: {1_Rules}. Le città-stato speculari e le missioni eque richiedono una mappa speculare; le regole delle metà richiedono che ogni squadra parta nella propria metà.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -137702,7 +137732,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -140853,7 +140883,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -140871,7 +140901,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -140901,7 +140931,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: 一部のルールが無効です</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>このマップには合わないため、このゲームでは無効です: {1_Rules}。ミラー都市国家と公平なクエストにはミラーマップが必要です。マップの半分に関するルールには、各チームが自分の半分から開始する必要があります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -140952,7 +140988,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -144103,7 +144139,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -144121,7 +144157,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -144151,7 +144187,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: 일부 규칙이 꺼졌습니다</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>이 맵에 맞지 않아 이번 게임에서는 꺼졌습니다: {1_Rules}. 미러 도시 국가와 공정한 퀘스트에는 미러 맵이 필요하고, 맵 절반 규칙에는 각 팀이 자기 절반에서 시작해야 합니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -144202,7 +144244,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -147353,7 +147395,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -147371,7 +147413,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -147401,7 +147443,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: część zasad jest wyłączona</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Wyłączone w tej grze, bo ta mapa do nich nie pasuje: {1_Rules}. Lustrzane miasta-państwa i uczciwe zadania wymagają mapy lustrzanej; zasady połówek mapy wymagają, by każda drużyna zaczynała na swojej połowie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -147452,7 +147500,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
@@ -150622,7 +150670,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Зеркальные города-государства</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>На зеркальной карте города-государства на зеркальных местах получают одинаковый тип (морской, культурный...), одинаковый характер, одинаковый уникальный юнит и одинаковые постройки, пока их положение одинаково. Выбор городов-государств меняется так, чтобы типы шли парами.</Text>
+			<Text>На зеркальной карте города-государства на зеркальных местах получают одинаковый тип (морской, культурный...), одинаковый характер, одинаковый уникальный юнит и одинаковые постройки, пока их положение одинаково. Выбор городов-государств меняется так, чтобы типы шли парами. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -150640,7 +150688,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -150670,7 +150718,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance: часть правил отключена</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>Отключено в этой игре, потому что эта карта им не подходит: {1_Rules}. Зеркальным городам-государствам и честным заданиям нужна зеркальная карта; правилам половин карты нужно, чтобы каждая команда начинала на своей половине.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -150721,7 +150775,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Открыть свою половину карты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>В начале игры каждый игрок видит ту половину карты (слева или справа от середины), где стоит его столица. Для зеркальных карт.</Text>
+			<Text>В начале игры каждый игрок видит ту половину карты (слева или справа от середины), где стоит его столица. Только если каждая команда начинает на своей половине карты; иначе отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: Без войны до хода</Text>
@@ -153942,7 +153996,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up.</Text>
+			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
 			<Text>TeamerBalance: No unit upgrades from ruins</Text>
@@ -153960,7 +154014,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same.</Text>
+			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
 			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
@@ -153990,7 +154044,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides.</Text>
+			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
+			<Text>TeamerBalance：部分規則已關閉</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
+			<Text>此地圖不適用，以下規則在本局關閉：{1_Rules}。鏡像城邦與公平任務需要鏡像地圖；半張地圖的規則需要每隊從自己的一半開始。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>TeamerBalance: Same religion choices for both teams</Text>
@@ -154041,7 +154101,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Made for mirror maps.</Text>
+			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
 			<Text>TeamerBalance: No war before turn</Text>
