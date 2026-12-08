@@ -125266,7 +125266,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Fair barbarian camps</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in Teamer mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Fair city-state quests</Text>
@@ -125335,13 +125335,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Game Mode</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>FFA: the normal KEK game, none of the options below is used. Teamer: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Fair ruins</Text>
@@ -127871,7 +127871,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Faire Barbarenlager</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarenlager werden nur zu Beginn gesetzt: Jede Zivilisation bekommt gleich viele (siehe Barbarenlager pro Zivilisation) in ähnlicher Entfernung von ihrem Start, näher an ihr als an allen anderen. Auf einer Spiegelkarte im TeamerBalance-Modus sind die Lager gespiegelt. Für den Rest des Spiels entsteht kein neues Lager.</Text>
+			<Text>Barbarenlager werden nur zu Beginn gesetzt: Jede Zivilisation bekommt gleich viele (siehe Barbarenlager pro Zivilisation) in ähnlicher Entfernung von ihrem Start, näher an ihr als an allen anderen. Auf einer Spiegelkarte im Teamer-Modus sind die Lager gespiegelt. Für den Rest des Spiels entsteht kein neues Lager.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Faire Stadtstaat-Aufgaben</Text>
@@ -127940,13 +127940,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Spielmodus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: das normale KEK-Spiel, keine der Optionen unten wird benutzt. TeamerBalance: faire Regeln für Teamspiele auf Spiegelkarten. Die Wahl eines Modus setzt seine Standardoptionen.</Text>
+			<Text>FFA: das normale KEK-Spiel, keine der Optionen unten wird benutzt. Teamer: faire Regeln für Teamspiele auf Spiegelkarten. Die Wahl eines Modus setzt seine Standardoptionen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Faire Ruinen</Text>
@@ -131127,7 +131127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Campamentos bárbaros justos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Los campamentos bárbaros solo se colocan al inicio: cada civilización recibe el mismo número (ver Campamentos bárbaros por civilización) a una distancia parecida de su inicio, más cerca de ella que de cualquier otra. En un mapa espejo en modo TeamerBalance, los campamentos están reflejados. No aparece ningún campamento nuevo durante el resto de la partida.</Text>
+			<Text>Los campamentos bárbaros solo se colocan al inicio: cada civilización recibe el mismo número (ver Campamentos bárbaros por civilización) a una distancia parecida de su inicio, más cerca de ella que de cualquier otra. En un mapa espejo en modo Teamer, los campamentos están reflejados. No aparece ningún campamento nuevo durante el resto de la partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Misiones de ciudades-estado justas</Text>
@@ -131196,13 +131196,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Modo de juego</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: la partida KEK normal, no se usa ninguna de las opciones de abajo. TeamerBalance: reglas justas para partidas por equipos en mapas espejo. Al elegir un modo se ponen sus opciones por defecto.</Text>
+			<Text>FFA: la partida KEK normal, no se usa ninguna de las opciones de abajo. Teamer: reglas justas para partidas por equipos en mapas espejo. Al elegir un modo se ponen sus opciones por defecto.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Ruinas justas</Text>
@@ -134383,7 +134383,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance : Campements barbares équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Les campements barbares ne sont placés qu'au départ : chaque civilisation en reçoit le même nombre (voir Campements barbares par civilisation) à une distance semblable de son départ, plus près d'elle que de n'importe qui d'autre. Sur une carte miroir en mode TeamerBalance, les campements sont en miroir. Aucun nouveau campement n'apparaît pour le reste de la partie.</Text>
+			<Text>Les campements barbares ne sont placés qu'au départ : chaque civilisation en reçoit le même nombre (voir Campements barbares par civilisation) à une distance semblable de son départ, plus près d'elle que de n'importe qui d'autre. Sur une carte miroir en mode Teamer, les campements sont en miroir. Aucun nouveau campement n'apparaît pour le reste de la partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance : Quêtes des cités-États équitables</Text>
@@ -134452,13 +134452,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Mode de jeu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA : la partie KEK normale, aucune des options ci-dessous n'est utilisée. TeamerBalance : des règles équitables pour les parties en équipes sur cartes miroir. Choisir un mode règle ses options par défaut.</Text>
+			<Text>FFA : la partie KEK normale, aucune des options ci-dessous n'est utilisée. Teamer : des règles équitables pour les parties en équipes sur cartes miroir. Choisir un mode règle ses options par défaut.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance : Ruines équitables</Text>
@@ -137639,7 +137639,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Accampamenti barbari equi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Gli accampamenti barbari vengono piazzati solo all'inizio: ogni civiltà ne riceve lo stesso numero (vedi Accampamenti barbari per civiltà) a una distanza simile dal suo inizio, più vicini a lei che a chiunque altro. Su una mappa speculare in modalità TeamerBalance gli accampamenti sono speculari. Per il resto della partita non compare nessun nuovo accampamento.</Text>
+			<Text>Gli accampamenti barbari vengono piazzati solo all'inizio: ogni civiltà ne riceve lo stesso numero (vedi Accampamenti barbari per civiltà) a una distanza simile dal suo inizio, più vicini a lei che a chiunque altro. Su una mappa speculare in modalità Teamer gli accampamenti sono speculari. Per il resto della partita non compare nessun nuovo accampamento.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Missioni delle città-stato eque</Text>
@@ -137708,13 +137708,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Modalità di gioco</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: la normale partita KEK, nessuna delle opzioni sotto viene usata. TeamerBalance: regole eque per partite a squadre su mappe speculari. Scegliere una modalità imposta le sue opzioni predefinite.</Text>
+			<Text>FFA: la normale partita KEK, nessuna delle opzioni sotto viene usata. Teamer: regole eque per partite a squadre su mappe speculari. Scegliere una modalità imposta le sue opzioni predefinite.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Rovine eque</Text>
@@ -140895,7 +140895,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: 公平な蛮族の野営地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>蛮族の野営地はゲーム開始時にだけ配置されます。各文明は同じ数(「文明ごとの蛮族の野営地」参照)を、開始地点から同じくらいの距離で、他の誰よりもその文明に近い場所に得ます。TeamerBalanceモードのミラーマップでは野営地もミラー配置です。ゲームの残りの間、新しい野営地は現れません。</Text>
+			<Text>蛮族の野営地はゲーム開始時にだけ配置されます。各文明は同じ数(「文明ごとの蛮族の野営地」参照)を、開始地点から同じくらいの距離で、他の誰よりもその文明に近い場所に得ます。Teamerモードのミラーマップでは野営地もミラー配置です。ゲームの残りの間、新しい野営地は現れません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: 公平な都市国家のクエスト</Text>
@@ -140964,13 +140964,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>ゲームモード</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: 通常のKEKゲーム。以下のオプションはどれも使われません。TeamerBalance: ミラーマップでのチーム戦向けの公平なルール。モードを選ぶと、そのデフォルトのオプションが設定されます。</Text>
+			<Text>FFA: 通常のKEKゲーム。以下のオプションはどれも使われません。Teamer: ミラーマップでのチーム戦向けの公平なルール。モードを選ぶと、そのデフォルトのオプションが設定されます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: 公平な遺跡</Text>
@@ -144151,7 +144151,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: 공정한 야만인 주둔지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>야만인 주둔지는 게임 시작 때만 배치됩니다. 각 문명은 같은 수(문명당 야만인 주둔지 참고)를 시작 지점에서 비슷한 거리, 다른 누구보다 그 문명에 더 가까운 곳에 받습니다. TeamerBalance 모드의 미러 맵에서는 주둔지도 대칭으로 배치됩니다. 남은 게임 동안 새 주둔지는 나타나지 않습니다.</Text>
+			<Text>야만인 주둔지는 게임 시작 때만 배치됩니다. 각 문명은 같은 수(문명당 야만인 주둔지 참고)를 시작 지점에서 비슷한 거리, 다른 누구보다 그 문명에 더 가까운 곳에 받습니다. Teamer 모드의 미러 맵에서는 주둔지도 대칭으로 배치됩니다. 남은 게임 동안 새 주둔지는 나타나지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: 공정한 도시 국가 임무</Text>
@@ -144220,13 +144220,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>게임 모드</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: 일반 KEK 게임으로, 아래 옵션은 하나도 쓰이지 않습니다. TeamerBalance: 미러 맵에서의 팀 게임을 위한 공정한 규칙입니다. 모드를 고르면 해당 기본 옵션이 설정됩니다.</Text>
+			<Text>FFA: 일반 KEK 게임으로, 아래 옵션은 하나도 쓰이지 않습니다. Teamer: 미러 맵에서의 팀 게임을 위한 공정한 규칙입니다. 모드를 고르면 해당 기본 옵션이 설정됩니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: 공정한 유적</Text>
@@ -147407,7 +147407,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Uczciwe obozy barbarzyńców</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Obozy barbarzyńców pojawiają się tylko na starcie: każda cywilizacja dostaje tyle samo (patrz Obozy barbarzyńców na cywilizację) w podobnej odległości od swojego startu, bliżej niej niż kogokolwiek innego. Na mapie lustrzanej w trybie TeamerBalance obozy są lustrzane. Do końca gry nie pojawia się żaden nowy obóz.</Text>
+			<Text>Obozy barbarzyńców pojawiają się tylko na starcie: każda cywilizacja dostaje tyle samo (patrz Obozy barbarzyńców na cywilizację) w podobnej odległości od swojego startu, bliżej niej niż kogokolwiek innego. Na mapie lustrzanej w trybie Teamer obozy są lustrzane. Do końca gry nie pojawia się żaden nowy obóz.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Uczciwe zadania miast-państw</Text>
@@ -147476,13 +147476,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tryb gry</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: zwykła gra KEK, żadna z poniższych opcji nie jest używana. TeamerBalance: uczciwe zasady dla gier drużynowych na mapach lustrzanych. Wybór trybu ustawia jego domyślne opcje.</Text>
+			<Text>FFA: zwykła gra KEK, żadna z poniższych opcji nie jest używana. Teamer: uczciwe zasady dla gier drużynowych na mapach lustrzanych. Wybór trybu ustawia jego domyślne opcje.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Uczciwe ruiny</Text>
@@ -150682,7 +150682,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance: Честные лагеря варваров</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Лагеря варваров ставятся только в начале игры: каждая цивилизация получает одинаковое число (см. «Лагерей варваров на цивилизацию») на похожем расстоянии от своего старта, ближе к ней, чем к кому-либо ещё. На зеркальной карте в режиме TeamerBalance лагеря зеркальные. До конца игры новые лагеря не появляются.</Text>
+			<Text>Лагеря варваров ставятся только в начале игры: каждая цивилизация получает одинаковое число (см. «Лагерей варваров на цивилизацию») на похожем расстоянии от своего старта, ближе к ней, чем к кому-либо ещё. На зеркальной карте в режиме Teamer лагеря зеркальные. До конца игры новые лагеря не появляются.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance: Честные задания городов-государств</Text>
@@ -150751,13 +150751,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Режим игры</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA: обычная игра KEK, ни одна из настроек ниже не используется. TeamerBalance: честные правила для командных игр на зеркальных картах. Выбор режима ставит его настройки по умолчанию.</Text>
+			<Text>FFA: обычная игра KEK, ни одна из настроек ниже не используется. Teamer: честные правила для командных игр на зеркальных картах. Выбор режима ставит его настройки по умолчанию.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance: Честные руины</Text>
@@ -154008,7 +154008,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance：公平蠻族營地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>蠻族營地只在遊戲開始時放置：每個文明得到相同數量（見每個文明的蠻族營地），與起始位置距離相近，離它比離其他任何人都近。在 TeamerBalance 模式的鏡像地圖上，營地也是鏡像的。之後整局都不會出現新營地。</Text>
+			<Text>蠻族營地只在遊戲開始時放置：每個文明得到相同數量（見每個文明的蠻族營地），與起始位置距離相近，離它比離其他任何人都近。在 Teamer 模式的鏡像地圖上，營地也是鏡像的。之後整局都不會出現新營地。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
 			<Text>TeamerBalance：公平城邦任務</Text>
@@ -154077,13 +154077,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>遊戲模式</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>FFA：一般的 KEK 遊戲，不使用下方任何選項。TeamerBalance：鏡像地圖上團隊對戰的公平規則。選擇模式會設定它的預設選項。</Text>
+			<Text>FFA：一般的 KEK 遊戲，不使用下方任何選項。Teamer：鏡像地圖上團隊對戰的公平規則。選擇模式會設定它的預設選項。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
-			<Text>TeamerBalance</Text>
+			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
 			<Text>TeamerBalance：公平遺跡</Text>
