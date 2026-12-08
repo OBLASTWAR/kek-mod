@@ -127835,79 +127835,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>Aus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: Wunder in derselben Runde für beide</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>Ein Weltwunder, das Spieler verschiedener Teams in derselben Runde fertigstellen, bekommt jeder von ihnen. Eines pro Team: Ein Teamkamerad verliert das Rennen weiterhin (das übliche Gold).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: Pantheon in derselben Runde für beide</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>Pantheons, die in derselben Runde gegründet werden, kosten alle den Preis dieser Runde (der Preis steigt ab der nächsten Runde), und ein Pantheon, das ein anderes Team in dieser Runde gewählt hat, kann noch gewählt werden. Teamkameraden können keines teilen. Dasselbe gilt für die Glaubenssätze von Religionen, die in derselben Runde gegründet werden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: Keine religiösen Stadtstaaten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>Religiöse Stadtstaaten werden zu Beginn des Spiels gegen andere Stadtstaaten getauscht.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: Gespiegelte Stadtstaaten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Auf einer Spiegelkarte bekommen Stadtstaaten auf gespiegelten Plätzen denselben Typ (seefahrend, kultiviert ...), dieselbe Persönlichkeit, dieselbe einzigartige Einheit und dieselbe Bauwahl, solange ihre Lage gleich ist. Die Stadtstaat-Auswahl des Spiels wird so geändert, dass die Typen Paare bilden. Braucht eine Spiegelkarte (KEK Maps: Mirror Map ...); auf jeder anderen Karte schaltet sie sich von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: Keine Einheiten-Aufwertung aus Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: Faire Barbarenlager</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Barbarenlager werden nur zu Beginn gesetzt: Jede Zivilisation bekommt gleich viele (siehe Barbarenlager pro Zivilisation) in ähnlicher Entfernung von ihrem Start, näher an ihr als an allen anderen. Auf einer Spiegelkarte im TeamerBalance-Modus sind die Lager gespiegelt. Für den Rest des Spiels entsteht kein neues Lager.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: Faire Stadtstaat-Aufgaben</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Braucht Gespiegelte Stadtstaaten. Stadtstaaten auf gespiegelten Plätzen geben gespiegelten Spielern zur selben Zeit dieselben Aufgaben (dieselbe Aufgabe, dasselbe Wunder, dieselbe Ressource oder Große Persönlichkeit, gespiegelte Ziele), solange ihre Lage gleich ist. Braucht eine Spiegelkarte (KEK Maps: Mirror Map ...); auf jeder anderen Karte schaltet sie sich von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: Großer Prophet garantiert</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Hat eine Zivilisation den Glauben, den ein Großer Prophet braucht, bekommt sie ihn immer (kein Glückswurf). Die üblichen Regeln gelten weiter: Es muss noch eine Religion zum Gründen frei sein.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: Jede Zivilisation kann eine Religion gründen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>Es können so viele Religionen gegründet werden, wie Zivilisationen im Spiel sind (höchstens so viele, wie es Religionen im Spiel gibt).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: Stadtstaaten bauen zuerst Arbeiter</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>Zu Beginn des Spiels baut ein Stadtstaat als zweiten Bau einen Arbeiter (und noch einmal, wenn er ihn früh verliert). Nach den ersten 30 Runden (Geschwindigkeit Normal) baut er wie üblich. Dafür bricht er nie einen Bau ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: Keine globalen Stadtstaat-Aufgaben</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Stadtstaaten starten nie globale Aufgaben (die Wettbewerbe und Aufgaben, an denen jeder Spieler teilnehmen kann). Sie geben nur persönliche Aufgaben.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: Stadtstaat-Aufgaben nur für die eigene Seite</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Ein Stadtstaat gibt Aufgaben nur an Spieler, die auf seiner Hälfte der Karte (West oder Ost) gestartet sind. Ein Stadtstaat auf der Mittellinie gibt beiden Seiten Aufgaben. Nur wenn jedes Team auf seiner eigenen Kartenhälfte startet; sonst schaltet sich die Regel von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: einige Regeln sind aus</Text>
@@ -127916,31 +127916,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>In diesem Spiel aus, weil die Karte nicht dazu passt: {1_Rules}. Gespiegelte Stadtstaaten und faire Aufträge brauchen eine Spiegelkarte; die Regeln für Kartenhälften brauchen jedes Team auf seiner eigenen Hälfte.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: Gleiche Religionswahl für beide Teams</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Glaubenssätze sind nur innerhalb eines Teams vergeben. Einen Pantheon-, Gründer-, Anhänger-, Verbesserungs- oder Reformations-Glaubenssatz, den das andere Team genommen hat, kann dein Team trotzdem wählen, egal wann sie ihn genommen haben. So haben beide Teams das ganze Spiel über dieselbe Wahl. Innerhalb eines Teams kann jeder Glaubenssatz weiterhin nur einmal genommen werden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: Eroberte Städte verlieren höchstens zweimal Bevölkerung</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Eine eroberte Stadt fällt nie unter ein Viertel der größten Größe, die sie je hatte. Eine Stadt auf ihrem Höchststand verliert bei der ersten Eroberung Bevölkerung und bei der nächsten, danach nicht mehr. So kann eine Stadt nicht durch wiederholtes Erobern auf Größe 1 gebracht werden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Barbarenlager pro Zivilisation</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>Mit Faire Barbarenlager: wie viele Lager jede Zivilisation in der Nähe ihres Starts bekommt (6 bis 9 Felder entfernt, näher an ihr als an allen anderen).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>Spielmodus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: das normale KEK-Spiel, keine der Optionen unten wird benutzt. TeamerBalance: faire Regeln für Teamspiele auf Spiegelkarten. Die Wahl eines Modus setzt seine Standardoptionen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -127949,52 +127949,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: Faire Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>Die 1. Ruine jedes Spielers gibt, was die erste 1. Ruine gab, die irgendwer geöffnet hat, die 2. das, was die erste 2. gab, und so weiter. Wenn diese Belohnung dir gerade nicht gegeben werden kann (zum Beispiel Bevölkerung, bevor du eine Stadt hast), bekommst du eine zufällige.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: Weitere Luxuskopien +2 Zufriedenheit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Jede weitere Kopie einer Luxusressource, die du behältst (über die erste hinaus), gibt +2 [ICON_HAPPINESS_1] Zufriedenheit.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: Eigene Kartenhälfte aufdecken</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Zu Beginn sieht jeder Spieler die Hälfte der Karte (links oder rechts der Mitte), auf der seine Hauptstadt startet. Nur wenn jedes Team auf seiner eigenen Kartenhälfte startet; sonst schaltet sich die Regel von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: Kein Krieg vor Runde</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>Spieler können einander in den ersten Runden des Spiels keinen Krieg erklären. Stadtstaaten und Barbaren sind nicht betroffen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: Kein Krieg vor Zeitalter</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>Spieler können einander keinen Krieg erklären, bis irgendein Spieler dieses Zeitalter erreicht hat. Stadtstaaten und Barbaren sind nicht betroffen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: Große Bibliothek verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>In diesem Spiel kann niemand die Große Bibliothek bauen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: Große Mauer verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>In diesem Spiel kann niemand die Große Mauer bauen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: Terrakottaarmee verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>In diesem Spiel kann niemand die Terrakottaarmee bauen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -131091,79 +131091,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>Desactivado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: Maravilla en el mismo turno para ambos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>Una maravilla mundial que terminan en el mismo turno jugadores de equipos distintos es para cada uno de ellos. Una por equipo: un compañero de equipo sigue perdiendo la carrera (el oro habitual).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: Panteón en el mismo turno para ambos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>Todos los panteones fundados en el mismo turno cuestan el precio de ese turno (el precio sube a partir del turno siguiente), y un panteón que otro equipo eligió este turno aún se puede elegir. Los compañeros de equipo no pueden compartirlo. Lo mismo vale para las creencias de las religiones fundadas en el mismo turno.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: Sin ciudades-estado religiosas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>Las ciudades-estado religiosas se cambian por otras ciudades-estado al inicio de la partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: Ciudades-estado reflejadas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>En un mapa espejo, las ciudades-estado en posiciones reflejadas tienen el mismo tipo (marítima, culta...), la misma personalidad, la misma unidad única y las mismas elecciones de producción mientras su situación sea la misma. Las ciudades-estado que elige la partida se cambian para que los tipos vayan en parejas. Necesita un mapa espejo (KEK Maps: Mirror Map ...); en cualquier otro mapa se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: Las ruinas no mejoran unidades</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: Campamentos bárbaros justos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Los campamentos bárbaros solo se colocan al inicio: cada civilización recibe el mismo número (ver Campamentos bárbaros por civilización) a una distancia parecida de su inicio, más cerca de ella que de cualquier otra. En un mapa espejo en modo TeamerBalance, los campamentos están reflejados. No aparece ningún campamento nuevo durante el resto de la partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: Misiones de ciudades-estado justas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Necesita Ciudades-estado reflejadas. Las ciudades-estado en posiciones reflejadas dan a los jugadores reflejados las mismas misiones al mismo tiempo (la misma misión, la misma maravilla, recurso o Gran Personaje, objetivos reflejados) mientras su situación sea la misma. Necesita un mapa espejo (KEK Maps: Mirror Map ...); en cualquier otro mapa se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: Gran Profeta garantizado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Cuando una civilización tiene la fe que necesita un Gran Profeta, siempre lo recibe (sin tirada de suerte). Las reglas habituales siguen valiendo: aún debe quedar una religión libre para fundar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: Cada civilización puede fundar una religión</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>Se pueden fundar tantas religiones como civilizaciones haya en la partida (como mucho, el número de religiones del juego).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: Las ciudades-estado priorizan Trabajadores</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>Al principio de la partida, una ciudad-estado construye un Trabajador como segunda producción (y otra vez si lo pierde pronto). Tras los primeros 30 turnos (velocidad Estándar) produce con normalidad. Nunca interrumpe una producción para ello.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: Sin misiones globales de ciudades-estado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Las ciudades-estado nunca inician misiones globales (los concursos y misiones en los que puede participar cualquier jugador). Solo dan misiones personales.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: Misiones de ciudades-estado solo para su lado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Una ciudad-estado solo da misiones a los jugadores que empezaron en su misma mitad del mapa (oeste o este). Una ciudad-estado en la línea central da misiones a ambos lados. Solo si cada equipo empieza en su propia mitad del mapa; si no, se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: algunas reglas están desactivadas</Text>
@@ -131172,31 +131172,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Desactivadas en esta partida porque este mapa no encaja con ellas: {1_Rules}. Las ciudades-estado reflejadas y las misiones justas necesitan un mapa espejo; las reglas de mitades necesitan que cada equipo empiece en su propia mitad.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: Mismas opciones de religión para ambos equipos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Las creencias solo se ocupan dentro de un equipo. Una creencia de panteón, fundador, seguidor, potenciador o reforma que tomó el otro equipo puede elegirla también tu equipo, sin importar cuándo la tomaron, así que ambos equipos tienen las mismas opciones toda la partida. Dentro de un equipo, cada creencia se sigue pudiendo tomar una sola vez.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: Las ciudades capturadas pierden población como mucho dos veces</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Una ciudad capturada nunca baja de una cuarta parte del mayor tamaño que haya tenido. Una ciudad en su máximo pierde población en la primera captura y en la siguiente, y después ya no, así que no se puede recapturar una ciudad hasta dejarla en tamaño 1.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Campamentos bárbaros por civilización</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>Con Campamentos bárbaros justos: cuántos campamentos recibe cada civilización cerca de su inicio (a 6-9 casillas, más cerca de ella que de cualquier otra).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>Modo de juego</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: la partida KEK normal, no se usa ninguna de las opciones de abajo. TeamerBalance: reglas justas para partidas por equipos en mapas espejo. Al elegir un modo se ponen sus opciones por defecto.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -131205,52 +131205,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: Ruinas justas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>La 1.ª ruina de cada jugador da lo que dio la primera 1.ª ruina que abrió alguien, la 2.ª lo que dio la primera 2.ª, y así sucesivamente. Si esa recompensa no se te puede dar en ese momento (por ejemplo, población antes de tener una ciudad), recibes una al azar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: Copias extra de lujo +2 de felicidad</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Cada copia extra de un recurso de lujo que conserves (más allá de la primera) da +2 [ICON_HAPPINESS_1] de felicidad.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: Revelar tu mitad del mapa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Al inicio, cada jugador ve la mitad del mapa (a la izquierda o a la derecha del centro) en la que empieza su capital. Solo si cada equipo empieza en su propia mitad del mapa; si no, se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: Sin guerra antes del turno</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>Los jugadores no pueden declararse la guerra durante los primeros turnos de la partida. Las ciudades-estado y los bárbaros no se ven afectados.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: Sin guerra antes de la era</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>Los jugadores no pueden declararse la guerra hasta que algún jugador haya llegado a esta era. Las ciudades-estado y los bárbaros no se ven afectados.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: Prohibir la Gran Biblioteca</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>Nadie puede construir la Gran Biblioteca en esta partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: Prohibir la Gran Muralla</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>Nadie puede construir la Gran Muralla en esta partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: Prohibir el Ejército de terracota</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>Nadie puede construir el Ejército de terracota en esta partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -134347,79 +134347,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>Désactivé</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance : Merveille le même tour pour les deux</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>Une merveille mondiale achevée le même tour par des joueurs d'équipes différentes revient à chacun d'eux. Une par équipe : un coéquipier perd toujours la course (l'or habituel).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance : Panthéon le même tour pour les deux</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>Les panthéons fondés le même tour coûtent tous le prix de ce tour (le prix augmente à partir du tour suivant), et un panthéon choisi par une autre équipe ce tour-ci peut encore être choisi. Des coéquipiers ne peuvent pas en partager un. Il en va de même pour les croyances des religions fondées le même tour.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance : Pas de cités-États religieuses</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>Les cités-États religieuses sont remplacées par d'autres cités-États en début de partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance : Cités-États en miroir</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Sur une carte miroir, les cités-États placées en miroir ont le même type (maritime, culturelle...), la même personnalité, la même unité unique et les mêmes choix de production tant que leur situation est la même. Les cités-États choisies par la partie sont changées pour que les types aillent par paires. Nécessite une carte miroir (KEK Maps: Mirror Map ...) ; sur toute autre carte, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance : Pas d'amélioration d'unité par les ruines</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance : Campements barbares équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Les campements barbares ne sont placés qu'au départ : chaque civilisation en reçoit le même nombre (voir Campements barbares par civilisation) à une distance semblable de son départ, plus près d'elle que de n'importe qui d'autre. Sur une carte miroir en mode TeamerBalance, les campements sont en miroir. Aucun nouveau campement n'apparaît pour le reste de la partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance : Quêtes des cités-États équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Nécessite Cités-États en miroir. Les cités-États placées en miroir donnent aux joueurs en miroir les mêmes quêtes au même moment (même quête, même merveille, ressource ou personnage illustre, cibles en miroir) tant que leur situation est la même. Nécessite une carte miroir (KEK Maps: Mirror Map ...) ; sur toute autre carte, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions : Grand Prophète garanti</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Quand une civilisation a la foi qu'il faut pour un Grand Prophète, elle l'obtient toujours (pas de jet de chance). Les règles habituelles s'appliquent : il doit encore rester une religion à fonder.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions : Chaque civilisation peut fonder une religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>On peut fonder autant de religions qu'il y a de civilisations dans la partie (au plus le nombre de religions du jeu).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance : Les cités-États privilégient les Ouvriers</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>En début de partie, une cité-État produit un Ouvrier en deuxième (et à nouveau si elle le perd tôt). Après les 30 premiers tours (vitesse Standard), elle produit normalement. Elle n'interrompt jamais une production pour cela.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance : Pas de quêtes globales des cités-États</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Les cités-États ne lancent jamais de quêtes globales (les concours et quêtes auxquels tout joueur peut participer). Elles ne donnent que des quêtes personnelles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance : Quêtes des cités-États pour leur côté seulement</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Une cité-État ne donne des quêtes qu'aux joueurs qui ont commencé sur sa moitié de la carte (ouest ou est). Une cité-État sur la ligne centrale donne des quêtes aux deux côtés. Seulement si chaque équipe commence sur sa propre moitié de la carte ; sinon, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance : certaines règles sont désactivées</Text>
@@ -134428,31 +134428,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Désactivées pour cette partie, car cette carte ne s'y prête pas : {1_Rules}. Les cités-États en miroir et les quêtes équitables demandent une carte miroir ; les règles de moitiés demandent que chaque équipe commence sur sa propre moitié.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance : Mêmes choix religieux pour les deux équipes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Les croyances ne sont prises qu'au sein d'une équipe. Une croyance de panthéon, de fondateur, d'adeptes, de développement ou de réforme prise par l'autre équipe peut quand même être choisie par votre équipe, quel que soit le moment où elle l'a prise : les deux équipes ont donc les mêmes choix toute la partie. Au sein d'une équipe, chaque croyance ne peut toujours être prise qu'une fois.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance : Une ville capturée perd de la population deux fois au plus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Une ville capturée ne descend jamais sous le quart de la plus grande taille qu'elle a eue. Une ville à son maximum perd de la population à la première capture et à la suivante, puis plus du tout : on ne peut donc pas la reprendre encore et encore jusqu'à la taille 1.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Campements barbares par civilisation</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>Avec Campements barbares équitables : combien de campements chaque civilisation reçoit près de son départ (à 6-9 cases, plus près d'elle que de n'importe qui d'autre).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>Mode de jeu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK : la partie KEK normale, aucune des options ci-dessous n'est utilisée. TeamerBalance : des règles équitables pour les parties en équipes sur cartes miroir. Choisir un mode règle ses options par défaut.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -134461,52 +134461,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance : Ruines équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>La 1re ruine de chaque joueur donne ce qu'a donné la première 1re ruine ouverte par quiconque, la 2e ce qu'a donné la première 2e, et ainsi de suite. Si cette récompense ne peut pas vous être donnée à ce moment-là (par exemple de la population avant d'avoir une ville), vous en recevez une au hasard.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance : Copies de luxe en plus +2 bonheur</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Chaque copie en plus d'une ressource de luxe que vous gardez (au-delà de la première) donne +2 [ICON_HAPPINESS_1] bonheur.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance : Révéler votre moitié de la carte</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Au départ, chaque joueur voit la moitié de la carte (à gauche ou à droite du milieu) où sa capitale commence. Seulement si chaque équipe commence sur sa propre moitié de la carte ; sinon, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance : Pas de guerre avant le tour</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>Les joueurs ne peuvent pas se déclarer la guerre pendant les premiers tours de la partie. Les cités-États et les barbares ne sont pas concernés.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance : Pas de guerre avant l'ère</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>Les joueurs ne peuvent pas se déclarer la guerre tant qu'aucun joueur n'a atteint cette ère. Les cités-États et les barbares ne sont pas concernés.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance : Interdire la Grande bibliothèque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>Personne ne peut construire la Grande bibliothèque dans cette partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance : Interdire la Grande muraille</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>Personne ne peut construire la Grande muraille dans cette partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance : Interdire l'Armée de terre cuite</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>Personne ne peut construire l'Armée de terre cuite dans cette partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -137603,79 +137603,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>Disattivato</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: Meraviglia nello stesso turno per entrambi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>Una meraviglia mondiale completata nello stesso turno da giocatori di squadre diverse va a ciascuno di loro. Una per squadra: un compagno di squadra perde comunque la gara (il solito oro).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: Pantheon nello stesso turno per entrambi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>I pantheon fondati nello stesso turno costano tutti il prezzo di quel turno (il prezzo sale dal turno successivo), e un pantheon scelto da un'altra squadra in questo turno si può ancora scegliere. I compagni di squadra non possono condividerne uno. Lo stesso vale per le credenze delle religioni fondate nello stesso turno.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: Niente città-stato religiose</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>Le città-stato religiose vengono sostituite con altre città-stato all'inizio della partita.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: Città-stato speculari</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Su una mappa speculare, le città-stato in posizioni speculari hanno lo stesso tipo (marittima, colta...), la stessa personalità, la stessa unità unica e le stesse scelte di produzione finché la loro situazione è la stessa. Le città-stato scelte dalla partita vengono cambiate in modo che i tipi vadano a coppie. Richiede una mappa speculare (KEK Maps: Mirror Map ...); su qualsiasi altra mappa si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: Le rovine non migliorano le unità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: Accampamenti barbari equi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Gli accampamenti barbari vengono piazzati solo all'inizio: ogni civiltà ne riceve lo stesso numero (vedi Accampamenti barbari per civiltà) a una distanza simile dal suo inizio, più vicini a lei che a chiunque altro. Su una mappa speculare in modalità TeamerBalance gli accampamenti sono speculari. Per il resto della partita non compare nessun nuovo accampamento.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: Missioni delle città-stato eque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Richiede Città-stato speculari. Le città-stato in posizioni speculari danno ai giocatori speculari le stesse missioni nello stesso momento (stessa missione, stessa meraviglia, risorsa o Grande Personaggio, obiettivi speculari) finché la loro situazione è la stessa. Richiede una mappa speculare (KEK Maps: Mirror Map ...); su qualsiasi altra mappa si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: Grande Profeta garantito</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Quando una civiltà ha la fede che serve a un Grande Profeta, lo ottiene sempre (nessun tiro di fortuna). Le regole consuete restano valide: deve esserci ancora una religione libera da fondare.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: Ogni civiltà può fondare una religione</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>Si possono fondare tante religioni quante sono le civiltà in partita (al massimo il numero di religioni del gioco).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: Le città-stato danno priorità ai Lavoratori</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>A inizio partita una città-stato produce un Lavoratore come seconda produzione (e di nuovo se lo perde presto). Dopo i primi 30 turni (velocità Standard) produce normalmente. Non interrompe mai una produzione per farlo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: Niente missioni globali delle città-stato</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Le città-stato non avviano mai missioni globali (le gare e le missioni a cui può partecipare ogni giocatore). Danno solo missioni personali.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: Missioni delle città-stato solo per il proprio lato</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Una città-stato dà missioni solo ai giocatori che hanno iniziato nella sua stessa metà della mappa (ovest o est). Una città-stato sulla linea centrale dà missioni a entrambi i lati. Solo se ogni squadra inizia nella propria metà della mappa; altrimenti si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: alcune regole sono disattivate</Text>
@@ -137684,31 +137684,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Disattivate in questa partita perché la mappa non è adatta: {1_Rules}. Le città-stato speculari e le missioni eque richiedono una mappa speculare; le regole delle metà richiedono che ogni squadra parta nella propria metà.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: Stesse scelte religiose per entrambe le squadre</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Le credenze vengono occupate solo all'interno di una squadra. Una credenza di pantheon, fondatore, seguace, miglioratore o riforma presa dall'altra squadra può comunque essere scelta dalla tua, in qualunque momento l'abbiano presa, così entrambe le squadre hanno le stesse scelte per tutta la partita. All'interno di una squadra ogni credenza si può ancora prendere una sola volta.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: Le città conquistate perdono popolazione al massimo due volte</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Una città conquistata non scende mai sotto un quarto della dimensione più grande che abbia mai avuto. Una città al suo massimo perde popolazione alla prima conquista e alla successiva, poi non più, quindi non la si può riconquistare fino a dimensione 1.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Accampamenti barbari per civiltà</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>Con Accampamenti barbari equi: quanti accampamenti riceve ogni civiltà vicino al suo inizio (a 6-9 caselle, più vicini a lei che a chiunque altro).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>Modalità di gioco</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: la normale partita KEK, nessuna delle opzioni sotto viene usata. TeamerBalance: regole eque per partite a squadre su mappe speculari. Scegliere una modalità imposta le sue opzioni predefinite.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -137717,52 +137717,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: Rovine eque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>La 1ª rovina di ogni giocatore dà ciò che ha dato la prima 1ª rovina aperta da chiunque, la 2ª ciò che ha dato la prima 2ª, e così via. Se quella ricompensa non ti può essere data in quel momento (per esempio popolazione prima di avere una città), ne ricevi una casuale.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: Copie di lusso in più +2 felicità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Ogni copia in più di una risorsa di lusso che tieni (oltre la prima) dà +2 [ICON_HAPPINESS_1] felicità.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: Rivela la tua metà della mappa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>All'inizio ogni giocatore vede la metà della mappa (a sinistra o a destra del centro) in cui inizia la sua capitale. Solo se ogni squadra inizia nella propria metà della mappa; altrimenti si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: Niente guerra prima del turno</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>I giocatori non possono dichiararsi guerra durante i primi turni della partita. Città-stato e barbari non sono coinvolti.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: Niente guerra prima dell'era</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>I giocatori non possono dichiararsi guerra finché nessun giocatore ha raggiunto questa era. Città-stato e barbari non sono coinvolti.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: Vieta la Grande Biblioteca</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>In questa partita nessuno può costruire la Grande Biblioteca.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: Vieta la Grande Muraglia</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>In questa partita nessuno può costruire la Grande Muraglia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: Vieta l'Esercito di terracotta</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>In questa partita nessuno può costruire l'Esercito di terracotta.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -140859,79 +140859,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>オフ</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: 同じターンの遺産は両方に</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>異なるチームのプレイヤーが同じターンに完成させた世界遺産は、それぞれが手に入れます。1チームにつき1つ: チームメイトは従来どおり競争に負けます(通常のゴールド)。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: 同じターンのパンテオン信仰は両方に</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>同じターンに創始されたパンテオン信仰はすべてそのターンの価格になり(価格は次のターンから上がります)、他のチームがこのターンに選んだパンテオン信仰もまだ選べます。チームメイト同士では共有できません。同じターンに創始された宗教の信仰も同様です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: 宗教的な都市国家なし</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>宗教的な都市国家は、ゲーム開始時に他の都市国家と入れ替えられます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: ミラー都市国家</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>ミラーマップでは、ミラー位置の都市国家は同じタイプ(海洋、文化…)、同じ性格、同じユニークユニットになり、状況が同じ間は同じものを生産します。タイプが対になるように、ゲームの都市国家の選択が変更されます。ミラーマップ(KEK Maps: Mirror Map ...)が必要です。他のマップでは自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: 遺跡でユニットをアップグレードしない</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: 公平な蛮族の野営地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>蛮族の野営地はゲーム開始時にだけ配置されます。各文明は同じ数(「文明ごとの蛮族の野営地」参照)を、開始地点から同じくらいの距離で、他の誰よりもその文明に近い場所に得ます。TeamerBalanceモードのミラーマップでは野営地もミラー配置です。ゲームの残りの間、新しい野営地は現れません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: 公平な都市国家のクエスト</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>「ミラー都市国家」が必要です。ミラー位置の都市国家は、状況が同じ間、ミラー関係のプレイヤーに同じクエストを同時に出します(同じクエスト、同じ遺産・資源・偉人、ミラーの対象)。ミラーマップ(KEK Maps: Mirror Map ...)が必要です。他のマップでは自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: 大預言者を保証</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>文明が大預言者に必要な信仰力を得ると、必ず大預言者を得ます(運の判定なし)。通常のルールは変わりません。創始できる宗教が残っている必要があります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: すべての文明が宗教を創始できる</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>ゲーム内の文明の数だけ宗教を創始できます(ゲーム内の宗教の数が上限です)。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: 都市国家は労働者を優先</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>ゲーム開始時、都市国家は2番目の生産として労働者を作ります(序盤に失った場合も再び作ります)。最初の30ターン(標準速度)が過ぎると通常どおり生産します。そのために生産を中断することはありません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: 都市国家のグローバルクエストなし</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>都市国家はグローバルクエスト(全プレイヤーが参加できるコンテストやクエスト)を一切出しません。個人向けのクエストだけを出します。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: 都市国家のクエストは自分の側だけ</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>都市国家は、マップの自分と同じ半分(西または東)から開始したプレイヤーにだけクエストを出します。中央線上の都市国家は両側にクエストを出します。各チームが自分の半分から開始する場合のみ有効です。そうでなければ自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: 一部のルールが無効です</Text>
@@ -140940,31 +140940,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>このマップには合わないため、このゲームでは無効です: {1_Rules}。ミラー都市国家と公平なクエストにはミラーマップが必要です。マップの半分に関するルールには、各チームが自分の半分から開始する必要があります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: 両チームに同じ宗教の選択肢</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>信仰が取られるのはチーム内だけです。相手チームが取ったパンテオン信仰、創始者、信徒、強化、改革の信仰は、いつ取られたかに関係なくあなたのチームも選べるので、両チームはゲームを通して同じ選択肢を持ちます。チーム内では、各信仰は引き続き1回しか取れません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: 占領された都市が人口を失うのは2回まで</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>占領された都市は、過去最大の規模の4分の1より小さくなりません。最大規模の都市は1回目の占領とその次の占領で人口を失いますが、それ以降は失いません。そのため、占領を繰り返して都市を規模1にすることはできません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>文明ごとの蛮族の野営地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>「公平な蛮族の野営地」使用時: 各文明が開始地点の近く(6～9タイル先、他の誰よりもその文明に近い場所)に得る野営地の数。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>ゲームモード</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: 通常のKEKゲーム。以下のオプションはどれも使われません。TeamerBalance: ミラーマップでのチーム戦向けの公平なルール。モードを選ぶと、そのデフォルトのオプションが設定されます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -140973,52 +140973,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: 公平な遺跡</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>各プレイヤーの1つ目の遺跡は、誰かが最初に開けた1つ目の遺跡と同じものを、2つ目は最初の2つ目と同じものを与えます(以下同様)。その報酬をその時点で受け取れない場合(例: 都市を持つ前の人口)は、ランダムな報酬になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: 余分な高級資源で幸福度+2</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>手元に残した高級資源の余分なコピー(1つ目を超える分)1つごとに +2 [ICON_HAPPINESS_1] 幸福度を得ます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: マップの自分の半分を公開</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>ゲーム開始時、各プレイヤーは首都が開始したマップの半分(中央の左または右)を見ることができます。各チームが自分の半分から開始する場合のみ有効です。そうでなければ自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: このターンまで戦争禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>ゲーム最初の数ターンの間、プレイヤー同士は宣戦布告できません。都市国家と蛮族は対象外です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: この時代まで戦争禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>いずれかのプレイヤーがこの時代に到達するまで、プレイヤー同士は宣戦布告できません。都市国家と蛮族は対象外です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: アレクサンドリア図書館を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>このゲームでは誰もアレクサンドリア図書館を建設できません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: 万里の長城を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>このゲームでは誰も万里の長城を建設できません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: 兵馬俑を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>このゲームでは誰も兵馬俑を建設できません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -144115,79 +144115,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>끔</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: 같은 턴의 불가사의는 양쪽 모두에게</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>서로 다른 팀의 플레이어가 같은 턴에 완성한 세계 불가사의는 각자 얻습니다. 팀당 하나: 같은 팀원은 여전히 경쟁에서 집니다(평소의 금).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: 같은 턴의 종교관은 양쪽 모두에게</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>같은 턴에 창시된 종교관은 모두 그 턴의 가격이 들고(가격은 다음 턴부터 오릅니다), 다른 팀이 이번 턴에 고른 종교관도 여전히 고를 수 있습니다. 같은 팀끼리는 공유할 수 없습니다. 같은 턴에 창시된 종교의 교리도 마찬가지입니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: 종교 도시 국가 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>종교 도시 국가는 게임 시작 때 다른 도시 국가로 바뀝니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: 미러 도시 국가</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>미러 맵에서 대칭 위치의 도시 국가는 같은 유형(해양, 문화...), 같은 성격, 같은 고유 유닛을 가지며, 상황이 같은 동안 같은 생산을 선택합니다. 유형이 짝을 이루도록 게임의 도시 국가 선택이 바뀝니다. 미러 맵(KEK Maps: Mirror Map ...)이 필요하며, 다른 맵에서는 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: 유적에서 유닛 업그레이드 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: 공정한 야만인 주둔지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>야만인 주둔지는 게임 시작 때만 배치됩니다. 각 문명은 같은 수(문명당 야만인 주둔지 참고)를 시작 지점에서 비슷한 거리, 다른 누구보다 그 문명에 더 가까운 곳에 받습니다. TeamerBalance 모드의 미러 맵에서는 주둔지도 대칭으로 배치됩니다. 남은 게임 동안 새 주둔지는 나타나지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: 공정한 도시 국가 임무</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>미러 도시 국가가 필요합니다. 대칭 위치의 도시 국가는 상황이 같은 동안 대칭 관계의 플레이어에게 같은 임무를 같은 때에 줍니다(같은 임무, 같은 불가사의, 자원 또는 위인, 대칭 대상). 미러 맵(KEK Maps: Mirror Map ...)이 필요하며, 다른 맵에서는 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: 위대한 선지자 보장</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>문명이 위대한 선지자에 필요한 신앙을 모으면 항상 선지자를 얻습니다(운 판정 없음). 일반 규칙은 그대로입니다: 창시할 수 있는 종교가 아직 남아 있어야 합니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: 모든 문명이 종교를 창시할 수 있음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>게임에 있는 문명 수만큼 종교를 창시할 수 있습니다(게임의 종교 수가 최대입니다).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: 도시 국가가 노동자를 우선 생산</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>게임 초반에 도시 국가는 두 번째 생산으로 노동자를 만듭니다(초반에 잃으면 다시 만듭니다). 처음 30턴(표준 속도)이 지나면 평소대로 생산합니다. 이를 위해 생산을 중단하지는 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: 도시 국가 전체 임무 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>도시 국가는 전체 임무(모든 플레이어가 참여할 수 있는 경쟁과 임무)를 시작하지 않습니다. 개인 임무만 줍니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: 도시 국가 임무는 같은 쪽에만</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>도시 국가는 맵에서 자신과 같은 절반(서쪽 또는 동쪽)에서 시작한 플레이어에게만 임무를 줍니다. 중앙선 위의 도시 국가는 양쪽 모두에게 임무를 줍니다. 각 팀이 자기 절반에서 시작할 때만 적용되며, 그렇지 않으면 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: 일부 규칙이 꺼졌습니다</Text>
@@ -144196,31 +144196,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>이 맵에 맞지 않아 이번 게임에서는 꺼졌습니다: {1_Rules}. 미러 도시 국가와 공정한 퀘스트에는 미러 맵이 필요하고, 맵 절반 규칙에는 각 팀이 자기 절반에서 시작해야 합니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: 두 팀에 같은 종교 선택지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>교리는 팀 안에서만 선점됩니다. 상대 팀이 가져간 종교관, 창시자, 신자, 향상, 개혁 교리는 언제 가져갔든 우리 팀도 고를 수 있어서, 두 팀은 게임 내내 같은 선택지를 갖습니다. 팀 안에서는 각 교리를 여전히 한 번만 가져갈 수 있습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: 점령된 도시는 인구를 최대 두 번만 잃음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>점령된 도시는 지금까지 가장 컸던 규모의 4분의 1 아래로 내려가지 않습니다. 최대 규모의 도시는 첫 번째 점령과 그다음 점령에서 인구를 잃고, 그 뒤로는 잃지 않습니다. 따라서 거듭 점령해서 도시를 규모 1로 만들 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>문명당 야만인 주둔지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>공정한 야만인 주둔지 사용 시: 각 문명이 시작 지점 근처(6~9타일 거리, 다른 누구보다 그 문명에 더 가까운 곳)에 받는 주둔지 수입니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>게임 모드</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: 일반 KEK 게임으로, 아래 옵션은 하나도 쓰이지 않습니다. TeamerBalance: 미러 맵에서의 팀 게임을 위한 공정한 규칙입니다. 모드를 고르면 해당 기본 옵션이 설정됩니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -144229,52 +144229,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: 공정한 유적</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>모든 플레이어의 첫 번째 유적은 누군가 처음 연 첫 번째 유적과 같은 보상을, 두 번째는 처음 연 두 번째와 같은 보상을 줍니다(이후도 마찬가지). 그 보상을 그때 받을 수 없으면(예: 도시가 생기기 전의 인구) 무작위 보상을 받습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: 추가 사치 자원 사본 행복 +2</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>보유한 사치 자원의 추가 사본(첫 번째를 넘는 것) 하나마다 +2 [ICON_HAPPINESS_1] 행복을 얻습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: 맵의 내 쪽 절반 공개</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>게임 시작 때 각 플레이어는 수도가 시작한 맵의 절반(중앙의 왼쪽 또는 오른쪽)을 볼 수 있습니다. 각 팀이 자기 절반에서 시작할 때만 적용되며, 그렇지 않으면 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: 이 턴 전까지 전쟁 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>게임의 처음 몇 턴 동안 플레이어끼리 전쟁을 선포할 수 없습니다. 도시 국가와 야만인은 영향을 받지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: 이 시대 전까지 전쟁 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>어느 플레이어든 이 시대에 도달하기 전까지 플레이어끼리 전쟁을 선포할 수 없습니다. 도시 국가와 야만인은 영향을 받지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: 알렉산드리아 도서관 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>이 게임에서는 아무도 알렉산드리아 도서관을 건설할 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: 만리장성 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>이 게임에서는 아무도 만리장성을 건설할 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: 병마용 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>이 게임에서는 아무도 병마용을 건설할 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -147371,79 +147371,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>Wył.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance: Cud w tej samej turze dla obu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>Cud świata ukończony w tej samej turze przez graczy różnych drużyn dostaje każdy z nich. Jeden na drużynę: członek drużyny nadal przegrywa wyścig (zwykłe złoto).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance: Panteon w tej samej turze dla obu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>Panteony założone w tej samej turze kosztują wszystkie cenę tej tury (cena rośnie od następnej tury), a panteon wybrany w tej turze przez inną drużynę wciąż można wybrać. Członkowie drużyny nie mogą dzielić jednego. To samo dotyczy wierzeń religii założonych w tej samej turze.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance: Bez religijnych miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>Religijne miasta-państwa są na początku gry zamieniane na inne miasta-państwa.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance: Lustrzane miasta-państwa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Na mapie lustrzanej miasta-państwa w lustrzanych miejscach mają ten sam typ (morskie, kulturalne...), ten sam charakter, tę samą unikalną jednostkę i te same wybory produkcji, dopóki ich sytuacja jest taka sama. Miasta-państwa wybrane przez grę są zmieniane tak, by typy tworzyły pary. Wymaga mapy lustrzanej (KEK Maps: Mirror Map ...); na każdej innej mapie wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: Ruiny nie ulepszają jednostek</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: Uczciwe obozy barbarzyńców</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Obozy barbarzyńców pojawiają się tylko na starcie: każda cywilizacja dostaje tyle samo (patrz Obozy barbarzyńców na cywilizację) w podobnej odległości od swojego startu, bliżej niej niż kogokolwiek innego. Na mapie lustrzanej w trybie TeamerBalance obozy są lustrzane. Do końca gry nie pojawia się żaden nowy obóz.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: Uczciwe zadania miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Wymaga Lustrzanych miast-państw. Miasta-państwa w lustrzanych miejscach dają lustrzanym graczom te same zadania w tym samym czasie (to samo zadanie, ten sam cud, surowiec lub Wielka Postać, lustrzane cele), dopóki ich sytuacja jest taka sama. Wymaga mapy lustrzanej (KEK Maps: Mirror Map ...); na każdej innej mapie wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: Gwarantowany Wielki Prorok</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Gdy cywilizacja ma wiarę, której potrzeba na Wielkiego Proroka, zawsze go dostaje (bez rzutu na szczęście). Zwykłe zasady nadal obowiązują: wciąż musi być wolna religia do założenia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: Każda cywilizacja może założyć religię</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>Można założyć tyle religii, ile cywilizacji jest w grze (najwyżej tyle, ile religii jest w grze).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: Miasta-państwa najpierw budują Robotników</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>Na początku gry miasto-państwo buduje Robotnika jako drugą produkcję (i znowu, jeśli wcześnie go straci). Po pierwszych 30 turach (prędkość Standardowa) buduje normalnie. Nigdy nie przerywa w tym celu produkcji.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: Bez globalnych zadań miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Miasta-państwa nigdy nie rozpoczynają globalnych zadań (konkursów i zadań, w których może brać udział każdy gracz). Dają tylko zadania osobiste.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: Zadania miast-państw tylko dla swojej strony</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Miasto-państwo daje zadania tylko graczom, którzy zaczęli na jego połowie mapy (zachód lub wschód). Miasto-państwo na linii środkowej daje zadania obu stronom. Tylko gdy każda drużyna zaczyna na swojej połowie mapy; inaczej wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: część zasad jest wyłączona</Text>
@@ -147452,31 +147452,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Wyłączone w tej grze, bo ta mapa do nich nie pasuje: {1_Rules}. Lustrzane miasta-państwa i uczciwe zadania wymagają mapy lustrzanej; zasady połówek mapy wymagają, by każda drużyna zaczynała na swojej połowie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: Te same wybory religijne dla obu drużyn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Wierzenia są zajmowane tylko w obrębie drużyny. Wierzenie panteonu, założyciela, wyznawcy, rozwinięcia lub reformacji, które wzięła druga drużyna, twoja drużyna wciąż może wybrać, niezależnie od tego, kiedy je wzięto, więc obie drużyny mają przez całą grę te same wybory. W obrębie drużyny każde wierzenie nadal można wziąć tylko raz.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: Zdobyte miasta tracą ludność najwyżej dwa razy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Zdobyte miasto nigdy nie spada poniżej jednej czwartej największego rozmiaru, jaki kiedykolwiek miało. Miasto u szczytu traci ludność przy pierwszym zdobyciu i przy następnym, potem już nie, więc nie da się go odbijać aż do rozmiaru 1.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Obozy barbarzyńców na cywilizację</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>Przy Uczciwych obozach barbarzyńców: ile obozów dostaje każda cywilizacja w pobliżu swojego startu (6-9 pól dalej, bliżej niej niż kogokolwiek innego).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>Tryb gry</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: zwykła gra KEK, żadna z poniższych opcji nie jest używana. TeamerBalance: uczciwe zasady dla gier drużynowych na mapach lustrzanych. Wybór trybu ustawia jego domyślne opcje.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -147485,52 +147485,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance: Uczciwe ruiny</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>1. ruina każdego gracza daje to, co dała pierwsza 1. ruina otwarta przez kogokolwiek, 2. to, co dała pierwsza 2., i tak dalej. Jeśli tej nagrody nie można ci w tej chwili dać (na przykład ludność, zanim masz miasto), dostajesz losową.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance: Dodatkowe kopie dóbr luksusowych +2 zadowolenia</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Każda dodatkowa kopia dobra luksusowego, którą zatrzymujesz (ponad pierwszą), daje +2 [ICON_HAPPINESS_1] zadowolenia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance: Odkryj swoją połowę mapy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Na starcie każdy gracz widzi połowę mapy (na lewo lub na prawo od środka), na której zaczyna jego stolica. Tylko gdy każda drużyna zaczyna na swojej połowie mapy; inaczej wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance: Bez wojny przed turą</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>Gracze nie mogą wypowiadać sobie wojny w pierwszych turach gry. Nie dotyczy miast-państw ani barbarzyńców.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance: Bez wojny przed epoką</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>Gracze nie mogą wypowiadać sobie wojny, dopóki któryś z graczy nie osiągnie tej epoki. Nie dotyczy miast-państw ani barbarzyńców.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance: Zakaz Wielkiej Biblioteki</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>W tej grze nikt nie może zbudować Wielkiej Biblioteki.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance: Zakaz Wielkiego Muru</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>W tej grze nikt nie może zbudować Wielkiego Muru.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance: Zakaz Terakotowej Armii</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>W tej grze nikt nie może zbudować Terakotowej Armii.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
@@ -150673,52 +150673,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>На зеркальной карте города-государства на зеркальных местах получают одинаковый тип (морской, культурный...), одинаковый характер, одинаковый уникальный юнит и одинаковые постройки, пока их положение одинаково. Выбор городов-государств меняется так, чтобы типы шли парами. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance: Руины не улучшают юниты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance: Честные лагеря варваров</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>Лагеря варваров ставятся только в начале игры: каждая цивилизация получает одинаковое число (см. «Лагерей варваров на цивилизацию») на похожем расстоянии от своего старта, ближе к ней, чем к кому-либо ещё. На зеркальной карте в режиме TeamerBalance лагеря зеркальные. До конца игры новые лагеря не появляются.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance: Честные задания городов-государств</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>Нужны зеркальные города-государства. Города-государства на зеркальных местах дают зеркальным игрокам одинаковые задания в одно и то же время (то же задание, то же чудо, ресурс или Великий человек, зеркальные цели), пока их положение одинаково. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions: Великий пророк гарантирован</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>Когда у цивилизации набирается вера, нужная для Великого пророка, она всегда его получает (без броска удачи). Обычные правила действуют: свободная для основания религия всё ещё нужна.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions: Каждая цивилизация может основать религию</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>Можно основать столько религий, сколько цивилизаций в игре (но не больше, чем религий в игре).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance: Города-государства сначала строят Рабочих</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>В начале игры город-государство вторым строит Рабочего (и снова, если рано его потеряет). После первых 30 ходов (средняя скорость) он строит как обычно. Ради этого он никогда не прерывает постройку.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance: Без общих заданий городов-государств</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>Города-государства никогда не начинают общие задания (состязания и задания, в которых может участвовать любой игрок). Они дают только личные задания.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance: Задания города-государства только для своей стороны</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>Город-государство даёт задания только игрокам, которые начали на его половине карты (запад или восток). Город-государство на средней линии даёт задания обеим сторонам. Только если каждая команда начинает на своей половине карты; иначе отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance: часть правил отключена</Text>
@@ -150727,22 +150727,22 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Отключено в этой игре, потому что эта карта им не подходит: {1_Rules}. Зеркальным городам-государствам и честным заданиям нужна зеркальная карта; правилам половин карты нужно, чтобы каждая команда начинала на своей половине.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance: Одинаковый выбор религии для обеих команд</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>Верования занимаются только внутри команды. Верование пантеона, основателя, почитателя, укрепления или реформации, взятое другой командой, ваша команда всё равно может выбрать, когда бы его ни взяли, так что у обеих команд всю игру одинаковый выбор. Внутри команды каждое верование по-прежнему можно взять только один раз.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance: Захваченный город теряет население не больше двух раз</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>Захваченный город никогда не опускается ниже четверти самого большого размера, который у него был. Город на пике теряет население при первом захвате и при следующем, дальше уже нет, поэтому город нельзя захватами довести до размера 1.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>Лагерей варваров на цивилизацию</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>С правилом «Честные лагеря варваров»: сколько лагерей получает каждая цивилизация рядом со своим стартом (в 6–9 клетках, ближе к ней, чем к кому-либо ещё).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
@@ -150751,7 +150751,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Режим игры</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK: обычная игра KEK, ни одна из настроек ниже не используется. TeamerBalance: честные правила для командных игр на зеркальных картах. Выбор режима ставит его настройки по умолчанию.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -150766,10 +150766,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>1-я руина каждого игрока даёт то же, что первая 1-я руина в игре, 2-я — то же, что первая 2-я, и так далее. Если такую награду дать нельзя (например, население без города), — случайная.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Лишние копии роскоши +2 счастья</Text>
+			<Text>TeamerBalance: Лишние копии роскоши +2 настроения</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Каждая лишняя копия ресурса роскоши, которую вы оставили себе (сверх первой), даёт +2 [ICON_HAPPINESS_1] счастья.</Text>
+			<Text>Каждая лишняя копия ресурса роскоши, которую вы оставили себе (сверх первой), даёт +2 [ICON_HAPPINESS_1] настроения.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
 			<Text>TeamerBalance: Открыть свою половину карты</Text>
@@ -153972,79 +153972,79 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_OFF">
-			<Text>Off</Text>
+			<Text>關閉</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS">
-			<Text>Balance: Same-turn wonders for both</Text>
+			<Text>Balance：同回合奇觀雙方都有</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_WONDERS_HELP">
-			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
+			<Text>不同隊伍的玩家在同一回合完成的世界奇觀，每人都會得到。每隊一個：隊友仍然會輸掉競賽（照常得到金錢）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>TeamerBalance：同回合萬神殿雙方都有</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
-			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
+			<Text>同一回合創立的萬神殿都按該回合的價格計算（價格從下一回合起上漲），而其他隊伍在本回合選的萬神殿仍可選擇。隊友之間不能共用。同一回合創立的宗教的信條也一樣。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>TeamerBalance：沒有宗教城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
-			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
+			<Text>宗教城邦會在遊戲開始時換成其他城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>TeamerBalance：鏡像城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
-			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>在鏡像地圖上，位於鏡像位置的城邦有相同類型（海洋、文化……）、相同性格、相同特色單位，且在情況相同時做相同的生產選擇。遊戲選出的城邦會被調整，使類型成對。需要鏡像地圖（KEK Maps: Mirror Map ...）；在任何其他地圖上會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>TeamerBalance：遺跡不升級單位</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>TeamerBalance：公平蠻族營地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
-			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in TeamerBalance mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
+			<Text>蠻族營地只在遊戲開始時放置：每個文明得到相同數量（見每個文明的蠻族營地），與起始位置距離相近，離它比離其他任何人都近。在 TeamerBalance 模式的鏡像地圖上，營地也是鏡像的。之後整局都不會出現新營地。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>TeamerBalance：公平城邦任務</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
-			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
+			<Text>需要鏡像城邦。在情況相同時，位於鏡像位置的城邦會同時給鏡像玩家相同的任務（相同任務、相同奇觀、資源或偉人、鏡像目標）。需要鏡像地圖（KEK Maps: Mirror Map ...）；在任何其他地圖上會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>ReligionOptions：保證大先知</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
-			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
+			<Text>當文明擁有大先知所需的信仰時，一定會得到大先知（不擲運氣）。一般規則照舊：仍必須有可創立的宗教。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>ReligionOptions：每個文明都能創立宗教</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
-			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
+			<Text>可創立的宗教數量等於本局的文明數量（最多為遊戲中的宗教數量）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS">
-			<Text>Balance: City-states prioritize Workers</Text>
+			<Text>Balance：城邦優先生產工人</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_WORKERS_HELP">
-			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
+			<Text>遊戲開始時，城邦的第二項生產是工人（若早期失去也會再生產）。前 30 回合（標準速度）過後，城邦照常生產。它不會為此中斷生產。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>TeamerBalance：沒有城邦全體任務</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
-			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
+			<Text>城邦從不發起全體任務（所有玩家都能參加的競賽和任務），只給個人任務。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>TeamerBalance：城邦任務只給自己這一側</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
-			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>城邦只給在地圖同一半（西或東）開始的玩家任務。位於中線上的城邦會給兩側任務。只在每隊從自己的一半開始時生效；否則會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
 			<Text>TeamerBalance：部分規則已關閉</Text>
@@ -154053,31 +154053,31 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>此地圖不適用，以下規則在本局關閉：{1_Rules}。鏡像城邦與公平任務需要鏡像地圖；半張地圖的規則需要每隊從自己的一半開始。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>TeamerBalance：兩隊有相同的宗教選擇</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
-			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
+			<Text>信條只在隊伍內被佔用。對方隊伍取得的萬神殿、創立者、追隨者、強化者或宗教改革信條，無論何時取得，你的隊伍仍可選擇，因此兩隊整局都有相同的選擇。在隊伍內，每個信條仍然只能取得一次。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR">
-			<Text>Balance: Captured cities lose population at most twice</Text>
+			<Text>Balance：被佔領的城市最多失去兩次人口</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CAPTURE_POP_FLOOR_HELP">
-			<Text>A captured city never drops below a quarter of the largest size it ever had. A city at its peak loses population on the first capture and on the next one, then no more, so a city cannot be recaptured down to size 1.</Text>
+			<Text>被佔領的城市人口永遠不會低於它曾有過的最大規模的四分之一。處於頂峰的城市在第一次和下一次被佔領時會失去人口，之後不再失去，因此無法靠反覆佔領把城市降到規模 1。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER">
-			<Text>Barbarian camps per civ</Text>
+			<Text>每個文明的蠻族營地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BARB_CAMPS_PER_PLAYER_HELP">
-			<Text>With Fair barbarian camps: how many camps each civ gets near its start (6 to 9 tiles away, closer to it than to anyone else).</Text>
+			<Text>使用公平蠻族營地時：每個文明在起始位置附近得到的營地數量（距離 6 至 9 格，離它比離其他任何人都近）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_FFA">
 			<Text>KEK+ Balance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE">
-			<Text>Game Mode</Text>
+			<Text>遊戲模式</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>KEK：一般的 KEK 遊戲，不使用下方任何選項。TeamerBalance：鏡像地圖上團隊對戰的公平規則。選擇模式會設定它的預設選項。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>KEK</Text>
@@ -154086,52 +154086,52 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>TeamerBalance</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>TeamerBalance：公平遺跡</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
-			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
+			<Text>每位玩家的第 1 個遺跡給出任何人最先打開的第 1 個遺跡的獎勵，第 2 個給出最先的第 2 個的獎勵，依此類推。如果當時無法給你該獎勵（例如在擁有城市前的人口），你會得到隨機獎勵。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>TeamerBalance：多餘奢侈品 +2 快樂</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
-			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>你保留的每一份多餘奢侈品（第一份以外）提供 +2 [ICON_HAPPINESS_1] 快樂。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>TeamerBalance：顯示你那一半地圖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
-			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
+			<Text>遊戲開始時，每位玩家能看到首都所在的那一半地圖（中線的左邊或右邊）。只在每隊從自己的一半開始時生效；否則會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>TeamerBalance：此回合前不得開戰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
-			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
+			<Text>在遊戲最初的幾個回合中，玩家之間不能宣戰。城邦和蠻族不受影響。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>TeamerBalance：此時代前不得開戰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
-			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
+			<Text>在任何玩家到達此時代之前，玩家之間不能宣戰。城邦和蠻族不受影響。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>TeamerBalance：禁止大圖書館</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
-			<Text>Nobody can build Great Library in this game.</Text>
+			<Text>本局中任何人都不能建造大圖書館。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>TeamerBalance：禁止長城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
-			<Text>Nobody can build Great Wall in this game.</Text>
+			<Text>本局中任何人都不能建造長城。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>TeamerBalance：禁止兵馬俑</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
-			<Text>Nobody can build Terracotta Army in this game.</Text>
+			<Text>本局中任何人都不能建造兵馬俑。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REMAP_VOTE"> 
 			<Text>
