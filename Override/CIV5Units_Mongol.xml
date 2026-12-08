@@ -125335,10 +125335,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Game Mode</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
+			<Text>FFA: the normal KEK game, none of the options below is used. TeamerBalance: fair rules for team games on mirror maps. Picking a mode sets its default options.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -127940,10 +127940,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Spielmodus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: das normale KEK-Spiel, keine der Optionen unten wird benutzt. TeamerBalance: faire Regeln für Teamspiele auf Spiegelkarten. Die Wahl eines Modus setzt seine Standardoptionen.</Text>
+			<Text>FFA: das normale KEK-Spiel, keine der Optionen unten wird benutzt. TeamerBalance: faire Regeln für Teamspiele auf Spiegelkarten. Die Wahl eines Modus setzt seine Standardoptionen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -131196,10 +131196,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Modo de juego</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: la partida KEK normal, no se usa ninguna de las opciones de abajo. TeamerBalance: reglas justas para partidas por equipos en mapas espejo. Al elegir un modo se ponen sus opciones por defecto.</Text>
+			<Text>FFA: la partida KEK normal, no se usa ninguna de las opciones de abajo. TeamerBalance: reglas justas para partidas por equipos en mapas espejo. Al elegir un modo se ponen sus opciones por defecto.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -134452,10 +134452,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Mode de jeu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK : la partie KEK normale, aucune des options ci-dessous n'est utilisée. TeamerBalance : des règles équitables pour les parties en équipes sur cartes miroir. Choisir un mode règle ses options par défaut.</Text>
+			<Text>FFA : la partie KEK normale, aucune des options ci-dessous n'est utilisée. TeamerBalance : des règles équitables pour les parties en équipes sur cartes miroir. Choisir un mode règle ses options par défaut.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -137708,10 +137708,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Modalità di gioco</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: la normale partita KEK, nessuna delle opzioni sotto viene usata. TeamerBalance: regole eque per partite a squadre su mappe speculari. Scegliere una modalità imposta le sue opzioni predefinite.</Text>
+			<Text>FFA: la normale partita KEK, nessuna delle opzioni sotto viene usata. TeamerBalance: regole eque per partite a squadre su mappe speculari. Scegliere una modalità imposta le sue opzioni predefinite.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -140964,10 +140964,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>ゲームモード</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: 通常のKEKゲーム。以下のオプションはどれも使われません。TeamerBalance: ミラーマップでのチーム戦向けの公平なルール。モードを選ぶと、そのデフォルトのオプションが設定されます。</Text>
+			<Text>FFA: 通常のKEKゲーム。以下のオプションはどれも使われません。TeamerBalance: ミラーマップでのチーム戦向けの公平なルール。モードを選ぶと、そのデフォルトのオプションが設定されます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -144220,10 +144220,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>게임 모드</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: 일반 KEK 게임으로, 아래 옵션은 하나도 쓰이지 않습니다. TeamerBalance: 미러 맵에서의 팀 게임을 위한 공정한 규칙입니다. 모드를 고르면 해당 기본 옵션이 설정됩니다.</Text>
+			<Text>FFA: 일반 KEK 게임으로, 아래 옵션은 하나도 쓰이지 않습니다. TeamerBalance: 미러 맵에서의 팀 게임을 위한 공정한 규칙입니다. 모드를 고르면 해당 기본 옵션이 설정됩니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -147476,10 +147476,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Tryb gry</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: zwykła gra KEK, żadna z poniższych opcji nie jest używana. TeamerBalance: uczciwe zasady dla gier drużynowych na mapach lustrzanych. Wybór trybu ustawia jego domyślne opcje.</Text>
+			<Text>FFA: zwykła gra KEK, żadna z poniższych opcji nie jest używana. TeamerBalance: uczciwe zasady dla gier drużynowych na mapach lustrzanych. Wybór trybu ustawia jego domyślne opcje.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -150751,10 +150751,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Режим игры</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK: обычная игра KEK, ни одна из настроек ниже не используется. TeamerBalance: честные правила для командных игр на зеркальных картах. Выбор режима ставит его настройки по умолчанию.</Text>
+			<Text>FFA: обычная игра KEK, ни одна из настроек ниже не используется. TeamerBalance: честные правила для командных игр на зеркальных картах. Выбор режима ставит его настройки по умолчанию.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
@@ -154077,10 +154077,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>遊戲模式</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_HELP">
-			<Text>KEK：一般的 KEK 遊戲，不使用下方任何選項。TeamerBalance：鏡像地圖上團隊對戰的公平規則。選擇模式會設定它的預設選項。</Text>
+			<Text>FFA：一般的 KEK 遊戲，不使用下方任何選項。TeamerBalance：鏡像地圖上團隊對戰的公平規則。選擇模式會設定它的預設選項。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
-			<Text>KEK</Text>
+			<Text>FFA</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>TeamerBalance</Text>
