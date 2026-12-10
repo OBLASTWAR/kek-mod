@@ -11,6 +11,9 @@ g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
+-- Teamer mode options get their own section below the normal options (header TeamerOptionsHeader).
+g_TeamerOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.TeamerOptionsStack);
+g_TeamerDropDownManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.TeamerDropDownStack);
 
 
 -- Global Variables
@@ -960,7 +963,7 @@ end
 --   GAMEOPTION_NO_WAR_ERA:   0 = off, else no war until any player reaches that era (era ID).
 ----------------------------------------------------------------
 function AddFairIntDropDown(bCanEdit, strOption, strNameKey, strHelpKey, values)
-	local gameOption = g_DropDownOptionsManager:GetInstance();
+	local gameOption = g_TeamerDropDownManager:GetInstance();
 	local toolTip = Locale.ConvertTextKey(strHelpKey);
 
 	gameOption.OptionName:SetText(Locale.ConvertTextKey(strNameKey));
@@ -1162,6 +1165,7 @@ end
 ----------------------------------------------------------------
 function RefreshDropDownOptions()
 	g_DropDownOptionsManager:ResetInstances();
+	g_TeamerDropDownManager:ResetInstances();
 	
 	local currentMapScript = PreGame.GetMapScript();
 	
@@ -1263,9 +1267,14 @@ function RefreshDropDownOptions()
 	if(IsTeamerFair()) then
 		AddFairWarBlockDropDowns(bCanEdit);
 	end
+	Controls.TeamerOptionsHeader:SetHide(not IsTeamerMode());
 	
 	Controls.DropDownOptionsStack:CalculateSize();
 	Controls.DropDownOptionsStack:ReprocessAnchoring();
+	Controls.TeamerDropDownStack:CalculateSize();
+	Controls.TeamerDropDownStack:ReprocessAnchoring();
+	Controls.GameOptionsFullStack:CalculateSize();
+	Controls.GameOptionsFullStack:ReprocessAnchoring();
 
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
@@ -1306,6 +1315,7 @@ function RefreshGameOptions()
 	g_GameOptionsManager:ResetInstances();
 	g_VictoryCondtionsManager:ResetInstances();
 	g_DLCAllowedManager:ResetInstances();
+	g_TeamerOptionsManager:ResetInstances();
 
 	local bCanEdit = CanEditGameOptions();
 	---------------------------------
@@ -1437,7 +1447,11 @@ function RefreshGameOptions()
 	-- Add Options to UI.
 	local sizeY = 0;
 	for _, option in ipairs(options) do
-		local gameOption = g_GameOptionsManager:GetInstance();
+		local manager = g_GameOptionsManager;
+		if(option.GameOption and option.Type and IsTeamerOptionType(option.Type)) then
+			manager = g_TeamerOptionsManager;
+		end
+		local gameOption = manager:GetInstance();
 		
 		local gameOptionTextButton = gameOption.GameOptionRoot:GetTextButton();
 		gameOptionTextButton:SetText(option.Name);
@@ -1527,6 +1541,10 @@ function RefreshGameOptions()
 
 	Controls.GameOptionsStack:CalculateSize();
 	Controls.GameOptionsStack:ReprocessAnchoring();
+
+	Controls.TeamerOptionsHeader:SetHide(not IsTeamerMode());
+	Controls.TeamerOptionsStack:CalculateSize();
+	Controls.TeamerOptionsStack:ReprocessAnchoring();
 
 	Controls.GameOptionsFullStack:CalculateSize();
 	Controls.GameOptionsFullStack:ReprocessAnchoring();

@@ -125239,37 +125239,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A world wonder finished on the same turn by players of different teams goes to each of them. One per team: a teammate still loses the race (the usual gold).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Same-turn pantheons for both</Text>
+			<Text>Teamer: Same-turn pantheons for both</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Pantheons founded on the same turn all cost that turn's price (the price rises from the next turn), and a pantheon another team picked this turn can still be picked. Teammates can't share one. The same goes for the beliefs of religions founded on the same turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: No religious city-states</Text>
+			<Text>Teamer: No religious city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Religious city-states are swapped for other city-states at the start of the game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Mirrored city-states</Text>
+			<Text>Teamer: Mirrored city-states</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>On a mirror map, city-states on mirrored spots get the same type (maritime, cultured...), the same personality, the same unique unit and the same build choices while their situation is the same. The game's city-state picks are changed so the types pair up. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: No unit upgrades from ruins</Text>
+			<Text>Teamer: No unit upgrades from ruins</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Fair barbarian camps</Text>
+			<Text>Teamer: Fair barbarian camps</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Barbarian camps are only placed at the start: each civ gets the same number (see Barbarian camps per civ) at the same kind of distance from its start, closer to it than to anyone else. On a mirror map in Teamer mode the camps are mirrored. No new camp appears for the rest of the game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Fair city-state quests</Text>
+			<Text>Teamer: Fair city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
@@ -125293,25 +125293,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>At the start of the game a city-state builds a Worker as its second build (and again if it loses it early on). After the first 30 turns (Standard speed) it builds as normal. It never stops a build to do so.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: No global city-state quests</Text>
+			<Text>Teamer: No global city-state quests</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>City-states never start global quests (the contests and quests every player can take part in). They only give personal quests.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: City-state quests only for its own side</Text>
+			<Text>Teamer: City-state quests only for its own side</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>A city-state gives quests only to players who started on its own half of the map (west or east). A city-state on the centre line gives quests to both sides. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: some rules are off</Text>
+			<Text>Teamer: some rules are off</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Off for this game, because this map doesn't fit them: {1_Rules}. Mirrored city-states and fair quests need a mirror map; the half-map rules need each team to start on its own half.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Same religion choices for both teams</Text>
+			<Text>Teamer: Same religion choices for both teams</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Beliefs are only taken within a team. A pantheon, founder, follower, enhancer or reformation belief the other team took can still be picked by your team, whenever they took it, so both teams have the same choices all game. Inside a team every belief can still be taken only once.</Text>
@@ -125340,53 +125340,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Teamer Options</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Fair ruins</Text>
+			<Text>Teamer: Fair ruins</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>Every player's 1st ruin gives what the first 1st ruin anyone opened gave, the 2nd what the first 2nd gave, and so on. If that reward can't be given to you right then (example: population before you have a city), you get a random one.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Extra luxury copies +2 happiness</Text>
+			<Text>Teamer: Extra luxury copies +2 happiness</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Every extra copy of a luxury you keep (beyond the first) gives +2 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Reveal your half of the map</Text>
+			<Text>Teamer: Reveal your half of the map</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>At the start every player sees the half of the map (left or right of the middle) their capital starts on. Only when each team starts on its own half of the map; otherwise it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: No war before turn</Text>
+			<Text>Teamer: No war before turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Players can't declare war on each other during the first turns of the game. City-states and barbarians are not affected.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: No war before era</Text>
+			<Text>Teamer: No war before era</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Players can't declare war on each other until any player has reached this era. City-states and barbarians are not affected.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Ban Great Library</Text>
+			<Text>Teamer: Ban Great Library</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>Nobody can build Great Library in this game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Ban Great Wall</Text>
+			<Text>Teamer: Ban Great Wall</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>Nobody can build Great Wall in this game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Ban Terracotta Army</Text>
+			<Text>Teamer: Ban Terracotta Army</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>Nobody can build Terracotta Army in this game.</Text>
@@ -127844,37 +127847,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Ein Weltwunder, das Spieler verschiedener Teams in derselben Runde fertigstellen, bekommt jeder von ihnen. Eines pro Team: Ein Teamkamerad verliert das Rennen weiterhin (das übliche Gold).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Pantheon in derselben Runde für beide</Text>
+			<Text>Teamer: Pantheon in derselben Runde für beide</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Pantheons, die in derselben Runde gegründet werden, kosten alle den Preis dieser Runde (der Preis steigt ab der nächsten Runde), und ein Pantheon, das ein anderes Team in dieser Runde gewählt hat, kann noch gewählt werden. Teamkameraden können keines teilen. Dasselbe gilt für die Glaubenssätze von Religionen, die in derselben Runde gegründet werden.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: Keine religiösen Stadtstaaten</Text>
+			<Text>Teamer: Keine religiösen Stadtstaaten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Religiöse Stadtstaaten werden zu Beginn des Spiels gegen andere Stadtstaaten getauscht.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Gespiegelte Stadtstaaten</Text>
+			<Text>Teamer: Gespiegelte Stadtstaaten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>Auf einer Spiegelkarte bekommen Stadtstaaten auf gespiegelten Plätzen denselben Typ (seefahrend, kultiviert ...), dieselbe Persönlichkeit, dieselbe einzigartige Einheit und dieselbe Bauwahl, solange ihre Lage gleich ist. Die Stadtstaat-Auswahl des Spiels wird so geändert, dass die Typen Paare bilden. Braucht eine Spiegelkarte (KEK Maps: Mirror Map ...); auf jeder anderen Karte schaltet sie sich von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: Keine Einheiten-Aufwertung aus Ruinen</Text>
+			<Text>Teamer: Keine Einheiten-Aufwertung aus Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Faire Barbarenlager</Text>
+			<Text>Teamer: Faire Barbarenlager</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Barbarenlager werden nur zu Beginn gesetzt: Jede Zivilisation bekommt gleich viele (siehe Barbarenlager pro Zivilisation) in ähnlicher Entfernung von ihrem Start, näher an ihr als an allen anderen. Auf einer Spiegelkarte im Teamer-Modus sind die Lager gespiegelt. Für den Rest des Spiels entsteht kein neues Lager.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Faire Stadtstaat-Aufgaben</Text>
+			<Text>Teamer: Faire Stadtstaat-Aufgaben</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Braucht Gespiegelte Stadtstaaten. Stadtstaaten auf gespiegelten Plätzen geben gespiegelten Spielern zur selben Zeit dieselben Aufgaben (dieselbe Aufgabe, dasselbe Wunder, dieselbe Ressource oder Große Persönlichkeit, gespiegelte Ziele), solange ihre Lage gleich ist. Braucht eine Spiegelkarte (KEK Maps: Mirror Map ...); auf jeder anderen Karte schaltet sie sich von selbst ab.</Text>
@@ -127898,25 +127901,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Zu Beginn des Spiels baut ein Stadtstaat als zweiten Bau einen Arbeiter (und noch einmal, wenn er ihn früh verliert). Nach den ersten 30 Runden (Geschwindigkeit Normal) baut er wie üblich. Dafür bricht er nie einen Bau ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: Keine globalen Stadtstaat-Aufgaben</Text>
+			<Text>Teamer: Keine globalen Stadtstaat-Aufgaben</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Stadtstaaten starten nie globale Aufgaben (die Wettbewerbe und Aufgaben, an denen jeder Spieler teilnehmen kann). Sie geben nur persönliche Aufgaben.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: Stadtstaat-Aufgaben nur für die eigene Seite</Text>
+			<Text>Teamer: Stadtstaat-Aufgaben nur für die eigene Seite</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Ein Stadtstaat gibt Aufgaben nur an Spieler, die auf seiner Hälfte der Karte (West oder Ost) gestartet sind. Ein Stadtstaat auf der Mittellinie gibt beiden Seiten Aufgaben. Nur wenn jedes Team auf seiner eigenen Kartenhälfte startet; sonst schaltet sich die Regel von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: einige Regeln sind aus</Text>
+			<Text>Teamer: einige Regeln sind aus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>In diesem Spiel aus, weil die Karte nicht dazu passt: {1_Rules}. Gespiegelte Stadtstaaten und faire Aufträge brauchen eine Spiegelkarte; die Regeln für Kartenhälften brauchen jedes Team auf seiner eigenen Hälfte.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Gleiche Religionswahl für beide Teams</Text>
+			<Text>Teamer: Gleiche Religionswahl für beide Teams</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Glaubenssätze sind nur innerhalb eines Teams vergeben. Einen Pantheon-, Gründer-, Anhänger-, Verbesserungs- oder Reformations-Glaubenssatz, den das andere Team genommen hat, kann dein Team trotzdem wählen, egal wann sie ihn genommen haben. So haben beide Teams das ganze Spiel über dieselbe Wahl. Innerhalb eines Teams kann jeder Glaubenssatz weiterhin nur einmal genommen werden.</Text>
@@ -127945,53 +127948,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Teamer-Optionen</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Faire Ruinen</Text>
+			<Text>Teamer: Faire Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>Die 1. Ruine jedes Spielers gibt, was die erste 1. Ruine gab, die irgendwer geöffnet hat, die 2. das, was die erste 2. gab, und so weiter. Wenn diese Belohnung dir gerade nicht gegeben werden kann (zum Beispiel Bevölkerung, bevor du eine Stadt hast), bekommst du eine zufällige.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Weitere Luxuskopien +2 Zufriedenheit</Text>
+			<Text>Teamer: Weitere Luxuskopien +2 Zufriedenheit</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Jede weitere Kopie einer Luxusressource, die du behältst (über die erste hinaus), gibt +2 [ICON_HAPPINESS_1] Zufriedenheit.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Eigene Kartenhälfte aufdecken</Text>
+			<Text>Teamer: Eigene Kartenhälfte aufdecken</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>Zu Beginn sieht jeder Spieler die Hälfte der Karte (links oder rechts der Mitte), auf der seine Hauptstadt startet. Nur wenn jedes Team auf seiner eigenen Kartenhälfte startet; sonst schaltet sich die Regel von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: Kein Krieg vor Runde</Text>
+			<Text>Teamer: Kein Krieg vor Runde</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Spieler können einander in den ersten Runden des Spiels keinen Krieg erklären. Stadtstaaten und Barbaren sind nicht betroffen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: Kein Krieg vor Zeitalter</Text>
+			<Text>Teamer: Kein Krieg vor Zeitalter</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Spieler können einander keinen Krieg erklären, bis irgendein Spieler dieses Zeitalter erreicht hat. Stadtstaaten und Barbaren sind nicht betroffen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Große Bibliothek verbieten</Text>
+			<Text>Teamer: Große Bibliothek verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>In diesem Spiel kann niemand die Große Bibliothek bauen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Große Mauer verbieten</Text>
+			<Text>Teamer: Große Mauer verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>In diesem Spiel kann niemand die Große Mauer bauen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Terrakottaarmee verbieten</Text>
+			<Text>Teamer: Terrakottaarmee verbieten</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>In diesem Spiel kann niemand die Terrakottaarmee bauen.</Text>
@@ -131100,37 +131106,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Una maravilla mundial que terminan en el mismo turno jugadores de equipos distintos es para cada uno de ellos. Una por equipo: un compañero de equipo sigue perdiendo la carrera (el oro habitual).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Panteón en el mismo turno para ambos</Text>
+			<Text>Teamer: Panteón en el mismo turno para ambos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Todos los panteones fundados en el mismo turno cuestan el precio de ese turno (el precio sube a partir del turno siguiente), y un panteón que otro equipo eligió este turno aún se puede elegir. Los compañeros de equipo no pueden compartirlo. Lo mismo vale para las creencias de las religiones fundadas en el mismo turno.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: Sin ciudades-estado religiosas</Text>
+			<Text>Teamer: Sin ciudades-estado religiosas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Las ciudades-estado religiosas se cambian por otras ciudades-estado al inicio de la partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Ciudades-estado reflejadas</Text>
+			<Text>Teamer: Ciudades-estado reflejadas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>En un mapa espejo, las ciudades-estado en posiciones reflejadas tienen el mismo tipo (marítima, culta...), la misma personalidad, la misma unidad única y las mismas elecciones de producción mientras su situación sea la misma. Las ciudades-estado que elige la partida se cambian para que los tipos vayan en parejas. Necesita un mapa espejo (KEK Maps: Mirror Map ...); en cualquier otro mapa se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: Las ruinas no mejoran unidades</Text>
+			<Text>Teamer: Las ruinas no mejoran unidades</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Campamentos bárbaros justos</Text>
+			<Text>Teamer: Campamentos bárbaros justos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Los campamentos bárbaros solo se colocan al inicio: cada civilización recibe el mismo número (ver Campamentos bárbaros por civilización) a una distancia parecida de su inicio, más cerca de ella que de cualquier otra. En un mapa espejo en modo Teamer, los campamentos están reflejados. No aparece ningún campamento nuevo durante el resto de la partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Misiones de ciudades-estado justas</Text>
+			<Text>Teamer: Misiones de ciudades-estado justas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Necesita Ciudades-estado reflejadas. Las ciudades-estado en posiciones reflejadas dan a los jugadores reflejados las mismas misiones al mismo tiempo (la misma misión, la misma maravilla, recurso o Gran Personaje, objetivos reflejados) mientras su situación sea la misma. Necesita un mapa espejo (KEK Maps: Mirror Map ...); en cualquier otro mapa se desactiva sola.</Text>
@@ -131154,25 +131160,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Al principio de la partida, una ciudad-estado construye un Trabajador como segunda producción (y otra vez si lo pierde pronto). Tras los primeros 30 turnos (velocidad Estándar) produce con normalidad. Nunca interrumpe una producción para ello.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: Sin misiones globales de ciudades-estado</Text>
+			<Text>Teamer: Sin misiones globales de ciudades-estado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Las ciudades-estado nunca inician misiones globales (los concursos y misiones en los que puede participar cualquier jugador). Solo dan misiones personales.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: Misiones de ciudades-estado solo para su lado</Text>
+			<Text>Teamer: Misiones de ciudades-estado solo para su lado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Una ciudad-estado solo da misiones a los jugadores que empezaron en su misma mitad del mapa (oeste o este). Una ciudad-estado en la línea central da misiones a ambos lados. Solo si cada equipo empieza en su propia mitad del mapa; si no, se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: algunas reglas están desactivadas</Text>
+			<Text>Teamer: algunas reglas están desactivadas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Desactivadas en esta partida porque este mapa no encaja con ellas: {1_Rules}. Las ciudades-estado reflejadas y las misiones justas necesitan un mapa espejo; las reglas de mitades necesitan que cada equipo empiece en su propia mitad.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Mismas opciones de religión para ambos equipos</Text>
+			<Text>Teamer: Mismas opciones de religión para ambos equipos</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Las creencias solo se ocupan dentro de un equipo. Una creencia de panteón, fundador, seguidor, potenciador o reforma que tomó el otro equipo puede elegirla también tu equipo, sin importar cuándo la tomaron, así que ambos equipos tienen las mismas opciones toda la partida. Dentro de un equipo, cada creencia se sigue pudiendo tomar una sola vez.</Text>
@@ -131201,53 +131207,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Opciones de Teamer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Ruinas justas</Text>
+			<Text>Teamer: Ruinas justas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>La 1.ª ruina de cada jugador da lo que dio la primera 1.ª ruina que abrió alguien, la 2.ª lo que dio la primera 2.ª, y así sucesivamente. Si esa recompensa no se te puede dar en ese momento (por ejemplo, población antes de tener una ciudad), recibes una al azar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Copias extra de lujo +2 de felicidad</Text>
+			<Text>Teamer: Copias extra de lujo +2 de felicidad</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Cada copia extra de un recurso de lujo que conserves (más allá de la primera) da +2 [ICON_HAPPINESS_1] de felicidad.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Revelar tu mitad del mapa</Text>
+			<Text>Teamer: Revelar tu mitad del mapa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>Al inicio, cada jugador ve la mitad del mapa (a la izquierda o a la derecha del centro) en la que empieza su capital. Solo si cada equipo empieza en su propia mitad del mapa; si no, se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: Sin guerra antes del turno</Text>
+			<Text>Teamer: Sin guerra antes del turno</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Los jugadores no pueden declararse la guerra durante los primeros turnos de la partida. Las ciudades-estado y los bárbaros no se ven afectados.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: Sin guerra antes de la era</Text>
+			<Text>Teamer: Sin guerra antes de la era</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Los jugadores no pueden declararse la guerra hasta que algún jugador haya llegado a esta era. Las ciudades-estado y los bárbaros no se ven afectados.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Prohibir la Gran Biblioteca</Text>
+			<Text>Teamer: Prohibir la Gran Biblioteca</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>Nadie puede construir la Gran Biblioteca en esta partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Prohibir la Gran Muralla</Text>
+			<Text>Teamer: Prohibir la Gran Muralla</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>Nadie puede construir la Gran Muralla en esta partida.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Prohibir el Ejército de terracota</Text>
+			<Text>Teamer: Prohibir el Ejército de terracota</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>Nadie puede construir el Ejército de terracota en esta partida.</Text>
@@ -134356,37 +134365,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Une merveille mondiale achevée le même tour par des joueurs d'équipes différentes revient à chacun d'eux. Une par équipe : un coéquipier perd toujours la course (l'or habituel).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance : Panthéon le même tour pour les deux</Text>
+			<Text>Teamer : Panthéon le même tour pour les deux</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Les panthéons fondés le même tour coûtent tous le prix de ce tour (le prix augmente à partir du tour suivant), et un panthéon choisi par une autre équipe ce tour-ci peut encore être choisi. Des coéquipiers ne peuvent pas en partager un. Il en va de même pour les croyances des religions fondées le même tour.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance : Pas de cités-États religieuses</Text>
+			<Text>Teamer : Pas de cités-États religieuses</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Les cités-États religieuses sont remplacées par d'autres cités-États en début de partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance : Cités-États en miroir</Text>
+			<Text>Teamer : Cités-États en miroir</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>Sur une carte miroir, les cités-États placées en miroir ont le même type (maritime, culturelle...), la même personnalité, la même unité unique et les mêmes choix de production tant que leur situation est la même. Les cités-États choisies par la partie sont changées pour que les types aillent par paires. Nécessite une carte miroir (KEK Maps: Mirror Map ...) ; sur toute autre carte, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance : Pas d'amélioration d'unité par les ruines</Text>
+			<Text>Teamer : Pas d'amélioration d'unité par les ruines</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance : Campements barbares équitables</Text>
+			<Text>Teamer : Campements barbares équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Les campements barbares ne sont placés qu'au départ : chaque civilisation en reçoit le même nombre (voir Campements barbares par civilisation) à une distance semblable de son départ, plus près d'elle que de n'importe qui d'autre. Sur une carte miroir en mode Teamer, les campements sont en miroir. Aucun nouveau campement n'apparaît pour le reste de la partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance : Quêtes des cités-États équitables</Text>
+			<Text>Teamer : Quêtes des cités-États équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Nécessite Cités-États en miroir. Les cités-États placées en miroir donnent aux joueurs en miroir les mêmes quêtes au même moment (même quête, même merveille, ressource ou personnage illustre, cibles en miroir) tant que leur situation est la même. Nécessite une carte miroir (KEK Maps: Mirror Map ...) ; sur toute autre carte, la règle se désactive d'elle-même.</Text>
@@ -134410,25 +134419,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>En début de partie, une cité-État produit un Ouvrier en deuxième (et à nouveau si elle le perd tôt). Après les 30 premiers tours (vitesse Standard), elle produit normalement. Elle n'interrompt jamais une production pour cela.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance : Pas de quêtes globales des cités-États</Text>
+			<Text>Teamer : Pas de quêtes globales des cités-États</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Les cités-États ne lancent jamais de quêtes globales (les concours et quêtes auxquels tout joueur peut participer). Elles ne donnent que des quêtes personnelles.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance : Quêtes des cités-États pour leur côté seulement</Text>
+			<Text>Teamer : Quêtes des cités-États pour leur côté seulement</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Une cité-État ne donne des quêtes qu'aux joueurs qui ont commencé sur sa moitié de la carte (ouest ou est). Une cité-État sur la ligne centrale donne des quêtes aux deux côtés. Seulement si chaque équipe commence sur sa propre moitié de la carte ; sinon, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance : certaines règles sont désactivées</Text>
+			<Text>Teamer : certaines règles sont désactivées</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Désactivées pour cette partie, car cette carte ne s'y prête pas : {1_Rules}. Les cités-États en miroir et les quêtes équitables demandent une carte miroir ; les règles de moitiés demandent que chaque équipe commence sur sa propre moitié.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance : Mêmes choix religieux pour les deux équipes</Text>
+			<Text>Teamer : Mêmes choix religieux pour les deux équipes</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Les croyances ne sont prises qu'au sein d'une équipe. Une croyance de panthéon, de fondateur, d'adeptes, de développement ou de réforme prise par l'autre équipe peut quand même être choisie par votre équipe, quel que soit le moment où elle l'a prise : les deux équipes ont donc les mêmes choix toute la partie. Au sein d'une équipe, chaque croyance ne peut toujours être prise qu'une fois.</Text>
@@ -134457,53 +134466,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Options Teamer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance : Ruines équitables</Text>
+			<Text>Teamer : Ruines équitables</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>La 1re ruine de chaque joueur donne ce qu'a donné la première 1re ruine ouverte par quiconque, la 2e ce qu'a donné la première 2e, et ainsi de suite. Si cette récompense ne peut pas vous être donnée à ce moment-là (par exemple de la population avant d'avoir une ville), vous en recevez une au hasard.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance : Copies de luxe en plus +2 bonheur</Text>
+			<Text>Teamer : Copies de luxe en plus +2 bonheur</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Chaque copie en plus d'une ressource de luxe que vous gardez (au-delà de la première) donne +2 [ICON_HAPPINESS_1] bonheur.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance : Révéler votre moitié de la carte</Text>
+			<Text>Teamer : Révéler votre moitié de la carte</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>Au départ, chaque joueur voit la moitié de la carte (à gauche ou à droite du milieu) où sa capitale commence. Seulement si chaque équipe commence sur sa propre moitié de la carte ; sinon, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance : Pas de guerre avant le tour</Text>
+			<Text>Teamer : Pas de guerre avant le tour</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Les joueurs ne peuvent pas se déclarer la guerre pendant les premiers tours de la partie. Les cités-États et les barbares ne sont pas concernés.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance : Pas de guerre avant l'ère</Text>
+			<Text>Teamer : Pas de guerre avant l'ère</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Les joueurs ne peuvent pas se déclarer la guerre tant qu'aucun joueur n'a atteint cette ère. Les cités-États et les barbares ne sont pas concernés.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance : Interdire la Grande bibliothèque</Text>
+			<Text>Teamer : Interdire la Grande bibliothèque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>Personne ne peut construire la Grande bibliothèque dans cette partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance : Interdire la Grande muraille</Text>
+			<Text>Teamer : Interdire la Grande muraille</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>Personne ne peut construire la Grande muraille dans cette partie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance : Interdire l'Armée de terre cuite</Text>
+			<Text>Teamer : Interdire l'Armée de terre cuite</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>Personne ne peut construire l'Armée de terre cuite dans cette partie.</Text>
@@ -137612,37 +137624,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Una meraviglia mondiale completata nello stesso turno da giocatori di squadre diverse va a ciascuno di loro. Una per squadra: un compagno di squadra perde comunque la gara (il solito oro).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Pantheon nello stesso turno per entrambi</Text>
+			<Text>Teamer: Pantheon nello stesso turno per entrambi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>I pantheon fondati nello stesso turno costano tutti il prezzo di quel turno (il prezzo sale dal turno successivo), e un pantheon scelto da un'altra squadra in questo turno si può ancora scegliere. I compagni di squadra non possono condividerne uno. Lo stesso vale per le credenze delle religioni fondate nello stesso turno.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: Niente città-stato religiose</Text>
+			<Text>Teamer: Niente città-stato religiose</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Le città-stato religiose vengono sostituite con altre città-stato all'inizio della partita.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Città-stato speculari</Text>
+			<Text>Teamer: Città-stato speculari</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>Su una mappa speculare, le città-stato in posizioni speculari hanno lo stesso tipo (marittima, colta...), la stessa personalità, la stessa unità unica e le stesse scelte di produzione finché la loro situazione è la stessa. Le città-stato scelte dalla partita vengono cambiate in modo che i tipi vadano a coppie. Richiede una mappa speculare (KEK Maps: Mirror Map ...); su qualsiasi altra mappa si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: Le rovine non migliorano le unità</Text>
+			<Text>Teamer: Le rovine non migliorano le unità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Accampamenti barbari equi</Text>
+			<Text>Teamer: Accampamenti barbari equi</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Gli accampamenti barbari vengono piazzati solo all'inizio: ogni civiltà ne riceve lo stesso numero (vedi Accampamenti barbari per civiltà) a una distanza simile dal suo inizio, più vicini a lei che a chiunque altro. Su una mappa speculare in modalità Teamer gli accampamenti sono speculari. Per il resto della partita non compare nessun nuovo accampamento.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Missioni delle città-stato eque</Text>
+			<Text>Teamer: Missioni delle città-stato eque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Richiede Città-stato speculari. Le città-stato in posizioni speculari danno ai giocatori speculari le stesse missioni nello stesso momento (stessa missione, stessa meraviglia, risorsa o Grande Personaggio, obiettivi speculari) finché la loro situazione è la stessa. Richiede una mappa speculare (KEK Maps: Mirror Map ...); su qualsiasi altra mappa si disattiva da sola.</Text>
@@ -137666,25 +137678,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A inizio partita una città-stato produce un Lavoratore come seconda produzione (e di nuovo se lo perde presto). Dopo i primi 30 turni (velocità Standard) produce normalmente. Non interrompe mai una produzione per farlo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: Niente missioni globali delle città-stato</Text>
+			<Text>Teamer: Niente missioni globali delle città-stato</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Le città-stato non avviano mai missioni globali (le gare e le missioni a cui può partecipare ogni giocatore). Danno solo missioni personali.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: Missioni delle città-stato solo per il proprio lato</Text>
+			<Text>Teamer: Missioni delle città-stato solo per il proprio lato</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Una città-stato dà missioni solo ai giocatori che hanno iniziato nella sua stessa metà della mappa (ovest o est). Una città-stato sulla linea centrale dà missioni a entrambi i lati. Solo se ogni squadra inizia nella propria metà della mappa; altrimenti si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: alcune regole sono disattivate</Text>
+			<Text>Teamer: alcune regole sono disattivate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Disattivate in questa partita perché la mappa non è adatta: {1_Rules}. Le città-stato speculari e le missioni eque richiedono una mappa speculare; le regole delle metà richiedono che ogni squadra parta nella propria metà.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Stesse scelte religiose per entrambe le squadre</Text>
+			<Text>Teamer: Stesse scelte religiose per entrambe le squadre</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Le credenze vengono occupate solo all'interno di una squadra. Una credenza di pantheon, fondatore, seguace, miglioratore o riforma presa dall'altra squadra può comunque essere scelta dalla tua, in qualunque momento l'abbiano presa, così entrambe le squadre hanno le stesse scelte per tutta la partita. All'interno di una squadra ogni credenza si può ancora prendere una sola volta.</Text>
@@ -137713,53 +137725,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Opzioni Teamer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Rovine eque</Text>
+			<Text>Teamer: Rovine eque</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>La 1ª rovina di ogni giocatore dà ciò che ha dato la prima 1ª rovina aperta da chiunque, la 2ª ciò che ha dato la prima 2ª, e così via. Se quella ricompensa non ti può essere data in quel momento (per esempio popolazione prima di avere una città), ne ricevi una casuale.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Copie di lusso in più +2 felicità</Text>
+			<Text>Teamer: Copie di lusso in più +2 felicità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Ogni copia in più di una risorsa di lusso che tieni (oltre la prima) dà +2 [ICON_HAPPINESS_1] felicità.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Rivela la tua metà della mappa</Text>
+			<Text>Teamer: Rivela la tua metà della mappa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>All'inizio ogni giocatore vede la metà della mappa (a sinistra o a destra del centro) in cui inizia la sua capitale. Solo se ogni squadra inizia nella propria metà della mappa; altrimenti si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: Niente guerra prima del turno</Text>
+			<Text>Teamer: Niente guerra prima del turno</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>I giocatori non possono dichiararsi guerra durante i primi turni della partita. Città-stato e barbari non sono coinvolti.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: Niente guerra prima dell'era</Text>
+			<Text>Teamer: Niente guerra prima dell'era</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>I giocatori non possono dichiararsi guerra finché nessun giocatore ha raggiunto questa era. Città-stato e barbari non sono coinvolti.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Vieta la Grande Biblioteca</Text>
+			<Text>Teamer: Vieta la Grande Biblioteca</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>In questa partita nessuno può costruire la Grande Biblioteca.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Vieta la Grande Muraglia</Text>
+			<Text>Teamer: Vieta la Grande Muraglia</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>In questa partita nessuno può costruire la Grande Muraglia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Vieta l'Esercito di terracotta</Text>
+			<Text>Teamer: Vieta l'Esercito di terracotta</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>In questa partita nessuno può costruire l'Esercito di terracotta.</Text>
@@ -140868,37 +140883,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>異なるチームのプレイヤーが同じターンに完成させた世界遺産は、それぞれが手に入れます。1チームにつき1つ: チームメイトは従来どおり競争に負けます(通常のゴールド)。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: 同じターンのパンテオン信仰は両方に</Text>
+			<Text>Teamer: 同じターンのパンテオン信仰は両方に</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>同じターンに創始されたパンテオン信仰はすべてそのターンの価格になり(価格は次のターンから上がります)、他のチームがこのターンに選んだパンテオン信仰もまだ選べます。チームメイト同士では共有できません。同じターンに創始された宗教の信仰も同様です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: 宗教的な都市国家なし</Text>
+			<Text>Teamer: 宗教的な都市国家なし</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>宗教的な都市国家は、ゲーム開始時に他の都市国家と入れ替えられます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: ミラー都市国家</Text>
+			<Text>Teamer: ミラー都市国家</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>ミラーマップでは、ミラー位置の都市国家は同じタイプ(海洋、文化…)、同じ性格、同じユニークユニットになり、状況が同じ間は同じものを生産します。タイプが対になるように、ゲームの都市国家の選択が変更されます。ミラーマップ(KEK Maps: Mirror Map ...)が必要です。他のマップでは自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: 遺跡でユニットをアップグレードしない</Text>
+			<Text>Teamer: 遺跡でユニットをアップグレードしない</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: 公平な蛮族の野営地</Text>
+			<Text>Teamer: 公平な蛮族の野営地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>蛮族の野営地はゲーム開始時にだけ配置されます。各文明は同じ数(「文明ごとの蛮族の野営地」参照)を、開始地点から同じくらいの距離で、他の誰よりもその文明に近い場所に得ます。Teamerモードのミラーマップでは野営地もミラー配置です。ゲームの残りの間、新しい野営地は現れません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: 公平な都市国家のクエスト</Text>
+			<Text>Teamer: 公平な都市国家のクエスト</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>「ミラー都市国家」が必要です。ミラー位置の都市国家は、状況が同じ間、ミラー関係のプレイヤーに同じクエストを同時に出します(同じクエスト、同じ遺産・資源・偉人、ミラーの対象)。ミラーマップ(KEK Maps: Mirror Map ...)が必要です。他のマップでは自動的に無効になります。</Text>
@@ -140922,25 +140937,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>ゲーム開始時、都市国家は2番目の生産として労働者を作ります(序盤に失った場合も再び作ります)。最初の30ターン(標準速度)が過ぎると通常どおり生産します。そのために生産を中断することはありません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: 都市国家のグローバルクエストなし</Text>
+			<Text>Teamer: 都市国家のグローバルクエストなし</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>都市国家はグローバルクエスト(全プレイヤーが参加できるコンテストやクエスト)を一切出しません。個人向けのクエストだけを出します。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: 都市国家のクエストは自分の側だけ</Text>
+			<Text>Teamer: 都市国家のクエストは自分の側だけ</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>都市国家は、マップの自分と同じ半分(西または東)から開始したプレイヤーにだけクエストを出します。中央線上の都市国家は両側にクエストを出します。各チームが自分の半分から開始する場合のみ有効です。そうでなければ自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: 一部のルールが無効です</Text>
+			<Text>Teamer: 一部のルールが無効です</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>このマップには合わないため、このゲームでは無効です: {1_Rules}。ミラー都市国家と公平なクエストにはミラーマップが必要です。マップの半分に関するルールには、各チームが自分の半分から開始する必要があります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: 両チームに同じ宗教の選択肢</Text>
+			<Text>Teamer: 両チームに同じ宗教の選択肢</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>信仰が取られるのはチーム内だけです。相手チームが取ったパンテオン信仰、創始者、信徒、強化、改革の信仰は、いつ取られたかに関係なくあなたのチームも選べるので、両チームはゲームを通して同じ選択肢を持ちます。チーム内では、各信仰は引き続き1回しか取れません。</Text>
@@ -140969,53 +140984,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Teamerオプション</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: 公平な遺跡</Text>
+			<Text>Teamer: 公平な遺跡</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>各プレイヤーの1つ目の遺跡は、誰かが最初に開けた1つ目の遺跡と同じものを、2つ目は最初の2つ目と同じものを与えます(以下同様)。その報酬をその時点で受け取れない場合(例: 都市を持つ前の人口)は、ランダムな報酬になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: 余分な高級資源で幸福度+2</Text>
+			<Text>Teamer: 余分な高級資源で幸福度+2</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>手元に残した高級資源の余分なコピー(1つ目を超える分)1つごとに +2 [ICON_HAPPINESS_1] 幸福度を得ます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: マップの自分の半分を公開</Text>
+			<Text>Teamer: マップの自分の半分を公開</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>ゲーム開始時、各プレイヤーは首都が開始したマップの半分(中央の左または右)を見ることができます。各チームが自分の半分から開始する場合のみ有効です。そうでなければ自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: このターンまで戦争禁止</Text>
+			<Text>Teamer: このターンまで戦争禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>ゲーム最初の数ターンの間、プレイヤー同士は宣戦布告できません。都市国家と蛮族は対象外です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: この時代まで戦争禁止</Text>
+			<Text>Teamer: この時代まで戦争禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>いずれかのプレイヤーがこの時代に到達するまで、プレイヤー同士は宣戦布告できません。都市国家と蛮族は対象外です。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: アレクサンドリア図書館を禁止</Text>
+			<Text>Teamer: アレクサンドリア図書館を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>このゲームでは誰もアレクサンドリア図書館を建設できません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: 万里の長城を禁止</Text>
+			<Text>Teamer: 万里の長城を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>このゲームでは誰も万里の長城を建設できません。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: 兵馬俑を禁止</Text>
+			<Text>Teamer: 兵馬俑を禁止</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>このゲームでは誰も兵馬俑を建設できません。</Text>
@@ -144124,37 +144142,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>서로 다른 팀의 플레이어가 같은 턴에 완성한 세계 불가사의는 각자 얻습니다. 팀당 하나: 같은 팀원은 여전히 경쟁에서 집니다(평소의 금).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: 같은 턴의 종교관은 양쪽 모두에게</Text>
+			<Text>Teamer: 같은 턴의 종교관은 양쪽 모두에게</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>같은 턴에 창시된 종교관은 모두 그 턴의 가격이 들고(가격은 다음 턴부터 오릅니다), 다른 팀이 이번 턴에 고른 종교관도 여전히 고를 수 있습니다. 같은 팀끼리는 공유할 수 없습니다. 같은 턴에 창시된 종교의 교리도 마찬가지입니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: 종교 도시 국가 없음</Text>
+			<Text>Teamer: 종교 도시 국가 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>종교 도시 국가는 게임 시작 때 다른 도시 국가로 바뀝니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: 미러 도시 국가</Text>
+			<Text>Teamer: 미러 도시 국가</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>미러 맵에서 대칭 위치의 도시 국가는 같은 유형(해양, 문화...), 같은 성격, 같은 고유 유닛을 가지며, 상황이 같은 동안 같은 생산을 선택합니다. 유형이 짝을 이루도록 게임의 도시 국가 선택이 바뀝니다. 미러 맵(KEK Maps: Mirror Map ...)이 필요하며, 다른 맵에서는 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: 유적에서 유닛 업그레이드 없음</Text>
+			<Text>Teamer: 유적에서 유닛 업그레이드 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: 공정한 야만인 주둔지</Text>
+			<Text>Teamer: 공정한 야만인 주둔지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>야만인 주둔지는 게임 시작 때만 배치됩니다. 각 문명은 같은 수(문명당 야만인 주둔지 참고)를 시작 지점에서 비슷한 거리, 다른 누구보다 그 문명에 더 가까운 곳에 받습니다. Teamer 모드의 미러 맵에서는 주둔지도 대칭으로 배치됩니다. 남은 게임 동안 새 주둔지는 나타나지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: 공정한 도시 국가 임무</Text>
+			<Text>Teamer: 공정한 도시 국가 임무</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>미러 도시 국가가 필요합니다. 대칭 위치의 도시 국가는 상황이 같은 동안 대칭 관계의 플레이어에게 같은 임무를 같은 때에 줍니다(같은 임무, 같은 불가사의, 자원 또는 위인, 대칭 대상). 미러 맵(KEK Maps: Mirror Map ...)이 필요하며, 다른 맵에서는 자동으로 꺼집니다.</Text>
@@ -144178,25 +144196,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>게임 초반에 도시 국가는 두 번째 생산으로 노동자를 만듭니다(초반에 잃으면 다시 만듭니다). 처음 30턴(표준 속도)이 지나면 평소대로 생산합니다. 이를 위해 생산을 중단하지는 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: 도시 국가 전체 임무 없음</Text>
+			<Text>Teamer: 도시 국가 전체 임무 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>도시 국가는 전체 임무(모든 플레이어가 참여할 수 있는 경쟁과 임무)를 시작하지 않습니다. 개인 임무만 줍니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: 도시 국가 임무는 같은 쪽에만</Text>
+			<Text>Teamer: 도시 국가 임무는 같은 쪽에만</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>도시 국가는 맵에서 자신과 같은 절반(서쪽 또는 동쪽)에서 시작한 플레이어에게만 임무를 줍니다. 중앙선 위의 도시 국가는 양쪽 모두에게 임무를 줍니다. 각 팀이 자기 절반에서 시작할 때만 적용되며, 그렇지 않으면 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: 일부 규칙이 꺼졌습니다</Text>
+			<Text>Teamer: 일부 규칙이 꺼졌습니다</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>이 맵에 맞지 않아 이번 게임에서는 꺼졌습니다: {1_Rules}. 미러 도시 국가와 공정한 퀘스트에는 미러 맵이 필요하고, 맵 절반 규칙에는 각 팀이 자기 절반에서 시작해야 합니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: 두 팀에 같은 종교 선택지</Text>
+			<Text>Teamer: 두 팀에 같은 종교 선택지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>교리는 팀 안에서만 선점됩니다. 상대 팀이 가져간 종교관, 창시자, 신자, 향상, 개혁 교리는 언제 가져갔든 우리 팀도 고를 수 있어서, 두 팀은 게임 내내 같은 선택지를 갖습니다. 팀 안에서는 각 교리를 여전히 한 번만 가져갈 수 있습니다.</Text>
@@ -144225,53 +144243,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Teamer 옵션</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: 공정한 유적</Text>
+			<Text>Teamer: 공정한 유적</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>모든 플레이어의 첫 번째 유적은 누군가 처음 연 첫 번째 유적과 같은 보상을, 두 번째는 처음 연 두 번째와 같은 보상을 줍니다(이후도 마찬가지). 그 보상을 그때 받을 수 없으면(예: 도시가 생기기 전의 인구) 무작위 보상을 받습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: 추가 사치 자원 사본 행복 +2</Text>
+			<Text>Teamer: 추가 사치 자원 사본 행복 +2</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>보유한 사치 자원의 추가 사본(첫 번째를 넘는 것) 하나마다 +2 [ICON_HAPPINESS_1] 행복을 얻습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: 맵의 내 쪽 절반 공개</Text>
+			<Text>Teamer: 맵의 내 쪽 절반 공개</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>게임 시작 때 각 플레이어는 수도가 시작한 맵의 절반(중앙의 왼쪽 또는 오른쪽)을 볼 수 있습니다. 각 팀이 자기 절반에서 시작할 때만 적용되며, 그렇지 않으면 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: 이 턴 전까지 전쟁 금지</Text>
+			<Text>Teamer: 이 턴 전까지 전쟁 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>게임의 처음 몇 턴 동안 플레이어끼리 전쟁을 선포할 수 없습니다. 도시 국가와 야만인은 영향을 받지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: 이 시대 전까지 전쟁 금지</Text>
+			<Text>Teamer: 이 시대 전까지 전쟁 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>어느 플레이어든 이 시대에 도달하기 전까지 플레이어끼리 전쟁을 선포할 수 없습니다. 도시 국가와 야만인은 영향을 받지 않습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: 알렉산드리아 도서관 금지</Text>
+			<Text>Teamer: 알렉산드리아 도서관 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>이 게임에서는 아무도 알렉산드리아 도서관을 건설할 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: 만리장성 금지</Text>
+			<Text>Teamer: 만리장성 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>이 게임에서는 아무도 만리장성을 건설할 수 없습니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: 병마용 금지</Text>
+			<Text>Teamer: 병마용 금지</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>이 게임에서는 아무도 병마용을 건설할 수 없습니다.</Text>
@@ -147380,37 +147401,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Cud świata ukończony w tej samej turze przez graczy różnych drużyn dostaje każdy z nich. Jeden na drużynę: członek drużyny nadal przegrywa wyścig (zwykłe złoto).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Panteon w tej samej turze dla obu</Text>
+			<Text>Teamer: Panteon w tej samej turze dla obu</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Panteony założone w tej samej turze kosztują wszystkie cenę tej tury (cena rośnie od następnej tury), a panteon wybrany w tej turze przez inną drużynę wciąż można wybrać. Członkowie drużyny nie mogą dzielić jednego. To samo dotyczy wierzeń religii założonych w tej samej turze.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: Bez religijnych miast-państw</Text>
+			<Text>Teamer: Bez religijnych miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Religijne miasta-państwa są na początku gry zamieniane na inne miasta-państwa.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Lustrzane miasta-państwa</Text>
+			<Text>Teamer: Lustrzane miasta-państwa</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>Na mapie lustrzanej miasta-państwa w lustrzanych miejscach mają ten sam typ (morskie, kulturalne...), ten sam charakter, tę samą unikalną jednostkę i te same wybory produkcji, dopóki ich sytuacja jest taka sama. Miasta-państwa wybrane przez grę są zmieniane tak, by typy tworzyły pary. Wymaga mapy lustrzanej (KEK Maps: Mirror Map ...); na każdej innej mapie wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: Ruiny nie ulepszają jednostek</Text>
+			<Text>Teamer: Ruiny nie ulepszają jednostek</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Uczciwe obozy barbarzyńców</Text>
+			<Text>Teamer: Uczciwe obozy barbarzyńców</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Obozy barbarzyńców pojawiają się tylko na starcie: każda cywilizacja dostaje tyle samo (patrz Obozy barbarzyńców na cywilizację) w podobnej odległości od swojego startu, bliżej niej niż kogokolwiek innego. Na mapie lustrzanej w trybie Teamer obozy są lustrzane. Do końca gry nie pojawia się żaden nowy obóz.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Uczciwe zadania miast-państw</Text>
+			<Text>Teamer: Uczciwe zadania miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Wymaga Lustrzanych miast-państw. Miasta-państwa w lustrzanych miejscach dają lustrzanym graczom te same zadania w tym samym czasie (to samo zadanie, ten sam cud, surowiec lub Wielka Postać, lustrzane cele), dopóki ich sytuacja jest taka sama. Wymaga mapy lustrzanej (KEK Maps: Mirror Map ...); na każdej innej mapie wyłącza się samo.</Text>
@@ -147434,25 +147455,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Na początku gry miasto-państwo buduje Robotnika jako drugą produkcję (i znowu, jeśli wcześnie go straci). Po pierwszych 30 turach (prędkość Standardowa) buduje normalnie. Nigdy nie przerywa w tym celu produkcji.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: Bez globalnych zadań miast-państw</Text>
+			<Text>Teamer: Bez globalnych zadań miast-państw</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Miasta-państwa nigdy nie rozpoczynają globalnych zadań (konkursów i zadań, w których może brać udział każdy gracz). Dają tylko zadania osobiste.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: Zadania miast-państw tylko dla swojej strony</Text>
+			<Text>Teamer: Zadania miast-państw tylko dla swojej strony</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Miasto-państwo daje zadania tylko graczom, którzy zaczęli na jego połowie mapy (zachód lub wschód). Miasto-państwo na linii środkowej daje zadania obu stronom. Tylko gdy każda drużyna zaczyna na swojej połowie mapy; inaczej wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: część zasad jest wyłączona</Text>
+			<Text>Teamer: część zasad jest wyłączona</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Wyłączone w tej grze, bo ta mapa do nich nie pasuje: {1_Rules}. Lustrzane miasta-państwa i uczciwe zadania wymagają mapy lustrzanej; zasady połówek mapy wymagają, by każda drużyna zaczynała na swojej połowie.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Te same wybory religijne dla obu drużyn</Text>
+			<Text>Teamer: Te same wybory religijne dla obu drużyn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Wierzenia są zajmowane tylko w obrębie drużyny. Wierzenie panteonu, założyciela, wyznawcy, rozwinięcia lub reformacji, które wzięła druga drużyna, twoja drużyna wciąż może wybrać, niezależnie od tego, kiedy je wzięto, więc obie drużyny mają przez całą grę te same wybory. W obrębie drużyny każde wierzenie nadal można wziąć tylko raz.</Text>
@@ -147481,53 +147502,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Opcje Teamer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Uczciwe ruiny</Text>
+			<Text>Teamer: Uczciwe ruiny</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>1. ruina każdego gracza daje to, co dała pierwsza 1. ruina otwarta przez kogokolwiek, 2. to, co dała pierwsza 2., i tak dalej. Jeśli tej nagrody nie można ci w tej chwili dać (na przykład ludność, zanim masz miasto), dostajesz losową.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Dodatkowe kopie dóbr luksusowych +2 zadowolenia</Text>
+			<Text>Teamer: Dodatkowe kopie dóbr luksusowych +2 zadowolenia</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Każda dodatkowa kopia dobra luksusowego, którą zatrzymujesz (ponad pierwszą), daje +2 [ICON_HAPPINESS_1] zadowolenia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Odkryj swoją połowę mapy</Text>
+			<Text>Teamer: Odkryj swoją połowę mapy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>Na starcie każdy gracz widzi połowę mapy (na lewo lub na prawo od środka), na której zaczyna jego stolica. Tylko gdy każda drużyna zaczyna na swojej połowie mapy; inaczej wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: Bez wojny przed turą</Text>
+			<Text>Teamer: Bez wojny przed turą</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Gracze nie mogą wypowiadać sobie wojny w pierwszych turach gry. Nie dotyczy miast-państw ani barbarzyńców.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: Bez wojny przed epoką</Text>
+			<Text>Teamer: Bez wojny przed epoką</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Gracze nie mogą wypowiadać sobie wojny, dopóki któryś z graczy nie osiągnie tej epoki. Nie dotyczy miast-państw ani barbarzyńców.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Zakaz Wielkiej Biblioteki</Text>
+			<Text>Teamer: Zakaz Wielkiej Biblioteki</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>W tej grze nikt nie może zbudować Wielkiej Biblioteki.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Zakaz Wielkiego Muru</Text>
+			<Text>Teamer: Zakaz Wielkiego Muru</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>W tej grze nikt nie może zbudować Wielkiego Muru.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Zakaz Terakotowej Armii</Text>
+			<Text>Teamer: Zakaz Terakotowej Armii</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>W tej grze nikt nie może zbudować Terakotowej Armii.</Text>
@@ -150655,37 +150679,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Мировое чудо, достроенное в один ход игроками разных команд, получает каждый из них. Одно на команду: союзник по команде проигрывает гонку как обычно (золото).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance: Пантеон в один ход — обоим</Text>
+			<Text>Teamer: Пантеон в один ход — обоим</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>Пантеоны, основанные в один ход, стоят одинаково (цена растёт со следующего хода), а пантеон, выбранный другой командой в этот же ход, ещё можно выбрать. Союзники по команде делить не могут. То же для верований религий, основанных в один ход.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance: Без религиозных городов-государств</Text>
+			<Text>Teamer: Без религиозных городов-государств</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>Религиозные города-государства в начале игры заменяются другими.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance: Зеркальные города-государства</Text>
+			<Text>Teamer: Зеркальные города-государства</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>На зеркальной карте города-государства на зеркальных местах получают одинаковый тип (морской, культурный...), одинаковый характер, одинаковый уникальный юнит и одинаковые постройки, пока их положение одинаково. Выбор городов-государств меняется так, чтобы типы шли парами. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance: Руины не улучшают юниты</Text>
+			<Text>Teamer: Руины не улучшают юниты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance: Честные лагеря варваров</Text>
+			<Text>Teamer: Честные лагеря варваров</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>Лагеря варваров ставятся только в начале игры: каждая цивилизация получает одинаковое число (см. «Лагерей варваров на цивилизацию») на похожем расстоянии от своего старта, ближе к ней, чем к кому-либо ещё. На зеркальной карте в режиме Teamer лагеря зеркальные. До конца игры новые лагеря не появляются.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance: Честные задания городов-государств</Text>
+			<Text>Teamer: Честные задания городов-государств</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>Нужны зеркальные города-государства. Города-государства на зеркальных местах дают зеркальным игрокам одинаковые задания в одно и то же время (то же задание, то же чудо, ресурс или Великий человек, зеркальные цели), пока их положение одинаково. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
@@ -150709,25 +150733,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>В начале игры город-государство вторым строит Рабочего (и снова, если рано его потеряет). После первых 30 ходов (средняя скорость) он строит как обычно. Ради этого он никогда не прерывает постройку.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance: Без общих заданий городов-государств</Text>
+			<Text>Teamer: Без общих заданий городов-государств</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>Города-государства никогда не начинают общие задания (состязания и задания, в которых может участвовать любой игрок). Они дают только личные задания.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance: Задания города-государства только для своей стороны</Text>
+			<Text>Teamer: Задания города-государства только для своей стороны</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>Город-государство даёт задания только игрокам, которые начали на его половине карты (запад или восток). Город-государство на средней линии даёт задания обеим сторонам. Только если каждая команда начинает на своей половине карты; иначе отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance: часть правил отключена</Text>
+			<Text>Teamer: часть правил отключена</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>Отключено в этой игре, потому что эта карта им не подходит: {1_Rules}. Зеркальным городам-государствам и честным заданиям нужна зеркальная карта; правилам половин карты нужно, чтобы каждая команда начинала на своей половине.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance: Одинаковый выбор религии для обеих команд</Text>
+			<Text>Teamer: Одинаковый выбор религии для обеих команд</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>Верования занимаются только внутри команды. Верование пантеона, основателя, почитателя, укрепления или реформации, взятое другой командой, ваша команда всё равно может выбрать, когда бы его ни взяли, так что у обеих команд всю игру одинаковый выбор. Внутри команды каждое верование по-прежнему можно взять только один раз.</Text>
@@ -150756,53 +150780,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Настройки Teamer</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance: Честные руины</Text>
+			<Text>Teamer: Честные руины</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>1-я руина каждого игрока даёт то же, что первая 1-я руина в игре, 2-я — то же, что первая 2-я, и так далее. Если такую награду дать нельзя (например, население без города), — случайная.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance: Лишние копии роскоши +2 настроения</Text>
+			<Text>Teamer: Лишние копии роскоши +2 настроения</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>Каждая лишняя копия ресурса роскоши, которую вы оставили себе (сверх первой), даёт +2 [ICON_HAPPINESS_1] настроения.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance: Открыть свою половину карты</Text>
+			<Text>Teamer: Открыть свою половину карты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>В начале игры каждый игрок видит ту половину карты (слева или справа от середины), где стоит его столица. Только если каждая команда начинает на своей половине карты; иначе отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance: Без войны до хода</Text>
+			<Text>Teamer: Без войны до хода</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>Игроки не могут объявлять друг другу войну в первые ходы игры. Города-государства и варвары не затронуты.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance: Без войны до эпохи</Text>
+			<Text>Teamer: Без войны до эпохи</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>Игроки не могут объявлять друг другу войну, пока кто-то из игроков не достигнет этой эпохи. Города-государства и варвары не затронуты.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance: Запрет — Александрийская библиотека</Text>
+			<Text>Teamer: Запрет — Александрийская библиотека</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>В этой игре никто не может построить: Александрийская библиотека.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance: Запрет — Великая стена</Text>
+			<Text>Teamer: Запрет — Великая стена</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>В этой игре никто не может построить: Великая стена.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance: Запрет — Терракотовая армия</Text>
+			<Text>Teamer: Запрет — Терракотовая армия</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>В этой игре никто не может построить: Терракотовая армия.</Text>
@@ -153981,37 +154008,37 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>不同隊伍的玩家在同一回合完成的世界奇觀，每人都會得到。每隊一個：隊友仍然會輸掉競賽（照常得到金錢）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS">
-			<Text>TeamerBalance：同回合萬神殿雙方都有</Text>
+			<Text>Teamer：同回合萬神殿雙方都有</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SAME_TURN_PANTHEONS_HELP">
 			<Text>同一回合創立的萬神殿都按該回合的價格計算（價格從下一回合起上漲），而其他隊伍在本回合選的萬神殿仍可選擇。隊友之間不能共用。同一回合創立的宗教的信條也一樣。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS">
-			<Text>TeamerBalance：沒有宗教城邦</Text>
+			<Text>Teamer：沒有宗教城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RELIGIOUS_CS_HELP">
 			<Text>宗教城邦會在遊戲開始時換成其他城邦。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES">
-			<Text>TeamerBalance：鏡像城邦</Text>
+			<Text>Teamer：鏡像城邦</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_MIRRORED_CITY_STATES_HELP">
 			<Text>在鏡像地圖上，位於鏡像位置的城邦有相同類型（海洋、文化……）、相同性格、相同特色單位，且在情況相同時做相同的生產選擇。遊戲選出的城邦會被調整，使類型成對。需要鏡像地圖（KEK Maps: Mirror Map ...）；在任何其他地圖上會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE">
-			<Text>TeamerBalance：遺跡不升級單位</Text>
+			<Text>Teamer：遺跡不升級單位</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
 			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
-			<Text>TeamerBalance：公平蠻族營地</Text>
+			<Text>Teamer：公平蠻族營地</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS_HELP">
 			<Text>蠻族營地只在遊戲開始時放置：每個文明得到相同數量（見每個文明的蠻族營地），與起始位置距離相近，離它比離其他任何人都近。在 Teamer 模式的鏡像地圖上，營地也是鏡像的。之後整局都不會出現新營地。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS">
-			<Text>TeamerBalance：公平城邦任務</Text>
+			<Text>Teamer：公平城邦任務</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_CS_QUESTS_HELP">
 			<Text>需要鏡像城邦。在情況相同時，位於鏡像位置的城邦會同時給鏡像玩家相同的任務（相同任務、相同奇觀、資源或偉人、鏡像目標）。需要鏡像地圖（KEK Maps: Mirror Map ...）；在任何其他地圖上會自動關閉。</Text>
@@ -154035,25 +154062,25 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>遊戲開始時，城邦的第二項生產是工人（若早期失去也會再生產）。前 30 回合（標準速度）過後，城邦照常生產。它不會為此中斷生產。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS">
-			<Text>TeamerBalance：沒有城邦全體任務</Text>
+			<Text>Teamer：沒有城邦全體任務</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_GLOBAL_CS_QUESTS_HELP">
 			<Text>城邦從不發起全體任務（所有玩家都能參加的競賽和任務），只給個人任務。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE">
-			<Text>TeamerBalance：城邦任務只給自己這一側</Text>
+			<Text>Teamer：城邦任務只給自己這一側</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_QUESTS_OWN_SIDE_HELP">
 			<Text>城邦只給在地圖同一半（西或東）開始的玩家任務。位於中線上的城邦會給兩側任務。只在每隊從自己的一半開始時生效；否則會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF_SUMMARY">
-			<Text>TeamerBalance：部分規則已關閉</Text>
+			<Text>Teamer：部分規則已關閉</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
 			<Text>此地圖不適用，以下規則在本局關閉：{1_Rules}。鏡像城邦與公平任務需要鏡像地圖；半張地圖的規則需要每隊從自己的一半開始。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
-			<Text>TeamerBalance：兩隊有相同的宗教選擇</Text>
+			<Text>Teamer：兩隊有相同的宗教選擇</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS_HELP">
 			<Text>信條只在隊伍內被佔用。對方隊伍取得的萬神殿、創立者、追隨者、強化者或宗教改革信條，無論何時取得，你的隊伍仍可選擇，因此兩隊整局都有相同的選擇。在隊伍內，每個信條仍然只能取得一次。</Text>
@@ -154082,53 +154109,56 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_NORMAL">
 			<Text>FFA</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TEAMER_OPTIONS_HEADER">
+			<Text>Teamer 選項</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAMER_MODE_TEAMER">
 			<Text>Teamer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS">
-			<Text>TeamerBalance：公平遺跡</Text>
+			<Text>Teamer：公平遺跡</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_RUINS_HELP">
 			<Text>每位玩家的第 1 個遺跡給出任何人最先打開的第 1 個遺跡的獎勵，第 2 個給出最先的第 2 個的獎勵，依此類推。如果當時無法給你該獎勵（例如在擁有城市前的人口），你會得到隨機獎勵。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS">
-			<Text>TeamerBalance：多餘奢侈品 +2 快樂</Text>
+			<Text>Teamer：多餘奢侈品 +2 快樂</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_EXTRA_LUXURY_HAPPINESS_HELP">
 			<Text>你保留的每一份多餘奢侈品（第一份以外）提供 +2 [ICON_HAPPINESS_1] 快樂。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF">
-			<Text>TeamerBalance：顯示你那一半地圖</Text>
+			<Text>Teamer：顯示你那一半地圖</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_REVEAL_OWN_HALF_HELP">
 			<Text>遊戲開始時，每位玩家能看到首都所在的那一半地圖（中線的左邊或右邊）。只在每隊從自己的一半開始時生效；否則會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS">
-			<Text>TeamerBalance：此回合前不得開戰</Text>
+			<Text>Teamer：此回合前不得開戰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_TURNS_HELP">
 			<Text>在遊戲最初的幾個回合中，玩家之間不能宣戰。城邦和蠻族不受影響。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA">
-			<Text>TeamerBalance：此時代前不得開戰</Text>
+			<Text>Teamer：此時代前不得開戰</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_WAR_ERA_HELP">
 			<Text>在任何玩家到達此時代之前，玩家之間不能宣戰。城邦和蠻族不受影響。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY">
-			<Text>TeamerBalance：禁止大圖書館</Text>
+			<Text>Teamer：禁止大圖書館</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_LIBRARY_HELP">
 			<Text>本局中任何人都不能建造大圖書館。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL">
-			<Text>TeamerBalance：禁止長城</Text>
+			<Text>Teamer：禁止長城</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_GREAT_WALL_HELP">
 			<Text>本局中任何人都不能建造長城。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY">
-			<Text>TeamerBalance：禁止兵馬俑</Text>
+			<Text>Teamer：禁止兵馬俑</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_BAN_BUILDING_TERRACOTTA_ARMY_HELP">
 			<Text>本局中任何人都不能建造兵馬俑。</Text>

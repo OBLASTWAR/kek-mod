@@ -120,6 +120,15 @@
             <!-- List of Check Boxes -->
             <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 
+            <!-- Teamer mode options: their own section, hidden outside Teamer mode (MPGameOptions.lua) -->
+            <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" Hidden="1" ID="TeamerOptionsHeader" >
+              <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+              <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_TEAMER_OPTIONS_HEADER" Font="TwCenMT20" />
+              <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
+            </Box>
+            <Stack Anchor="L,T" Offset="0,3" Padding="0" StackGrowth="Bottom" ID="TeamerDropDownStack" />
+            <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="TeamerOptionsStack" />
+
             <!-- DLC -->
             <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" >
               <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
