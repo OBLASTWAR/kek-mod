@@ -856,7 +856,8 @@
 # define BUMP_SAVE_VERSION_ESPIONAGE 1000
 // 1000: v7.0 (initial)
 // 1001: v7.3b (adds replay events)
-# define BUMP_SAVE_VERSION_GAME 1001
+// 1002: kek 2.9 (adds per-player random streams, KEK_ORDER_SAFE_RAND)
+# define BUMP_SAVE_VERSION_GAME 1002
 // 1000: v7.0 (initial)
 // 1001: v7.3 (adds Workers Bully Turn)
 # define BUMP_SAVE_VERSION_MINORAI 1001
@@ -1830,6 +1831,34 @@
 // game id shared by all clients (the map GUID differed per client) before re-enabling.
 //#define KEK_SYNC_FINGERPRINT
 #define KEK_SYNC_SLICE_INTERVAL 20
+
+// Desync hardening (2026-12). Clients run other players' network commands as
+// they arrive, so two players' commands issued ~100 ms apart can run in opposite
+// orders on different machines. Both draw from the one shared generator, so each
+// gets the other's roll (game 9579 turn 6: two ruins popped 60 ms apart gave
+// different goodies on different machines). When both draw the same number of
+// times the shared seed still matches, the engine's once-per-turn seed check
+// passes, and the split is permanent (the unit dead on one screen, alive at
+// 1 HP on another).
+//
+// KEK_ORDER_SAFE_RAND: draws made while a player's network command runs come
+// from that player's own synced stream (each sender's commands keep their order
+// on every machine), and draws made while a human player's automated units move
+// mid-turn come from a second stream per player. The shared generator still
+// advances once per draw, so a different NUMBER of draws is still caught by the
+// engine. Streams are reseeded from the shared seed at every turn start and saved
+// (CvGame save version 1002), so resyncs and hot-joins carry them.
+#define KEK_ORDER_SAFE_RAND
+// KEK_STATE_IN_SYNC_SEED: at every turn start, mix a hash of synced state (units,
+// cities, players) into the shared seed. A split the generator alone can't see
+// now changes the seed, the engine's seed check at the next turn roll fails, and
+// its own resync replaces every client's state with the host's.
+#define KEK_STATE_IN_SYNC_SEED
+// KEK_REBUILD_TERRAIN_YIELD: at every turn start, rebuild each city's
+// terrain-yield total from the tiles it works. That total is kept by deltas, and
+// game 9579's Thebes kept a tile it no longer worked after a resync (2 production
+// short for the rest of the game).
+#define KEK_REBUILD_TERRAIN_YIELD
 
 // An embarked ranged land unit (Machine Gun, Gatling Gun, Archer...) used its
 // full ranged strength against air strikes, both for the damage it took and the

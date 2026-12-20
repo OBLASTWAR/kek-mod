@@ -200,6 +200,7 @@ void CvGame::init(HandicapTypes eHandicap)
 
 	m_mapRand.init(CvPreGame::mapRandomSeed() % 73637381);
 	m_jonRand.init(CvPreGame::syncRandomSeed() % 52319761);
+	ReseedKekRandStreams();
 
 	//--------------------------------
 	// Verify pregame data
@@ -8736,6 +8737,8 @@ void CvGame::doTurn()
 	int iLoopPlayer;
 	int iI;
 
+	DoKekTurnStartSyncWork();
+
 	if(getAIAutoPlay())
 	{
 		gDLL->AutoSave(false);
@@ -9475,6 +9478,11 @@ void CvGame::updateMoves()
 				{
 					if(needsAIUpdate || !player.isHuman())
 					{
+#ifdef KEK_ORDER_SAFE_RAND
+						// A human's automated units move whenever this client gets to them,
+						// interleaved differently with other players' commands per machine.
+						CvKekRandScope kRandScope(player.isHuman() ? MAX_PLAYERS + (int)player.GetID() : -1);
+#endif
 						player.AI_unitUpdate();
 
 						NET_MESSAGE_DEBUG_OSTR_ALWAYS("UpdateMoves() : player.AI_unitUpdate() called for player " << player.GetID() << " " << player.getName()); 
@@ -10397,6 +10405,10 @@ CvRandom& CvGame::getMapRand()
 }
 
 
+// KEK_ORDER_SAFE_RAND: stream of the C++ scope running now (-1 = shared). Game
+// thread only; set through CvKekRandScope.
+static int s_iKekRandStream = -1;
+
 //	--------------------------------------------------------------------------------
 int CvGame::getMapRandNum(int iNum, const char* pszLog)
 {
@@ -10416,7 +10428,146 @@ CvRandom& CvGame::getJonRand()
 /// Allows for logging.
 int CvGame::getJonRandNum(int iNum, const char* pszLog)
 {
+#ifdef KEK_ORDER_SAFE_RAND
+	if (s_iKekRandStream >= 0)
+	{
+		// The shared generator still moves once per draw so the engine's seed check
+		// sees a different number of draws; the value comes from the stream.
+		m_jonRand.get(iNum, pszLog);
+		return m_aKekRand[s_iKekRandStream].get(iNum, pszLog);
+	}
+#endif
 	return m_jonRand.get(iNum, pszLog);
+}
+
+//	--------------------------------------------------------------------------------
+int CvGame::SetKekRandStream(int iStream)
+{
+	const int iPrev = s_iKekRandStream;
+	s_iKekRandStream = (iStream >= 0 && iStream < MAX_PLAYERS * 2) ? iStream : -1;
+	return iPrev;
+}
+
+namespace
+{
+// murmur3 finalizer over a running value: spreads every input bit.
+inline unsigned long KekMix(unsigned long ulHash, unsigned long ulValue)
+{
+	unsigned long h = ulHash ^ (ulValue * 0x9E3779B1UL);
+	h ^= h >> 16;
+	h *= 0x85EBCA6BUL;
+	h ^= h >> 13;
+	h *= 0xC2B2AE35UL;
+	h ^= h >> 16;
+	return h;
+}
+}
+
+//	--------------------------------------------------------------------------------
+/// Derives every KEK_ORDER_SAFE_RAND stream from the shared seed. Runs at the same
+/// point on every client (game init, each turn start), and draws nothing.
+void CvGame::ReseedKekRandStreams()
+{
+	const unsigned long ulBase = KekMix(m_jonRand.getSeed(), (unsigned long)getGameTurn());
+	for (int i = 0; i < MAX_PLAYERS * 2; i++)
+	{
+		m_aKekRand[i].reset(KekMix(ulBase, (unsigned long)(i + 1)));
+	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Turn-start desync hardening, at the top of doTurn: every client has run every
+/// command of the turn that just ended, and nothing of the new one.
+void CvGame::DoKekTurnStartSyncWork()
+{
+#ifdef KEK_REBUILD_TERRAIN_YIELD
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+			continue;
+		int iLoop;
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			int aiTerrain[NUM_YIELD_TYPES];
+			for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
+				aiTerrain[iY] = 0;
+			CvCityCitizens* pCitizens = pCity->GetCityCitizens();
+			for (int iIndex = 0; iIndex < NUM_CITY_PLOTS; iIndex++)
+			{
+				CvPlot* pPlot = pCitizens->GetCityPlotFromIndex(iIndex);
+				if (pPlot != NULL && pCitizens->IsWorkingPlot(pPlot))
+				{
+					for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
+						aiTerrain[iY] += pPlot->getYield((YieldTypes)iY);
+				}
+			}
+			for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
+			{
+				const int iDrift = aiTerrain[iY] - pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY);
+				if (iDrift != 0)
+					pCity->ChangeBaseYieldRateFromTerrain((YieldTypes)iY, iDrift);
+			}
+		}
+	}
+#endif
+
+#ifdef KEK_STATE_IN_SYNC_SEED
+	// Sum of per-object hashes, so list order doesn't matter. Only values every
+	// client holds identically once a turn's commands have all run: no slice
+	// counters, no UI state, no units waiting for delayed death.
+	unsigned long ulState = 0;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isEverAlive())
+			continue;
+		unsigned long h = KekMix(0x50u, (unsigned long)iPlayer);
+		h = KekMix(h, kPlayer.isAlive() ? 1UL : 0UL);
+		h = KekMix(h, (unsigned long)kPlayer.GetTreasury()->GetGoldTimes100());
+		h = KekMix(h, (unsigned long)kPlayer.getJONSCulture());
+		h = KekMix(h, (unsigned long)kPlayer.GetFaith());
+		h = KekMix(h, (unsigned long)kPlayer.getNumCities());
+		ulState += h;
+
+		int iLoop;
+		for (CvUnit* pUnit = kPlayer.firstUnit(&iLoop); pUnit != NULL; pUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (pUnit->isDelayedDeath())
+				continue;
+			unsigned long u = KekMix(0x55u, (unsigned long)iPlayer);
+			u = KekMix(u, (unsigned long)pUnit->GetID());
+			u = KekMix(u, (unsigned long)pUnit->getUnitType());
+			u = KekMix(u, (unsigned long)pUnit->getX());
+			u = KekMix(u, (unsigned long)pUnit->getY());
+			u = KekMix(u, (unsigned long)pUnit->getDamage());
+			u = KekMix(u, (unsigned long)pUnit->getExperience());
+			u = KekMix(u, (unsigned long)pUnit->getLevel());
+			ulState += u;
+		}
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			unsigned long c = KekMix(0x43u, (unsigned long)iPlayer);
+			c = KekMix(c, (unsigned long)pCity->GetID());
+			c = KekMix(c, (unsigned long)pCity->getX());
+			c = KekMix(c, (unsigned long)pCity->getY());
+			c = KekMix(c, (unsigned long)pCity->getPopulation());
+			c = KekMix(c, (unsigned long)pCity->getFoodTimes100());
+			c = KekMix(c, (unsigned long)pCity->getProductionTimes100());
+			c = KekMix(c, (unsigned long)pCity->getDamage());
+			for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
+				c = KekMix(c, (unsigned long)pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY));
+			ulState += c;
+		}
+	}
+	// Mixed in only in network games: single player and hotseat have no other client.
+	if (isNetworkMultiPlayer())
+	{
+		m_jonRand.reseed(KekMix(m_jonRand.getSeed(), ulState));
+	}
+#endif
+
+	ReseedKekRandStreams();
 }
 
 //	--------------------------------------------------------------------------------
@@ -10436,10 +10587,10 @@ int CvGame::getJonRandNumVA(int iNum, const char* pszLog, ...)
 		vsprintf_s(szOutput, uiOutputSize, pszLog, vl);
 		va_end(vl);
 
-		return m_jonRand.get(iNum, szOutput);
+		return getJonRandNum(iNum, szOutput);
 	}
 	else
-		return m_jonRand.get(iNum);
+		return getJonRandNum(iNum, NULL);
 }
 
 //	--------------------------------------------------------------------------------
@@ -11422,6 +11573,22 @@ void CvGame::Read(FDataStream& kStream)
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
 	//so that updateMoves() can turn active players after loading an autosave in simultaneous turns multiplayer.
 	m_lastTurnAICivsProcessed = -1;
+
+#ifdef SAVE_BACKWARDS_COMPATIBILITY
+	if (uiVersion >= 1002)
+	{
+#endif
+		for (int i = 0; i < MAX_PLAYERS * 2; i++)
+		{
+			m_aKekRand[i].read(kStream);
+		}
+#ifdef SAVE_BACKWARDS_COMPATIBILITY
+	}
+	else
+	{
+		ReseedKekRandStreams();
+	}
+#endif
 }
 
 //	---------------------------------------------------------------------------
@@ -11640,6 +11807,12 @@ void CvGame::Write(FDataStream& kStream) const
 
 		long nilSize = 0;
 		kStream << nilSize;
+	}
+
+	// 1002: KEK_ORDER_SAFE_RAND streams, last so older readers of the layout above are unaffected.
+	for (int i = 0; i < MAX_PLAYERS * 2; i++)
+	{
+		m_aKekRand[i].write(kStream);
 	}
 }
 

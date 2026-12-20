@@ -524,6 +524,12 @@ public:
 	CvRandom& getJonRand();
 	int getJonRandNum(int iNum, const char* pszLog);
 	int getJonRandNumVA(int iNum, const char* pszLog, ...);
+	// KEK_ORDER_SAFE_RAND: which stream synced draws come from (-1 = the shared one).
+	// Set through CvKekRandScope only. Streams 0..MAX_PLAYERS-1 are players' network
+	// commands, MAX_PLAYERS.. are human players' automated units.
+	static int SetKekRandStream(int iStream);
+	void ReseedKekRandStreams();
+	void DoKekTurnStartSyncWork();
 	int getAsyncRandNum(int iNum, const char* pszLog);
 
 	int calculateSyncChecksum();
@@ -840,6 +846,8 @@ protected:
 
 	CvRandom m_mapRand;
 	CvRandom m_jonRand;
+	// Saved whether or not KEK_ORDER_SAFE_RAND is on, so the save layout doesn't depend on it.
+	CvRandom m_aKekRand[MAX_PLAYERS * 2];
 
 	typedef std::vector<CvReplayMessage> ReplayMessageList;
 	ReplayMessageList m_listReplayMessages;
@@ -1090,4 +1098,15 @@ enum ReplayEventTypes
 	NUM_REPLAYEVENTS
 };
 #endif
+// Routes synced random draws made in this C++ scope to one stream (KEK_ORDER_SAFE_RAND).
+struct CvKekRandScope
+{
+	explicit CvKekRandScope(int iStream) : m_iPrev(CvGame::SetKekRandStream(iStream)) {}
+	~CvKekRandScope() { CvGame::SetKekRandStream(m_iPrev); }
+private:
+	int m_iPrev;
+	CvKekRandScope(const CvKekRandScope&);
+	CvKekRandScope& operator=(const CvKekRandScope&);
+};
+
 #endif
