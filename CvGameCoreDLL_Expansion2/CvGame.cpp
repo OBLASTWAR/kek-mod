@@ -10480,6 +10480,10 @@ void CvGame::ReseedKekRandStreams()
 /// command of the turn that just ended, and nothing of the new one.
 void CvGame::DoKekTurnStartSyncWork()
 {
+	// One line per turn (and per rebuilt city) in Logs/kek_sync.log: compare the
+	// file across clients to find the first turn their states differed.
+	FILogFileMgr* pLogMgr = FILogFileMgr::PeekInstance();
+	FILogFile* pLog = pLogMgr ? pLogMgr->GetLog("kek_sync.log", FILogFile::kDontTimeStamp) : NULL;
 #ifdef KEK_REBUILD_TERRAIN_YIELD
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 	{
@@ -10506,7 +10510,13 @@ void CvGame::DoKekTurnStartSyncWork()
 			{
 				const int iDrift = aiTerrain[iY] - pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY);
 				if (iDrift != 0)
+				{
+					if (pLog)
+						pLog->Msg("turn %d: city %d#%d (%d,%d) terrain yield %d was %d, rebuilt to %d",
+						          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(), iY,
+						          pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY), aiTerrain[iY]);
 					pCity->ChangeBaseYieldRateFromTerrain((YieldTypes)iY, iDrift);
+				}
 			}
 		}
 	}
@@ -10561,10 +10571,13 @@ void CvGame::DoKekTurnStartSyncWork()
 		}
 	}
 	// Mixed in only in network games: single player and hotseat have no other client.
+	const unsigned long ulSeedBefore = m_jonRand.getSeed();
 	if (isNetworkMultiPlayer())
 	{
 		m_jonRand.reseed(KekMix(m_jonRand.getSeed(), ulState));
 	}
+	if (pLog)
+		pLog->Msg("turn %d: state %08lx seed %08lx -> %08lx", getGameTurn(), ulState, ulSeedBefore, m_jonRand.getSeed());
 #endif
 
 	ReseedKekRandStreams();
