@@ -9479,9 +9479,10 @@ void CvGame::updateMoves()
 					if(needsAIUpdate || !player.isHuman())
 					{
 #ifdef KEK_ORDER_SAFE_RAND
-						// A human's automated units move whenever this client gets to them,
-						// interleaved differently with other players' commands per machine.
-						CvKekRandScope kRandScope(player.isHuman() ? MAX_PLAYERS + (int)player.GetID() : -1);
+						// Units updated here mid-turn (a human's automated units, an AI unit
+						// woken by a human's attack) move whenever this client gets to them,
+						// interleaved differently with players' commands on each machine.
+						CvKekRandScope kRandScope(MAX_PLAYERS + (int)player.GetID());
 #endif
 						player.AI_unitUpdate();
 
