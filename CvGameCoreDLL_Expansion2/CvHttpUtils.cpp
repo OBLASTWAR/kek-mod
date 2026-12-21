@@ -519,6 +519,8 @@ struct PendingSave
     bool         bProposal;    // save after a resolved proposal -> backoff retries
     int          iHost;        // 1 = this client hosts, 0 = it doesn't, -1 = unknown
                                //   (re-queued from an earlier session's spool)
+    int          iConnectedHumans; // humans connected when it was taken, -1 = unknown
+                                   //   (re-queued from an earlier session's spool)
     std::string  strGameId;    // map GUID hex
     std::string  strGameKey;   // shared by every client of the game
     std::string  strSteamId;   // local player
@@ -530,7 +532,8 @@ struct PendingSave
     std::string  strSeenName;  // newest autosave at hook time (late capture
     FILETIME     seenWriteTime;//   must find a different, newer one)
 
-    PendingSave() : uSeq(0), iTurn(0), iSlot(-1), bGameEnd(false), bProposal(false), iHost(-1)
+    PendingSave() : uSeq(0), iTurn(0), iSlot(-1), bGameEnd(false), bProposal(false), iHost(-1),
+                    iConnectedHumans(-1)
     {
         hookTime.dwLowDateTime = hookTime.dwHighDateTime = 0;
         seenWriteTime.dwLowDateTime = seenWriteTime.dwHighDateTime = 0;
@@ -894,6 +897,16 @@ static SendResult SendPendingSave(HINTERNET hConnect, PendingSave& entry)
     // doesn't know, and says nothing.
     if (entry.iHost >= 0)
         strHeaders += entry.iHost ? "X-Is-Host: 1\r\n" : "X-Is-Host: 0\r\n";
+    // How many humans were really at the table: a save opened alone (a LAN
+    // lobby, or seated in someone else's slot to play on) still has every
+    // seat it was saved with marked human, so GDR can't tell from the file.
+    if (entry.iConnectedHumans >= 0)
+    {
+        char szConnected[48];
+        _snprintf_s(szConnected, sizeof(szConnected), _TRUNCATE,
+                    "X-Connected-Humans: %d\r\n", entry.iConnectedHumans);
+        strHeaders += szConnected;
+    }
     if (pFileBuf)
         strHeaders += "X-Save-Filename: " + HeaderSafe(entry.strSaveName, 400) + "\r\n";
     else
@@ -1033,6 +1046,8 @@ static void KickSaveWorker()
     }
 }
 
+static int CountConnectedHumanPlayers();
+
 // Captures this turn's autosave into the spool (or records why there is
 // none) and queues it for upload. Runs on EVERY client, right after the
 // AutoSave call. GAME THREAD ONLY. A proposal save that isn't there is
@@ -1046,6 +1061,7 @@ static void CaptureTurnSave(int iTurn, const char* pszGameId, PlayerTypes eActiv
     entry.bGameEnd   = bGameEnd;
     entry.bProposal  = bProposal;
     entry.iHost      = gDLL->IsHost() ? 1 : 0;
+    entry.iConnectedHumans = CountConnectedHumanPlayers();
     entry.strGameId  = pszGameId;
     {
         char szGameKey[24];
@@ -1132,13 +1148,19 @@ static void CaptureTurnSave(int iTurn, const char* pszGameId, PlayerTypes eActiv
 // (GAME THREAD).
 // ---------------------------------------------------------------------------
 
-static int CountAliveHumanPlayers()
+// Humans actually at the table: alive, human, and connected. A seat stays
+// isHuman() when its player drops or was never there -- a save opened alone
+// in a LAN or Steam lobby keeps every seat it was saved with as human, and so
+// does a pitboss server nobody is on -- so counting isHuman() alone let those
+// sessions upload as the game (GDR #9596, #9563). isConnected() is true for
+// the local player (every turn JSON's own seat read connected).
+static int CountConnectedHumanPlayers()
 {
     int iCount = 0;
     for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
     {
         CvPlayer& kItPlayer = GET_PLAYER((PlayerTypes)iJ);
-        if (kItPlayer.isAlive() && kItPlayer.isHuman())
+        if (kItPlayer.isAlive() && kItPlayer.isHuman() && kItPlayer.isConnected())
             iCount++;
     }
     return iCount;
@@ -1147,14 +1169,14 @@ static int CountAliveHumanPlayers()
 // Telemetry is for real networked multiplayer sessions only. Bail out for
 // single player / hotseat / PBEM entirely -- isGameMultiPlayer() is true
 // for hotseat and PBEM too, so isNetworkMultiPlayer() is the one that
-// actually excludes them -- and for a networked MP game that has
-// degenerated to one remaining human (everyone else quit to AI); both are
-// solo sessions and neither should phone home.
+// actually excludes them -- and for a networked MP game with only one human
+// connected (everyone else quit to AI, or nobody else ever joined a loaded
+// save); both are solo sessions and neither should phone home.
 static bool ShouldSendTelemetry()
 {
     if (!GC.getGame().isNetworkMultiPlayer())
         return false;
-    return CountAliveHumanPlayers() > 1;
+    return CountConnectedHumanPlayers() > 1;
 }
 
 // Map GUID of the last game this session sent a regular turn for.
@@ -1165,6 +1187,9 @@ static std::string s_strLiveTelemetryGameId;
 // winning capture kills the last other human. The session was still a real
 // multiplayer game, so its final save goes out as long as one of its turns
 // did -- otherwise GDR never gets the final save, which holds the winner.
+// "This session" is this game as loaded: CvHttp_OnGameReset forgets the map
+// on every load, so reopening a save of it alone (to look around, or to
+// scrap it after leaving) can't send its ending as the game's (GDR #9563).
 static bool ShouldSendFinalTelemetry()
 {
     if (ShouldSendTelemetry())
@@ -1204,6 +1229,12 @@ void CvHttp_OnTurnAutoSave()
 
 // Set when a proposal resolves; CvHttp_OnUpdate takes the save.
 static bool s_bProposalSavePending = false;
+
+void CvHttp_OnGameReset()
+{
+    s_strLiveTelemetryGameId.clear();
+    s_bProposalSavePending = false;
+}
 
 void CvHttp_OnGameEnd()
 {
@@ -1380,6 +1411,7 @@ void CvHttp_PostDesyncReport(int iTurn, int iSlice, PlayerTypes eLocal, PlayerTy
 // ---------------------------------------------------------------------------
 void CvHttp_OnTurnAutoSave() {}
 void CvHttp_OnGameEnd() {}
+void CvHttp_OnGameReset() {}
 void CvHttp_OnProposalResolved(bool) {}
 void CvHttp_OnUpdate() {}
 const char* CvHttp_GetModVersion() { return ""; }

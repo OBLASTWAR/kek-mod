@@ -83,6 +83,11 @@ bool CvHttp_PostCrashDump(const char* pszDumpPath, const char* pszKind,
 // lost; this autosaves and uploads the final save from every client.
 void CvHttp_OnGameEnd();
 
+// Call from CvGame::reset, which runs for a new game and before every load.
+// Forgets the game this session uploaded turns for, so a save opened alone
+// later can't send its ending or a vote's save as that game's.
+void CvHttp_OnGameReset();
+
 // Call from CvMPVotingSystem::SetProposalCompletion (game thread) whenever a
 // proposal (IRR/CC/SCRAP) resolves. With bSave (a passed IRR) it marks a save
 // as due: CvHttp_OnUpdate takes it, since an IRR kick can be the last thing
