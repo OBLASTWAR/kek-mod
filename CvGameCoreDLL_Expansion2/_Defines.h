@@ -1859,6 +1859,14 @@
 // game 9579's Thebes kept a tile it no longer worked after a resync (2 production
 // short for the rest of the game).
 #define KEK_REBUILD_TERRAIN_YIELD
+// KEK_REPAIR_CITIZENS: at every turn start, check that each city's citizens
+// (worked tiles, specialists, idle) add up to its population, and place or remove
+// the difference the way growth and starvation do. The engine's owner-wins sync
+// check copies a city's population to the other machines without the citizen that
+// goes with it: game 9597 turn 6, two players raced into one +1 pop ruin, each
+// machine gave it to a different city, and Warsaw ended up at pop 4 with three
+// citizens for the rest of the game (a reload carried it to every machine).
+#define KEK_REPAIR_CITIZENS
 
 // An embarked ranged land unit (Machine Gun, Gatling Gun, Archer...) used its
 // full ranged strength against air strikes, both for the damage it took and the

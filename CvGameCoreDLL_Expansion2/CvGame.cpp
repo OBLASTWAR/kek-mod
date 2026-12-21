@@ -10485,6 +10485,68 @@ void CvGame::DoKekTurnStartSyncWork()
 	// file across clients to find the first turn their states differed.
 	FILogFileMgr* pLogMgr = FILogFileMgr::PeekInstance();
 	FILogFile* pLog = pLogMgr ? pLogMgr->GetLog("kek_sync.log", FILogFile::kDontTimeStamp) : NULL;
+#ifdef KEK_REPAIR_CITIZENS
+	// Runs before the terrain-yield rebuild: placing a citizen changes the tiles worked.
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+			continue;
+		int iLoop;
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			CvCityCitizens* pCitizens = pCity->GetCityCitizens();
+			int iWorked = 0;
+			for (int iIndex = 0; iIndex < NUM_CITY_PLOTS; iIndex++)
+			{
+				if (iIndex == CITY_HOME_PLOT)
+					continue;
+				CvPlot* pPlot = pCitizens->GetCityPlotFromIndex(iIndex);
+				if (pPlot != NULL && pCitizens->IsWorkingPlot(pPlot))
+					iWorked++;
+			}
+			if (iWorked != pCitizens->GetNumCitizensWorkingPlots())
+			{
+				if (pLog)
+					pLog->Msg("turn %d: city %d#%d (%d,%d) tiles worked count %d, recounted %d",
+					          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(),
+					          pCitizens->GetNumCitizensWorkingPlots(), iWorked);
+				pCitizens->ChangeNumCitizensWorkingPlots(iWorked - pCitizens->GetNumCitizensWorkingPlots());
+			}
+			const int iPlaced = iWorked + pCitizens->GetTotalSpecialistCount() + pCitizens->GetNumDefaultSpecialists()
+			                    + pCitizens->GetNumUnassignedCitizens();
+			const int iMissing = pCity->getPopulation() - iPlaced;
+			if (iMissing == 0)
+				continue;
+			if (pLog)
+				pLog->Msg("turn %d: city %d#%d (%d,%d) pop %d but %d citizens (%d tiles, %d specialists, %d default, %d idle)",
+				          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(), pCity->getPopulation(),
+				          iPlaced, iWorked, pCitizens->GetTotalSpecialistCount(), pCitizens->GetNumDefaultSpecialists(),
+				          pCitizens->GetNumUnassignedCitizens());
+			if (iMissing > 0)
+			{
+				// As CvCity::setPopulation does for growth.
+				pCitizens->ChangeNumUnassignedCitizens(iMissing);
+				for (int i = 0; i < iMissing; i++)
+					pCitizens->DoAddBestCitizenFromUnassigned();
+			}
+			else
+			{
+				// Idle citizens go first, then as CvCity::setPopulation does for shrinking.
+				int iSurplus = -iMissing;
+				const int iIdle = std::min(iSurplus, pCitizens->GetNumUnassignedCitizens());
+				pCitizens->ChangeNumUnassignedCitizens(-iIdle);
+				iSurplus -= iIdle;
+				for (int i = 0; i < iSurplus; i++)
+				{
+					if (pCitizens->DoRemoveWorstCitizen(false, NO_SPECIALIST, pCity->getPopulation()))
+						pCitizens->ChangeNumUnassignedCitizens(-1);
+				}
+			}
+			pCitizens->DoValidateForcedWorkingPlots();
+		}
+	}
+#endif
 #ifdef KEK_REBUILD_TERRAIN_YIELD
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 	{
@@ -10568,6 +10630,17 @@ void CvGame::DoKekTurnStartSyncWork()
 			c = KekMix(c, (unsigned long)pCity->getDamage());
 			for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
 				c = KekMix(c, (unsigned long)pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY));
+			// Where the citizens are: the engine's owner-wins check doesn't carry these
+			// (game 9597 Warsaw worked 4 tiles on its owner's machine, 3 on the others).
+			CvCityCitizens* pCitizens = pCity->GetCityCitizens();
+			for (int iIndex = 0; iIndex < NUM_CITY_PLOTS; iIndex++)
+			{
+				CvPlot* pPlot = pCitizens->GetCityPlotFromIndex(iIndex);
+				if (pPlot != NULL && pCitizens->IsWorkingPlot(pPlot))
+					c = KekMix(c, (unsigned long)iIndex);
+			}
+			c = KekMix(c, (unsigned long)pCitizens->GetNumDefaultSpecialists());
+			c = KekMix(c, (unsigned long)pCitizens->GetTotalSpecialistCount());
 			ulState += c;
 		}
 	}
