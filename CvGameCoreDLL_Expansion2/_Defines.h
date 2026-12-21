@@ -1866,6 +1866,8 @@
 // goes with it: game 9597 turn 6, two players raced into one +1 pop ruin, each
 // machine gave it to a different city, and Warsaw ended up at pop 4 with three
 // citizens for the rest of the game (a reload carried it to every machine).
+// It also rebuilds the player, team, area and game population totals from the
+// cities: the same copy leaves them stale (9597: team 5 one short to the end).
 #define KEK_REPAIR_CITIZENS
 
 // An embarked ranged land unit (Machine Gun, Gatling Gun, Archer...) used its

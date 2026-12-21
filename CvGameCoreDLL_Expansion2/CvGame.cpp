@@ -10546,6 +10546,84 @@ void CvGame::DoKekTurnStartSyncWork()
 			pCitizens->DoValidateForcedWorkingPlots();
 		}
 	}
+
+	// Population totals. CvCity::setPopulation keeps the player's, team's, area's and game's totals in step with
+	// the city, but the engine's owner-wins sync check copies a city's m_iPopulation alone, so on the other
+	// machines those totals keep the old value for good (game 9597: team 5 one short on every machine from turn 7
+	// to the end; prod saves without a split: none off). AIs read them. Rebuild them from the cities.
+	{
+		int aiPlayerPop[MAX_PLAYERS];
+		int aiTeamPop[MAX_TEAMS];
+		for (int i = 0; i < MAX_PLAYERS; i++)
+			aiPlayerPop[i] = 0;
+		for (int i = 0; i < MAX_TEAMS; i++)
+			aiTeamPop[i] = 0;
+		std::map<int, std::vector<int> > mAreaPop;   // area id -> population per player
+		int iGamePop = 0;
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			int iLoop;
+			for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+			{
+				const int iPop = pCity->getPopulation();
+				aiPlayerPop[iPlayer] += iPop;
+				aiTeamPop[kPlayer.getTeam()] += iPop;
+				iGamePop += iPop;
+				std::vector<int>& v = mAreaPop[pCity->getArea()];
+				if (v.empty())
+					v.resize(MAX_PLAYERS, 0);
+				v[iPlayer] += iPop;
+			}
+		}
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			const int iDiff = aiPlayerPop[iPlayer] - kPlayer.getTotalPopulation();
+			if (iDiff != 0)
+			{
+				if (pLog)
+					pLog->Msg("turn %d: player %d total population %d, cities %d", getGameTurn(), iPlayer,
+					          kPlayer.getTotalPopulation(), aiPlayerPop[iPlayer]);
+				kPlayer.changeTotalPopulation(iDiff);
+			}
+		}
+		for (int iTeam = 0; iTeam < MAX_TEAMS; iTeam++)
+		{
+			CvTeam& kTeam = GET_TEAM((TeamTypes)iTeam);
+			const int iDiff = aiTeamPop[iTeam] - kTeam.getTotalPopulation();
+			if (iDiff != 0)
+			{
+				if (pLog)
+					pLog->Msg("turn %d: team %d total population %d, cities %d", getGameTurn(), iTeam,
+					          kTeam.getTotalPopulation(), aiTeamPop[iTeam]);
+				kTeam.changeTotalPopulation(iDiff);
+			}
+		}
+		int iAreaLoop;
+		for (CvArea* pArea = GC.getMap().firstArea(&iAreaLoop); pArea != NULL; pArea = GC.getMap().nextArea(&iAreaLoop))
+		{
+			std::map<int, std::vector<int> >::const_iterator it = mAreaPop.find(pArea->GetID());
+			for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+			{
+				const int iCities = (it == mAreaPop.end()) ? 0 : it->second[iPlayer];
+				const int iDiff = iCities - pArea->getPopulationPerPlayer((PlayerTypes)iPlayer);
+				if (iDiff != 0)
+				{
+					if (pLog)
+						pLog->Msg("turn %d: area %d player %d population %d, cities %d", getGameTurn(), pArea->GetID(),
+						          iPlayer, pArea->getPopulationPerPlayer((PlayerTypes)iPlayer), iCities);
+					pArea->changePopulationPerPlayer((PlayerTypes)iPlayer, iDiff);   // also moves the area total
+				}
+			}
+		}
+		if (iGamePop != getTotalPopulation())
+		{
+			if (pLog)
+				pLog->Msg("turn %d: game total population %d, cities %d", getGameTurn(), getTotalPopulation(), iGamePop);
+			changeTotalPopulation(iGamePop - getTotalPopulation());
+		}
+	}
 #endif
 #ifdef KEK_REBUILD_TERRAIN_YIELD
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
