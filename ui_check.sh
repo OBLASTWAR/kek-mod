@@ -64,7 +64,7 @@ done
 for f in CultureOverview.lua CultureOverview.xml EnemyUnitPanel.lua InGame.lua JoiningRoom.lua \
   VictoryProgress.xml VictoryProgress.lua MPList.lua MiniMapPanel.lua MiniMapPanel.xml \
   ChooseIdeologyPopup.lua CCVotePopup.lua CCVotePopup.xml EndGameMenu.lua ProposalChartPopup.lua \
-  ProposalChartPopup.xml AdvancedSetup.lua StagingRoom.lua StagingRoom.xml MPGameDefaults.lua \
+  ProposalChartPopup.xml AdvancedSetup.lua AdvancedSetup.xml StagingRoom.lua StagingRoom.xml MPGameDefaults.lua \
   MPGameOptions.lua MPGameSetupScreen.xml MPGameSetupScreen.lua MPTurnPanel.lua MPTurnPanel.xml CivilopediaScreen.lua \
   GameMenu.lua Demographics.lua Bombardment.lua ChoosePantheonPopup.lua ChooseReligionPopup.lua \
   ReplayViewer.lua ReplayViewer.xml ReligionOverview.lua ReligionOverview.xml EspionageOverview.lua \

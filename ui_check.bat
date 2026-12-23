@@ -90,6 +90,8 @@ copy /y "%T%\ui\ProposalChartPopup.xml" "%U%\ProposalChartPopup.xml" >nul 2>&1
 call :check ui ProposalChartPopup.xml
 copy /y "%T%\ui\AdvancedSetup.lua" "%U%\AdvancedSetup.lua" >nul 2>&1
 call :check ui AdvancedSetup.lua
+copy /y "%T%\ui\AdvancedSetup.xml" "%U%\AdvancedSetup.xml" >nul 2>&1
+call :check ui AdvancedSetup.xml
 copy /y "%T%\ui\StagingRoom.lua" "%U%\StagingRoom.lua" >nul 2>&1
 call :check ui StagingRoom.lua
 copy /y "%T%\ui\StagingRoom.xml" "%U%\StagingRoom.xml" >nul 2>&1

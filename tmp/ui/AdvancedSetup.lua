@@ -36,6 +36,7 @@ include( "InstanceManager" );
 g_SlotInstances = {};	-- Container for all player slots 
 g_GameOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.GameOptionsStack);
 g_DropDownOptionsManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.DropDownOptionsStack);
+g_TeamerDropDownManager = InstanceManager:new("TeamerDropDownInstance", "DropDownOptionRoot", Controls.TeamerDropDownStack);
 g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.VictoryConditionsStack);
 
 ------------------------------------------------------------------------------------------------------
@@ -68,7 +69,7 @@ g_TeamerBalanceRules = {
 --   GAMEOPTION_NO_WAR_TURNS: 0 = off, else no war between players before that many turns.
 --   GAMEOPTION_NO_WAR_ERA:   0 = off, else no war until any player reaches that era (era ID).
 function AddFairIntDropDown(strOption, strNameKey, strHelpKey, values)
-	local gameOption = g_DropDownOptionsManager:GetInstance();
+	local gameOption = g_TeamerDropDownManager:GetInstance();
 	local toolTip = Locale.ConvertTextKey(strHelpKey);
 
 	gameOption.OptionName:SetText(Locale.ConvertTextKey(strNameKey));
@@ -267,6 +268,7 @@ end
 
 function RefreshDropDownGameOptions()
 	g_DropDownOptionsManager:ResetInstances();
+	g_TeamerDropDownManager:ResetInstances();
 
 	local currentMapScript = PreGame.GetMapScript();
 	if(PreGame.IsRandomMapScript())then
@@ -386,6 +388,8 @@ function RefreshDropDownGameOptions()
 
 	Controls.DropDownOptionsStack:CalculateSize();
 	Controls.DropDownOptionsStack:ReprocessAnchoring();
+	Controls.TeamerDropDownStack:CalculateSize();
+	Controls.TeamerDropDownStack:ReprocessAnchoring();
 
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
@@ -522,6 +526,8 @@ function RefreshCheckBoxGameOptions()
 	
 	Controls.DropDownOptionsStack:CalculateSize();
 	Controls.DropDownOptionsStack:ReprocessAnchoring();
+	Controls.TeamerDropDownStack:CalculateSize();
+	Controls.TeamerDropDownStack:ReprocessAnchoring();
 		
 	Controls.MaxTurnStack:CalculateSize();
 	Controls.MaxTurnStack:ReprocessAnchoring();
