@@ -1263,6 +1263,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	KekStats_Reset();
 #endif
 
+	// kekmod: a loaded game is a new session; it uploads once its own table plays a turn.
+	CvHttp_OnGameReset();
+
 	m_fCurrentTurnTimerPauseDelta = 0.f;
 
 	CvString strUTF8DatabasePath = gDLL->GetCacheFolderPath();
