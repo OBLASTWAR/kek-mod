@@ -12,6 +12,14 @@
         </Container>
     </Instance>
 
+    <!-- Teamer section dropdowns: same as above with a wider label column, their names are long -->
+    <Instance Name="TeamerDropDownInstance">
+        <Container Anchor="L,T" Size="570,32" Offset="20,0" ID="DropDownOptionRoot">
+            <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" ID="OptionName"/>
+            <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="340,0" Size="230,27" SpaceForScroll="0" ID="OptionDropDown"/>
+        </Container>
+    </Instance>
+
     <Box Anchor="C,C" Size="1024,768" Color="0,0,0,0" />
 
     <Grid Size="960,Full" Anchor="C,B" Offset="0,-39" Padding="0,0" Style="Grid9DetailFive140" ID="MainGrid" >

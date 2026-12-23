@@ -13,7 +13,7 @@ g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptio
 g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.DLCAllowedStack);
 -- Teamer mode options get their own section below the normal options (header TeamerOptionsHeader).
 g_TeamerOptionsManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot", Controls.TeamerOptionsStack);
-g_TeamerDropDownManager = InstanceManager:new("DropDownOptionInstance", "DropDownOptionRoot", Controls.TeamerDropDownStack);
+g_TeamerDropDownManager = InstanceManager:new("TeamerDropDownInstance", "DropDownOptionRoot", Controls.TeamerDropDownStack);
 
 
 -- Global Variables
