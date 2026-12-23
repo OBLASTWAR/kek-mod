@@ -125308,7 +125308,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: some rules are off</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Off for this game, because this map doesn't fit them: {1_Rules}. Mirrored city-states and fair quests need a mirror map; the half-map rules need each team to start on its own half.</Text>
+			<Text>Off for this game, because this map doesn't fit them: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Same religion choices for both teams</Text>
@@ -127916,7 +127916,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: einige Regeln sind aus</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>In diesem Spiel aus, weil die Karte nicht dazu passt: {1_Rules}. Gespiegelte Stadtstaaten und faire Aufträge brauchen eine Spiegelkarte; die Regeln für Kartenhälften brauchen jedes Team auf seiner eigenen Hälfte.</Text>
+			<Text>In diesem Spiel aus, weil die Karte nicht dazu passt: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Gleiche Religionswahl für beide Teams</Text>
@@ -131175,7 +131175,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: algunas reglas están desactivadas</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Desactivadas en esta partida porque este mapa no encaja con ellas: {1_Rules}. Las ciudades-estado reflejadas y las misiones justas necesitan un mapa espejo; las reglas de mitades necesitan que cada equipo empiece en su propia mitad.</Text>
+			<Text>Desactivadas en esta partida porque este mapa no encaja con ellas: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Mismas opciones de religión para ambos equipos</Text>
@@ -134434,7 +134434,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer : certaines règles sont désactivées</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Désactivées pour cette partie, car cette carte ne s'y prête pas : {1_Rules}. Les cités-États en miroir et les quêtes équitables demandent une carte miroir ; les règles de moitiés demandent que chaque équipe commence sur sa propre moitié.</Text>
+			<Text>Désactivées pour cette partie, car cette carte ne s'y prête pas : {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer : Mêmes choix religieux pour les deux équipes</Text>
@@ -137693,7 +137693,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: alcune regole sono disattivate</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Disattivate in questa partita perché la mappa non è adatta: {1_Rules}. Le città-stato speculari e le missioni eque richiedono una mappa speculare; le regole delle metà richiedono che ogni squadra parta nella propria metà.</Text>
+			<Text>Disattivate in questa partita perché la mappa non è adatta: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Stesse scelte religiose per entrambe le squadre</Text>
@@ -140952,7 +140952,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 一部のルールが無効です</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>このマップには合わないため、このゲームでは無効です: {1_Rules}。ミラー都市国家と公平なクエストにはミラーマップが必要です。マップの半分に関するルールには、各チームが自分の半分から開始する必要があります。</Text>
+			<Text>このマップには合わないため、このゲームでは無効です: {1_Rules}。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: 両チームに同じ宗教の選択肢</Text>
@@ -144211,7 +144211,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 일부 규칙이 꺼졌습니다</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>이 맵에 맞지 않아 이번 게임에서는 꺼졌습니다: {1_Rules}. 미러 도시 국가와 공정한 퀘스트에는 미러 맵이 필요하고, 맵 절반 규칙에는 각 팀이 자기 절반에서 시작해야 합니다.</Text>
+			<Text>이 맵에 맞지 않아 이번 게임에서는 꺼졌습니다: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: 두 팀에 같은 종교 선택지</Text>
@@ -147470,7 +147470,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: część zasad jest wyłączona</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Wyłączone w tej grze, bo ta mapa do nich nie pasuje: {1_Rules}. Lustrzane miasta-państwa i uczciwe zadania wymagają mapy lustrzanej; zasady połówek mapy wymagają, by każda drużyna zaczynała na swojej połowie.</Text>
+			<Text>Wyłączone w tej grze, bo ta mapa do nich nie pasuje: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Te same wybory religijne dla obu drużyn</Text>
@@ -150748,7 +150748,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: часть правил отключена</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>Отключено в этой игре, потому что эта карта им не подходит: {1_Rules}. Зеркальным городам-государствам и честным заданиям нужна зеркальная карта; правилам половин карты нужно, чтобы каждая команда начинала на своей половине.</Text>
+			<Text>Отключено в этой игре, потому что эта карта им не подходит: {1_Rules}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer: Одинаковый выбор религии для обеих команд</Text>
@@ -154077,7 +154077,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer：部分規則已關閉</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TEAMER_MAP_RULES_OFF">
-			<Text>此地圖不適用，以下規則在本局關閉：{1_Rules}。鏡像城邦與公平任務需要鏡像地圖；半張地圖的規則需要每隊從自己的一半開始。</Text>
+			<Text>此地圖不適用，以下規則在本局關閉：{1_Rules}。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_TEAM_BELIEFS">
 			<Text>Teamer：兩隊有相同的宗教選擇</Text>
