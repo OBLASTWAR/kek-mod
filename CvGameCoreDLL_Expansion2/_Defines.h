@@ -851,7 +851,8 @@
 # define BUMP_SAVE_VERSION_BELIEFS 1000
 // 1000: v7.0 (initial)
 // 1001: v8.0 (adds CITY_EXTRA_ATTACK)
-# define BUMP_SAVE_VERSION_CITY 1001
+// 1002: kek 2.9 (adds the undecided-capture flag, KEK_SAVE_CAPTURE_LIMBO)
+# define BUMP_SAVE_VERSION_CITY 1002
 // 1000: v7.0 (initial)
 # define BUMP_SAVE_VERSION_ESPIONAGE 1000
 // 1000: v7.0 (initial)
@@ -1853,7 +1854,16 @@
 // cities, players) into the shared seed. A split the generator alone can't see
 // now changes the seed, the engine's seed check at the next turn roll fails, and
 // its own resync replaces every client's state with the host's.
-#define KEK_STATE_IN_SYNC_SEED
+// OFF: a difference a resync can't repair would resync every turn. KEK_RECORD_SYNC_STATE
+// collects from real games how often it would fire; decide from that data.
+//#define KEK_STATE_IN_SYNC_SEED
+// KEK_RECORD_SYNC_STATE: take the same hash every turn start and only write it to the
+// save, with the shared seed and the number of repairs below, as replay datasets of
+// the local player: REPLAYDATASET_KEK_SYNCSTATE, _SYNCSEED, _SYNCREPAIRS (see
+// CvKekPlayerStats.h). Every client uploads its own save, so comparing them shows
+// the silent splits, the engine's own resyncs and what a resync did not repair.
+// Needs KEK_PLAYER_STATS. Changes nothing in the game.
+#define KEK_RECORD_SYNC_STATE
 // KEK_REBUILD_TERRAIN_YIELD: at every turn start, rebuild each city's
 // terrain-yield total from the tiles it works. That total is kept by deltas, and
 // game 9579's Thebes kept a tile it no longer worked after a resync (2 production
@@ -1905,5 +1915,21 @@
 // after a rehost that civ's AI would have had no flavors. An alive civ in a
 // closed slot now gets them too (dead civs stay closed and unhooked, as before).
 #define KEK_CLOSED_SLOT_AI_FLAVORS
+
+// A captured city counts for no unhappiness until its owner picks annex, puppet or
+// raze (CvCity::m_bIgnoreCityForHappiness), but that flag was not in the save: a
+// player who joined or reloaded meanwhile counted the city and had another
+// happiness for its owner than everyone else, and a choice that never came (the
+// turn timer ran out, the popup was lost: game 9316) kept the city free of
+// unhappiness until the next reload. The flag is now saved, and a choice still
+// open at the end of the turn after the capture stops hiding the city: it counts
+// as the occupied city it is. The player can still pick after that.
+#define KEK_SAVE_CAPTURE_LIMBO
+
+// Two players sending a Reformation belief at the same moment could both get it:
+// ResponseFoundPantheon checked a pantheon belief against the ones already taken,
+// but not a Reformation belief. The later one is now refused with the "belief in
+// use" message, and the notification stays open for another pick.
+#define REFORMATION_BELIEF_IN_USE_CHECK
 
 #endif

@@ -10485,6 +10485,34 @@ void CvGame::DoKekTurnStartSyncWork()
 	// file across clients to find the first turn their states differed.
 	FILogFileMgr* pLogMgr = FILogFileMgr::PeekInstance();
 	FILogFile* pLog = pLogMgr ? pLogMgr->GetLog("kek_sync.log", FILogFile::kDontTimeStamp) : NULL;
+	int iRepairs = 0;
+#ifdef KEK_SAVE_CAPTURE_LIMBO
+	// Captures still undecided a full turn later stop being left out of happiness.
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kPlayer.isAlive())
+			continue;
+		bool bChanged = false;
+		int iLoop;
+		for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pCity->IsIgnoreCityForHappiness() && getGameTurn() > pCity->getGameTurnAcquired())
+			{
+				pCity->SetIgnoreCityForHappiness(false);
+				bChanged = true;
+				if (pLog)
+					pLog->Msg("turn %d: city %d#%d (%d,%d) capture of turn %d never decided, counts as occupied",
+					          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(), pCity->getGameTurnAcquired());
+			}
+		}
+		if (bChanged)
+		{
+			kPlayer.DoUpdateHappiness();
+			kPlayer.DoUpdateNextPolicyCost();
+		}
+	}
+#endif
 #ifdef KEK_REPAIR_CITIZENS
 	// Runs before the terrain-yield rebuild: placing a citizen changes the tiles worked.
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
@@ -10511,6 +10539,7 @@ void CvGame::DoKekTurnStartSyncWork()
 					pLog->Msg("turn %d: city %d#%d (%d,%d) tiles worked count %d, recounted %d",
 					          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(),
 					          pCitizens->GetNumCitizensWorkingPlots(), iWorked);
+				iRepairs++;
 				pCitizens->ChangeNumCitizensWorkingPlots(iWorked - pCitizens->GetNumCitizensWorkingPlots());
 			}
 			const int iPlaced = iWorked + pCitizens->GetTotalSpecialistCount() + pCitizens->GetNumDefaultSpecialists()
@@ -10518,6 +10547,7 @@ void CvGame::DoKekTurnStartSyncWork()
 			const int iMissing = pCity->getPopulation() - iPlaced;
 			if (iMissing == 0)
 				continue;
+			iRepairs++;
 			if (pLog)
 				pLog->Msg("turn %d: city %d#%d (%d,%d) pop %d but %d citizens (%d tiles, %d specialists, %d default, %d idle)",
 				          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(), pCity->getPopulation(),
@@ -10585,6 +10615,7 @@ void CvGame::DoKekTurnStartSyncWork()
 				if (pLog)
 					pLog->Msg("turn %d: player %d total population %d, cities %d", getGameTurn(), iPlayer,
 					          kPlayer.getTotalPopulation(), aiPlayerPop[iPlayer]);
+				iRepairs++;
 				kPlayer.changeTotalPopulation(iDiff);
 			}
 		}
@@ -10597,6 +10628,7 @@ void CvGame::DoKekTurnStartSyncWork()
 				if (pLog)
 					pLog->Msg("turn %d: team %d total population %d, cities %d", getGameTurn(), iTeam,
 					          kTeam.getTotalPopulation(), aiTeamPop[iTeam]);
+				iRepairs++;
 				kTeam.changeTotalPopulation(iDiff);
 			}
 		}
@@ -10613,6 +10645,7 @@ void CvGame::DoKekTurnStartSyncWork()
 					if (pLog)
 						pLog->Msg("turn %d: area %d player %d population %d, cities %d", getGameTurn(), pArea->GetID(),
 						          iPlayer, pArea->getPopulationPerPlayer((PlayerTypes)iPlayer), iCities);
+					iRepairs++;
 					pArea->changePopulationPerPlayer((PlayerTypes)iPlayer, iDiff);   // also moves the area total
 				}
 			}
@@ -10621,6 +10654,7 @@ void CvGame::DoKekTurnStartSyncWork()
 		{
 			if (pLog)
 				pLog->Msg("turn %d: game total population %d, cities %d", getGameTurn(), getTotalPopulation(), iGamePop);
+			iRepairs++;
 			changeTotalPopulation(iGamePop - getTotalPopulation());
 		}
 	}
@@ -10656,6 +10690,7 @@ void CvGame::DoKekTurnStartSyncWork()
 						pLog->Msg("turn %d: city %d#%d (%d,%d) terrain yield %d was %d, rebuilt to %d",
 						          getGameTurn(), iPlayer, pCity->GetID(), pCity->getX(), pCity->getY(), iY,
 						          pCity->GetBaseYieldRateFromTerrain((YieldTypes)iY), aiTerrain[iY]);
+					iRepairs++;
 					pCity->ChangeBaseYieldRateFromTerrain((YieldTypes)iY, iDrift);
 				}
 			}
@@ -10663,7 +10698,7 @@ void CvGame::DoKekTurnStartSyncWork()
 	}
 #endif
 
-#ifdef KEK_STATE_IN_SYNC_SEED
+#if defined(KEK_STATE_IN_SYNC_SEED) || defined(KEK_RECORD_SYNC_STATE)
 	// Sum of per-object hashes, so list order doesn't matter. Only values every
 	// client holds identically once a turn's commands have all run: no slice
 	// counters, no UI state, no units waiting for delayed death.
@@ -10722,14 +10757,19 @@ void CvGame::DoKekTurnStartSyncWork()
 			ulState += c;
 		}
 	}
-	// Mixed in only in network games: single player and hotseat have no other client.
+	// Network games only: single player and hotseat have no other client.
 	const unsigned long ulSeedBefore = m_jonRand.getSeed();
 	if (isNetworkMultiPlayer())
 	{
+#ifdef KEK_RECORD_SYNC_STATE
+		KekStats_RecordSyncState(getGameTurn(), ulState, ulSeedBefore, iRepairs);
+#endif
+#ifdef KEK_STATE_IN_SYNC_SEED
 		m_jonRand.reseed(KekMix(m_jonRand.getSeed(), ulState));
+#endif
 	}
 	if (pLog)
-		pLog->Msg("turn %d: state %08lx seed %08lx -> %08lx", getGameTurn(), ulState, ulSeedBefore, m_jonRand.getSeed());
+		pLog->Msg("turn %d: state %08lx seed %08lx -> %08lx, %d repairs", getGameTurn(), ulState, ulSeedBefore, m_jonRand.getSeed(), iRepairs);
 #endif
 
 	ReseedKekRandStreams();

@@ -590,6 +590,13 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion())
 			{
+#ifdef REFORMATION_BELIEF_IN_USE_CHECK
+				if (pkGameReligions->IsBeliefTakenFor(eBelief, ePlayer))
+				{
+					CvGameReligions::NotifyPlayer(ePlayer, CvGameReligions::FOUNDING_BELIEF_IN_USE);
+					return;
+				}
+#endif
 				ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
 				pkGameReligions->AddReformationBelief(ePlayer, eReligion, eBelief);
 			}
