@@ -229,6 +229,23 @@ void KekStats_RecordLocal(int iTurn)
 	s_uiPendingActiveMs = 0;
 }
 
+#ifdef KEK_RECORD_SYNC_STATE
+void KekStats_RecordSyncState(int iTurn, unsigned long ulState, unsigned long ulSeed, int iRepairs)
+{
+	const PlayerTypes eActive = GC.getGame().getActivePlayer();
+	if (iTurn < 0 || eActive < 0 || eActive >= MAX_MAJOR_CIVS)
+		return;
+	CvPlayer& kPlayer = GET_PLAYER(eActive);
+	if (!kPlayer.isHuman() || kPlayer.isObserver())
+		return;
+	// Set, not added: these are values, not counts, and every bit matters.
+	const unsigned int uiTurn = (unsigned int)iTurn;
+	kPlayer.setReplayDataValue(kPlayer.getReplayDataSetIndex("REPLAYDATASET_KEK_SYNCSTATE"), uiTurn, (int)ulState);
+	kPlayer.setReplayDataValue(kPlayer.getReplayDataSetIndex("REPLAYDATASET_KEK_SYNCSEED"), uiTurn, (int)ulSeed);
+	kPlayer.setReplayDataValue(kPlayer.getReplayDataSetIndex("REPLAYDATASET_KEK_SYNCREPAIRS"), uiTurn, iRepairs);
+}
+#endif
+
 void KekStats_OnTimerReset(PlayerTypes ePlayer)
 {
 	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)

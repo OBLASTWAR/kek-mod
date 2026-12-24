@@ -851,12 +851,14 @@
 # define BUMP_SAVE_VERSION_BELIEFS 1000
 // 1000: v7.0 (initial)
 // 1001: v8.0 (adds CITY_EXTRA_ATTACK)
-# define BUMP_SAVE_VERSION_CITY 1001
+// 1002: kek 2.9 (adds the undecided-capture flag, KEK_SAVE_CAPTURE_LIMBO)
+# define BUMP_SAVE_VERSION_CITY 1002
 // 1000: v7.0 (initial)
 # define BUMP_SAVE_VERSION_ESPIONAGE 1000
 // 1000: v7.0 (initial)
 // 1001: v7.3b (adds replay events)
-# define BUMP_SAVE_VERSION_GAME 1001
+// 1002: kek 2.9 (adds per-player random streams, KEK_ORDER_SAFE_RAND)
+# define BUMP_SAVE_VERSION_GAME 1002
 // 1000: v7.0 (initial)
 // 1001: v7.3 (adds Workers Bully Turn)
 # define BUMP_SAVE_VERSION_MINORAI 1001
@@ -1831,6 +1833,53 @@
 //#define KEK_SYNC_FINGERPRINT
 #define KEK_SYNC_SLICE_INTERVAL 20
 
+// Desync hardening (2026-12). Clients run other players' network commands as
+// they arrive, so two players' commands issued ~100 ms apart can run in opposite
+// orders on different machines. Both draw from the one shared generator, so each
+// gets the other's roll (game 9579 turn 6: two ruins popped 60 ms apart gave
+// different goodies on different machines). When both draw the same number of
+// times the shared seed still matches, the engine's once-per-turn seed check
+// passes, and the split is permanent (the unit dead on one screen, alive at
+// 1 HP on another).
+//
+// KEK_ORDER_SAFE_RAND: draws made while a player's network command runs come
+// from that player's own synced stream (each sender's commands keep their order
+// on every machine), and draws made while a human player's automated units move
+// mid-turn come from a second stream per player. The shared generator still
+// advances once per draw, so a different NUMBER of draws is still caught by the
+// engine. Streams are reseeded from the shared seed at every turn start and saved
+// (CvGame save version 1002), so resyncs and hot-joins carry them.
+#define KEK_ORDER_SAFE_RAND
+// KEK_STATE_IN_SYNC_SEED: at every turn start, mix a hash of synced state (units,
+// cities, players) into the shared seed. A split the generator alone can't see
+// now changes the seed, the engine's seed check at the next turn roll fails, and
+// its own resync replaces every client's state with the host's.
+// OFF: a difference a resync can't repair would resync every turn. KEK_RECORD_SYNC_STATE
+// collects from real games how often it would fire; decide from that data.
+//#define KEK_STATE_IN_SYNC_SEED
+// KEK_RECORD_SYNC_STATE: take the same hash every turn start and only write it to the
+// save, with the shared seed and the number of repairs below, as replay datasets of
+// the local player: REPLAYDATASET_KEK_SYNCSTATE, _SYNCSEED, _SYNCREPAIRS (see
+// CvKekPlayerStats.h). Every client uploads its own save, so comparing them shows
+// the silent splits, the engine's own resyncs and what a resync did not repair.
+// Needs KEK_PLAYER_STATS. Changes nothing in the game.
+#define KEK_RECORD_SYNC_STATE
+// KEK_REBUILD_TERRAIN_YIELD: at every turn start, rebuild each city's
+// terrain-yield total from the tiles it works. That total is kept by deltas, and
+// game 9579's Thebes kept a tile it no longer worked after a resync (2 production
+// short for the rest of the game).
+#define KEK_REBUILD_TERRAIN_YIELD
+// KEK_REPAIR_CITIZENS: at every turn start, check that each city's citizens
+// (worked tiles, specialists, idle) add up to its population, and place or remove
+// the difference the way growth and starvation do. The engine's owner-wins sync
+// check copies a city's population to the other machines without the citizen that
+// goes with it: game 9597 turn 6, two players raced into one +1 pop ruin, each
+// machine gave it to a different city, and Warsaw ended up at pop 4 with three
+// citizens for the rest of the game (a reload carried it to every machine).
+// It also rebuilds the player, team, area and game population totals from the
+// cities: the same copy leaves them stale (9597: team 5 one short to the end).
+#define KEK_REPAIR_CITIZENS
+
 // An embarked ranged land unit (Machine Gun, Gatling Gun, Archer...) used its
 // full ranged strength against air strikes, both for the damage it took and the
 // damage it dealt back, because GetAirCombatDamage / GetAirStrikeDefenseDamage
@@ -1866,5 +1915,21 @@
 // after a rehost that civ's AI would have had no flavors. An alive civ in a
 // closed slot now gets them too (dead civs stay closed and unhooked, as before).
 #define KEK_CLOSED_SLOT_AI_FLAVORS
+
+// A captured city counts for no unhappiness until its owner picks annex, puppet or
+// raze (CvCity::m_bIgnoreCityForHappiness), but that flag was not in the save: a
+// player who joined or reloaded meanwhile counted the city and had another
+// happiness for its owner than everyone else, and a choice that never came (the
+// turn timer ran out, the popup was lost: game 9316) kept the city free of
+// unhappiness until the next reload. The flag is now saved, and a choice still
+// open at the end of the turn after the capture stops hiding the city: it counts
+// as the occupied city it is. The player can still pick after that.
+#define KEK_SAVE_CAPTURE_LIMBO
+
+// Two players sending a Reformation belief at the same moment could both get it:
+// ResponseFoundPantheon checked a pantheon belief against the ones already taken,
+// but not a Reformation belief. The later one is now refused with the "belief in
+// use" message, and the notification stays open for another pick.
+#define REFORMATION_BELIEF_IN_USE_CHECK
 
 #endif

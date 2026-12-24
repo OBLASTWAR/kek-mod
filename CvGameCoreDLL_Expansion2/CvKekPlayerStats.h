@@ -16,6 +16,11 @@
 //!   REPLAYDATASET_KEK_ACTIVETURNMS      ms with the own turn active and not ended
 //!   REPLAYDATASET_KEK_DEMOGRAPHICSOPENS Demographics screen opens
 //!   REPLAYDATASET_KEK_CITYSCREENOPENS   city screen opens
+//! and, written at turn start instead (KEK_RECORD_SYNC_STATE), so turn N's
+//! values are first in the autosave of turn N+1:
+//!   REPLAYDATASET_KEK_SYNCSTATE         hash of units, cities and players (32 bits, signed)
+//!   REPLAYDATASET_KEK_SYNCSEED          the shared random seed (32 bits, signed)
+//!   REPLAYDATASET_KEK_SYNCREPAIRS       citizen, population and terrain-yield corrections
 //!
 //! SYNCED -- counted where the timer command is applied on every client, so
 //! every save agrees.
@@ -42,6 +47,12 @@ void KekStats_OnCityScreenEntered();
 // call to the local player's datasets for iTurn (zero counts are written too,
 // so an entry marks a turn this client recorded). GAME THREAD ONLY.
 void KekStats_RecordLocal(int iTurn);
+
+#ifdef KEK_RECORD_SYNC_STATE
+// CvGame::DoKekTurnStartSyncWork: what this client's game looked like as turn
+// iTurn ended. Network games only.
+void KekStats_RecordSyncState(int iTurn, unsigned long ulState, unsigned long ulSeed, int iRepairs);
+#endif
 
 // From ResponseGiftUnit (-1 reset, -7 pause), which runs on every client.
 void KekStats_OnTimerReset(PlayerTypes ePlayer);

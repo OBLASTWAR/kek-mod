@@ -15153,7 +15153,7 @@ void CvCity::read(FDataStream& kStream)
 	kStream >> m_bOwedCultureBuilding;
 #ifdef OWED_FOOD_BUILDING
 # ifdef SAVE_BACKWARDS_COMPATIBILITY
-	if (uiVersion >= BUMP_SAVE_VERSION_CITY)
+	if (uiVersion >= 1001)
 	{
 # endif
 		kStream >> m_bOwedFoodBuilding;
@@ -15202,6 +15202,16 @@ void CvCity::read(FDataStream& kStream)
 
 		// Change all at once, rather than one by one, else the clamping might adjust the current damage.
 		ChangeExtraHitPoints(iTotalExtraHitPoints);
+	}
+
+	// Always in the layout of version 1002, whether or not KEK_SAVE_CAPTURE_LIMBO is on.
+	if (uiVersion >= 1002)
+	{
+		bool bIgnoreCityForHappiness;
+		kStream >> bIgnoreCityForHappiness;
+#ifdef KEK_SAVE_CAPTURE_LIMBO
+		m_bIgnoreCityForHappiness = bIgnoreCityForHappiness;
+#endif
 	}
 
 	CvCityManager::OnCityCreated(this);
@@ -15435,6 +15445,7 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << *m_pCityEspionage;
 
 	kStream << m_iExtraHitPoints;
+	kStream << m_bIgnoreCityForHappiness; // version 1002
 }
 
 
