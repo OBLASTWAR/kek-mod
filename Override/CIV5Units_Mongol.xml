@@ -125260,7 +125260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: No unit upgrades from ruins</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged. This also goes for the Shoshone Pathfinder's choice.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Fair barbarian camps</Text>
@@ -125275,13 +125275,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Needs Mirrored city-states. City-states on mirrored spots give mirrored players the same quests at the same time (same quest, same wonder, resource or Great Person, mirrored targets) while their situation is the same. Needs a mirror map (KEK Maps: Mirror Map ...); on any other map it turns off by itself.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Guaranteed Great Prophet</Text>
+			<Text>Religion Options: Guaranteed Great Prophet</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>When a civ has the faith a Great Prophet needs, it always gets the prophet (no luck roll). The usual rules still apply: a religion must still be free to found.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Every civ can found a religion</Text>
+			<Text>Religion Options: Every civ can found a religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>As many religions can be founded as there are civs in the game (at most the number of religions in the game).</Text>
@@ -127868,7 +127868,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Keine Einheiten-Aufwertung aus Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich.</Text>
+			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich. Das gilt auch für die Auswahl des schoschonischen Fährtenlesers.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Faire Barbarenlager</Text>
@@ -127883,13 +127883,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Braucht Gespiegelte Stadtstaaten. Stadtstaaten auf gespiegelten Plätzen geben gespiegelten Spielern zur selben Zeit dieselben Aufgaben (dieselbe Aufgabe, dasselbe Wunder, dieselbe Ressource oder Große Persönlichkeit, gespiegelte Ziele), solange ihre Lage gleich ist. Braucht eine Spiegelkarte (KEK Maps: Mirror Map ...); auf jeder anderen Karte schaltet sie sich von selbst ab.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Großer Prophet garantiert</Text>
+			<Text>Religionsoptionen: Großer Prophet garantiert</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Hat eine Zivilisation den Glauben, den ein Großer Prophet braucht, bekommt sie ihn immer (kein Glückswurf). Die üblichen Regeln gelten weiter: Es muss noch eine Religion zum Gründen frei sein.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Jede Zivilisation kann eine Religion gründen</Text>
+			<Text>Religionsoptionen: Jede Zivilisation kann eine Religion gründen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>Es können so viele Religionen gegründet werden, wie Zivilisationen im Spiel sind (höchstens so viele, wie es Religionen im Spiel gibt).</Text>
@@ -131127,7 +131127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Las ruinas no mejoran unidades</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian.</Text>
+			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian. Esto también se aplica a la elección del Rastreador shoshoni.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Campamentos bárbaros justos</Text>
@@ -131142,13 +131142,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Necesita Ciudades-estado reflejadas. Las ciudades-estado en posiciones reflejadas dan a los jugadores reflejados las mismas misiones al mismo tiempo (la misma misión, la misma maravilla, recurso o Gran Personaje, objetivos reflejados) mientras su situación sea la misma. Necesita un mapa espejo (KEK Maps: Mirror Map ...); en cualquier otro mapa se desactiva sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Gran Profeta garantizado</Text>
+			<Text>Opciones de religión: Gran Profeta garantizado</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Cuando una civilización tiene la fe que necesita un Gran Profeta, siempre lo recibe (sin tirada de suerte). Las reglas habituales siguen valiendo: aún debe quedar una religión libre para fundar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Cada civilización puede fundar una religión</Text>
+			<Text>Opciones de religión: Cada civilización puede fundar una religión</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>Se pueden fundar tantas religiones como civilizaciones haya en la partida (como mucho, el número de religiones del juego).</Text>
@@ -134386,7 +134386,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer : Pas d'amélioration d'unité par les ruines</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas.</Text>
+			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas. Cela vaut aussi pour le choix du Défricheur shoshone.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer : Campements barbares équitables</Text>
@@ -134401,13 +134401,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Nécessite Cités-États en miroir. Les cités-États placées en miroir donnent aux joueurs en miroir les mêmes quêtes au même moment (même quête, même merveille, ressource ou personnage illustre, cibles en miroir) tant que leur situation est la même. Nécessite une carte miroir (KEK Maps: Mirror Map ...) ; sur toute autre carte, la règle se désactive d'elle-même.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions : Grand Prophète garanti</Text>
+			<Text>Options de religion : Grand Prophète garanti</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Quand une civilisation a la foi qu'il faut pour un Grand Prophète, elle l'obtient toujours (pas de jet de chance). Les règles habituelles s'appliquent : il doit encore rester une religion à fonder.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions : Chaque civilisation peut fonder une religion</Text>
+			<Text>Options de religion : Chaque civilisation peut fonder une religion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>On peut fonder autant de religions qu'il y a de civilisations dans la partie (au plus le nombre de religions du jeu).</Text>
@@ -137645,7 +137645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Le rovine non migliorano le unità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano.</Text>
+			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano. Questo vale anche per la scelta del Pathfinder shoshone.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Accampamenti barbari equi</Text>
@@ -137660,13 +137660,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Richiede Città-stato speculari. Le città-stato in posizioni speculari danno ai giocatori speculari le stesse missioni nello stesso momento (stessa missione, stessa meraviglia, risorsa o Grande Personaggio, obiettivi speculari) finché la loro situazione è la stessa. Richiede una mappa speculare (KEK Maps: Mirror Map ...); su qualsiasi altra mappa si disattiva da sola.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Grande Profeta garantito</Text>
+			<Text>Opzioni religione: Grande Profeta garantito</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Quando una civiltà ha la fede che serve a un Grande Profeta, lo ottiene sempre (nessun tiro di fortuna). Le regole consuete restano valide: deve esserci ancora una religione libera da fondare.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Ogni civiltà può fondare una religione</Text>
+			<Text>Opzioni religione: Ogni civiltà può fondare una religione</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>Si possono fondare tante religioni quante sono le civiltà in partita (al massimo il numero di religioni del gioco).</Text>
@@ -140904,7 +140904,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 遺跡でユニットをアップグレードしない</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。</Text>
+			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。ショショーニの先導者が選ぶ報酬にも適用されます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: 公平な蛮族の野営地</Text>
@@ -140919,13 +140919,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>「ミラー都市国家」が必要です。ミラー位置の都市国家は、状況が同じ間、ミラー関係のプレイヤーに同じクエストを同時に出します(同じクエスト、同じ遺産・資源・偉人、ミラーの対象)。ミラーマップ(KEK Maps: Mirror Map ...)が必要です。他のマップでは自動的に無効になります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: 大預言者を保証</Text>
+			<Text>宗教オプション: 大預言者を保証</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>文明が大預言者に必要な信仰力を得ると、必ず大預言者を得ます(運の判定なし)。通常のルールは変わりません。創始できる宗教が残っている必要があります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: すべての文明が宗教を創始できる</Text>
+			<Text>宗教オプション: すべての文明が宗教を創始できる</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>ゲーム内の文明の数だけ宗教を創始できます(ゲーム内の宗教の数が上限です)。</Text>
@@ -144163,7 +144163,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 유적에서 유닛 업그레이드 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다.</Text>
+			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다. 쇼숀 길잡이의 보상 선택에도 적용됩니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: 공정한 야만인 주둔지</Text>
@@ -144178,13 +144178,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>미러 도시 국가가 필요합니다. 대칭 위치의 도시 국가는 상황이 같은 동안 대칭 관계의 플레이어에게 같은 임무를 같은 때에 줍니다(같은 임무, 같은 불가사의, 자원 또는 위인, 대칭 대상). 미러 맵(KEK Maps: Mirror Map ...)이 필요하며, 다른 맵에서는 자동으로 꺼집니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: 위대한 선지자 보장</Text>
+			<Text>종교 옵션: 위대한 선지자 보장</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>문명이 위대한 선지자에 필요한 신앙을 모으면 항상 선지자를 얻습니다(운 판정 없음). 일반 규칙은 그대로입니다: 창시할 수 있는 종교가 아직 남아 있어야 합니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: 모든 문명이 종교를 창시할 수 있음</Text>
+			<Text>종교 옵션: 모든 문명이 종교를 창시할 수 있음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>게임에 있는 문명 수만큼 종교를 창시할 수 있습니다(게임의 종교 수가 최대입니다).</Text>
@@ -147422,7 +147422,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Ruiny nie ulepszają jednostek</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają.</Text>
+			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają. Dotyczy to także wyboru szoszońskich Tropicieli.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Uczciwe obozy barbarzyńców</Text>
@@ -147437,13 +147437,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Wymaga Lustrzanych miast-państw. Miasta-państwa w lustrzanych miejscach dają lustrzanym graczom te same zadania w tym samym czasie (to samo zadanie, ten sam cud, surowiec lub Wielka Postać, lustrzane cele), dopóki ich sytuacja jest taka sama. Wymaga mapy lustrzanej (KEK Maps: Mirror Map ...); na każdej innej mapie wyłącza się samo.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Gwarantowany Wielki Prorok</Text>
+			<Text>Opcje religii: Gwarantowany Wielki Prorok</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Gdy cywilizacja ma wiarę, której potrzeba na Wielkiego Proroka, zawsze go dostaje (bez rzutu na szczęście). Zwykłe zasady nadal obowiązują: wciąż musi być wolna religia do założenia.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Każda cywilizacja może założyć religię</Text>
+			<Text>Opcje religii: Każda cywilizacja może założyć religię</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>Można założyć tyle religii, ile cywilizacji jest w grze (najwyżej tyle, ile religii jest w grze).</Text>
@@ -150700,7 +150700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Руины не улучшают юниты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются.</Text>
+			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются. Это относится и к выбору шошонских следопытов.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Честные лагеря варваров</Text>
@@ -150715,13 +150715,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Нужны зеркальные города-государства. Города-государства на зеркальных местах дают зеркальным игрокам одинаковые задания в одно и то же время (то же задание, то же чудо, ресурс или Великий человек, зеркальные цели), пока их положение одинаково. Нужна зеркальная карта (KEK Maps: Mirror Map ...); на любой другой карте отключается само.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions: Великий пророк гарантирован</Text>
+			<Text>Настройки религии: Великий пророк гарантирован</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>Когда у цивилизации набирается вера, нужная для Великого пророка, она всегда его получает (без броска удачи). Обычные правила действуют: свободная для основания религия всё ещё нужна.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions: Каждая цивилизация может основать религию</Text>
+			<Text>Настройки религии: Каждая цивилизация может основать религию</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>Можно основать столько религий, сколько цивилизаций в игре (но не больше, чем религий в игре).</Text>
@@ -154029,7 +154029,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer：遺跡不升級單位</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。</Text>
+			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。肖松尼探路者的選擇也適用此規則。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer：公平蠻族營地</Text>
@@ -154044,13 +154044,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>需要鏡像城邦。在情況相同時，位於鏡像位置的城邦會同時給鏡像玩家相同的任務（相同任務、相同奇觀、資源或偉人、鏡像目標）。需要鏡像地圖（KEK Maps: Mirror Map ...）；在任何其他地圖上會自動關閉。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET">
-			<Text>ReligionOptions：保證大先知</Text>
+			<Text>宗教選項：保證大先知</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_GUARANTEED_PROPHET_HELP">
 			<Text>當文明擁有大先知所需的信仰時，一定會得到大先知（不擲運氣）。一般規則照舊：仍必須有可創立的宗教。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL">
-			<Text>ReligionOptions：每個文明都能創立宗教</Text>
+			<Text>宗教選項：每個文明都能創立宗教</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_RELIGION_FOR_ALL_HELP">
 			<Text>可創立的宗教數量等於本局的文明數量（最多為遊戲中的宗教數量）。</Text>
