@@ -334,7 +334,16 @@ template<typename ObjectType, typename ContainerType>
 bool FAutoVariable<ObjectType, ContainerType>::compare(FDataStream & otherValue) const
 {
 	ObjectType compareWith;
-	otherValue >> compareWith;
+	// kekmod 2.9: the engine throws when the other player's data doesn't fit; nothing
+	// caught it (crash report 138). Unreadable counts as different: a resync follows.
+	try
+	{
+		otherValue >> compareWith;
+	}
+	catch(...)
+	{
+		return false;
+	}
 #if !defined(FINAL_RELEASE)
 	m_remoteValue = compareWith;
 #endif

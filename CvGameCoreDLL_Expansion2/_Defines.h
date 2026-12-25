@@ -1932,4 +1932,15 @@
 // use" message, and the notification stays open for another pick.
 #define REFORMATION_BELIEF_IN_USE_CHECK
 
+// The date text read the Months and Seasons tables from the game database every
+// time. At the start of a game the engine builds it on two threads at once, and the
+// database can't take that: turn-0 crashes in 6-7 player games (crash reports 16,
+// 124, 132). Both tables are now read once with the other game data.
+#define KEK_CACHE_CALENDAR_INFO
+
+// A game message that arrives while no game is set up (lobby, main menu, mid-join)
+// found players without a civilization and crashed (crash reports 111, 118, 131).
+// All handlers but ResponsePlayerOption now ignore it, with a line in kek_sync.log.
+#define KEK_IGNORE_MESSAGES_WITHOUT_GAME
+
 #endif

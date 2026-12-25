@@ -57,6 +57,14 @@ void CvGameTextMgr::setYearStr(CvString& strString, int iGameTurn, bool bSave, C
 	}
 }
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+/// Month or season name in the current language.
+static CvString GetCalendarName(const CvBaseInfo* pkInfo)
+{
+	return pkInfo ? GetLocalizedText(pkInfo->GetDescriptionKey()) : CvString("");
+}
+
+#endif
 void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, CalendarTypes eCalendar, int iStartYear, GameSpeedTypes eSpeed)
 {
 	CvString strYearBuffer;
@@ -66,8 +74,13 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 
 	setYearStr(strYearBuffer, iTempGameTurn, bSave, eCalendar, iStartYear, eSpeed);
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+	const int iNumMonths = GC.getNumMonthInfos();
+	const int iNumSeasons = GC.getNumSeasonInfos();
+#else
 	const int iNumMonths = DB.Count("Months");
 	const int iNumSeasons = DB.Count("Seasons");
+#endif
 
 	switch(eCalendar)
 	{
@@ -82,6 +95,9 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 		{
 			int iMonth = iTurnMonth % iNumMonths;
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+			const CvString strMonth = GetCalendarName(GC.getMonthInfo(iMonth));
+#else
 			Database::SingleResult kResult;
 			CvBaseInfo kInfo;
 			DB.SelectAt(kResult, "Months", iMonth);
@@ -89,6 +105,7 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 
 			Localization::String lstrMonth = Localization::Lookup(kInfo.GetDescription());
 			CvString strMonth = lstrMonth.toUTF8();
+#endif
 
 			if(bSave)
 			{
@@ -112,11 +129,15 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 
 	case CALENDAR_SEASONS:
 	{
+#ifdef KEK_CACHE_CALENDAR_INFO
+		const CvString Desc = GetCalendarName(GC.getSeasonInfo(iTempGameTurn % iNumSeasons));
+#else
 		CvBaseInfo kSeasonInfo;
 		Database::SingleResult kResult;
 		DB.SelectAt(kResult, "Seasons", iTempGameTurn % iNumSeasons);
 		kSeasonInfo.CacheResult(kResult);
 		const char* Desc = kSeasonInfo.GetDescription();
+#endif
 		if(bSave)
 		{
 			strString = (strYearBuffer + "-" + CvString(Desc));
@@ -131,12 +152,16 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 
 	case CALENDAR_MONTHS:
 	{
+#ifdef KEK_CACHE_CALENDAR_INFO
+		const CvString Descr = GetCalendarName(GC.getMonthInfo(iTempGameTurn % iNumMonths));
+#else
 		CvBaseInfo kMonthInfo;
 		Database::SingleResult kResult;
 		DB.SelectAt(kResult, "Months", iTempGameTurn % iNumMonths);
 		kMonthInfo.CacheResult(kResult);
 
 		const char* Descr = kMonthInfo.GetDescription();
+#endif
 
 		if(bSave)
 		{
@@ -157,6 +182,9 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 
 		const int idx = (iTempGameTurn / GC.getWEEKS_PER_MONTHS()) % iNumMonths;
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+		const CvString Descr = GetCalendarName(GC.getMonthInfo(idx));
+#else
 		CvBaseInfo kCalendarInfo;
 		Database::SingleResult kResult;
 
@@ -164,6 +192,7 @@ void CvGameTextMgr::setDateStr(CvString& strString, int iGameTurn, bool bSave, C
 		kCalendarInfo.CacheResult(kResult);
 
 		const char* Descr = kCalendarInfo.GetDescription();
+#endif
 
 
 		if(bSave)
