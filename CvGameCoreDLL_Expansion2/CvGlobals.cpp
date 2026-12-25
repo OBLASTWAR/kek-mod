@@ -2757,6 +2757,46 @@ CvBaseInfo* CvGlobals::getUnitAIInfo(UnitAITypes eUnitAINum)
 		return NULL;
 }
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+/// Never 0: callers divide by it.
+int CvGlobals::getNumMonthInfos()
+{
+	return std::max(1, (int)m_paMonthInfos.size());
+}
+
+std::vector<CvBaseInfo*>& CvGlobals::getMonthInfo()
+{
+	return m_paMonthInfos;
+}
+
+CvBaseInfo* CvGlobals::getMonthInfo(int iMonth)
+{
+	if(iMonth > -1 && iMonth < (int)m_paMonthInfos.size())
+		return m_paMonthInfos[iMonth];
+	else
+		return NULL;
+}
+
+/// Never 0: callers divide by it.
+int CvGlobals::getNumSeasonInfos()
+{
+	return std::max(1, (int)m_paSeasonInfos.size());
+}
+
+std::vector<CvBaseInfo*>& CvGlobals::getSeasonInfo()
+{
+	return m_paSeasonInfos;
+}
+
+CvBaseInfo* CvGlobals::getSeasonInfo(int iSeason)
+{
+	if(iSeason > -1 && iSeason < (int)m_paSeasonInfos.size())
+		return m_paSeasonInfos[iSeason];
+	else
+		return NULL;
+}
+#endif
+
 int CvGlobals::getNumGameOptionInfos()
 {
 	return (int)m_paGameOptionInfos.size();
@@ -5743,6 +5783,10 @@ void CvGlobals::deleteInfoArrays()
 
 	deleteInfoArray(m_paUnitCombatClassInfo);
 	deleteInfoArray(m_paUnitAIInfos);
+#ifdef KEK_CACHE_CALENDAR_INFO
+	deleteInfoArray(m_paMonthInfos);
+	deleteInfoArray(m_paSeasonInfos);
+#endif
 	deleteInfoArray(m_paGameOptionInfos);
 	deleteInfoArray(m_paMPOptionInfos);
 	deleteInfoArray(m_paPlayerOptionInfos);

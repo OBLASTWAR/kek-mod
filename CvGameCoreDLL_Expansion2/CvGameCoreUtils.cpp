@@ -888,7 +888,11 @@ void shuffleArray(int* piShuffle, int iNum, CvRandom& rand)
 
 int getTurnYearForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar, GameSpeedTypes eSpeed)
 {
+#ifdef KEK_CACHE_CALENDAR_INFO
+	return (getTurnMonthForGame(iGameTurn, iStartYear, eCalendar, eSpeed) / GC.getNumMonthInfos());
+#else
 	return (getTurnMonthForGame(iGameTurn, iStartYear, eCalendar, eSpeed) / DB.Count("Months"));
+#endif
 }
 
 
@@ -906,7 +910,11 @@ int getTurnMonthForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar, 
 		return 0;
 	}
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+	const int iNumMonths = GC.getNumMonthInfos();
+#else
 	const int iNumMonths = DB.Count("Months");
+#endif
 
 	iTurnMonth = iStartYear * iNumMonths;
 
@@ -951,7 +959,11 @@ int getTurnMonthForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar, 
 		break;
 
 	case CALENDAR_SEASONS:
+#ifdef KEK_CACHE_CALENDAR_INFO
+		iTurnMonth += (iGameTurn * iNumMonths) / GC.getNumSeasonInfos();
+#else
 		iTurnMonth += (iGameTurn * iNumMonths) / DB.Count("Seasons");
+#endif
 		break;
 
 	case CALENDAR_MONTHS:

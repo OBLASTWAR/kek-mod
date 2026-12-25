@@ -302,7 +302,17 @@ template<typename ElementType, typename ClassContainer>
 bool FAutoVariable<std::vector<ElementType>, ClassContainer>::compare(FDataStream & otherValue) const
 {
 	std::vector< ElementType > otherValueVec;
-	otherValue >> otherValueVec;
+	// kekmod 2.9: the engine throws when the other player's data doesn't fit; nothing
+	// caught it (crash report 138). Unreadable counts as different: a resync follows.
+	try
+	{
+		otherValue >> otherValueVec;
+	}
+	catch(...)
+	{
+		m_commands.clear();
+		return false;
+	}
 	bool result = m_value == otherValueVec;
 	m_commands.clear();
 	return result;

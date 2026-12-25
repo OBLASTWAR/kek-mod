@@ -350,6 +350,16 @@ public:
 	std::vector<CvBaseInfo*>& getUnitAIInfo();
 	_Ret_maybenull_ CvBaseInfo* getUnitAIInfo(UnitAITypes eUnitAINum);
 
+#ifdef KEK_CACHE_CALENDAR_INFO
+	int getNumMonthInfos();
+	std::vector<CvBaseInfo*>& getMonthInfo();
+	_Ret_maybenull_ CvBaseInfo* getMonthInfo(int iMonth);
+
+	int getNumSeasonInfos();
+	std::vector<CvBaseInfo*>& getSeasonInfo();
+	_Ret_maybenull_ CvBaseInfo* getSeasonInfo(int iSeason);
+#endif
+
 	int getNumGameOptionInfos();
 	std::vector<CvGameOptionInfo*>& getGameOptionInfo();
 	_Ret_maybenull_ CvGameOptionInfo* getGameOptionInfo(GameOptionTypes eGameOptionNum);
@@ -7532,6 +7542,10 @@ protected:
 	std::vector<CvVoteSourceInfo*> m_paVoteSourceInfo;
 	std::vector<CvBaseInfo*> m_paUnitCombatClassInfo;
 	std::vector<CvBaseInfo*> m_paUnitAIInfos;
+#ifdef KEK_CACHE_CALENDAR_INFO
+	std::vector<CvBaseInfo*> m_paMonthInfos;
+	std::vector<CvBaseInfo*> m_paSeasonInfos;
+#endif
 	std::vector<CvGameOptionInfo*> m_paGameOptionInfos;
 	std::vector<CvMPOptionInfo*> m_paMPOptionInfos;
 	std::vector<CvPlayerOptionInfo*> m_paPlayerOptionInfos;

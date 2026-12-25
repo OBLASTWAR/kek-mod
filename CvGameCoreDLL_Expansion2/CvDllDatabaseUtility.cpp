@@ -305,6 +305,10 @@ bool CvDllDatabaseUtility::PrefetchGameData()
 	PrefetchCollection(GC.getEraInfo(), "Eras");
 	PrefetchCollection(GC.getGameOptionInfo(), "GameOptions");
 	PrefetchCollection(GC.getGameSpeedInfo(), "GameSpeeds");
+#ifdef KEK_CACHE_CALENDAR_INFO
+	PrefetchCollection(GC.getMonthInfo(), "Months");
+	PrefetchCollection(GC.getSeasonInfo(), "Seasons");
+#endif
 	PrefetchCollection(GC.getHandicapInfo(), "HandicapInfos");
 	PrefetchCollection(GC.getHurryInfo(), "HurryInfos");
 	PrefetchCollection(GC.getMPOptionInfo(), "MultiplayerOptions");
