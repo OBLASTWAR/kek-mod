@@ -1943,4 +1943,16 @@
 // All handlers but ResponsePlayerOption now ignore it, with a line in kek_sync.log.
 #define KEK_IGNORE_MESSAGES_WITHOUT_GAME
 
+// While the host waits for every player to confirm a resync (or a rejoin) save, the
+// engine spins without a pause and asks for the turn timer on every pass, thousands of
+// times a second. Each answer queued one "redraw the timer bar" command in the engine's
+// per-frame queue (2 x 32768 slots, no bounds check), which nothing empties meanwhile.
+// After 10-15 s the queue ran over the engine's own data: the host stayed frozen after
+// the resync, then crashed at CivilizationV exe+0x2C7FED (most common crash report).
+// The bar is now redrawn at most once per KEK_TURN_TIMER_BAR_INTERVAL_MS.
+#define KEK_LIMIT_TURN_TIMER_BAR_UPDATES
+#ifdef KEK_LIMIT_TURN_TIMER_BAR_UPDATES
+#define KEK_TURN_TIMER_BAR_INTERVAL_MS 10
+#endif
+
 #endif

@@ -2118,6 +2118,21 @@ void CvGame::updateSelectionList()
 //	-----------------------------------------------------------------------------------------------
 int s_unitMoveTurnSlice = 0;
 
+//	-----------------------------------------------------------------------------------------------
+/// Redraw the local player's turn timer bar. UI only: a skipped update is made up for by the next one.
+static void UpdateEndTurnTimerBar(ICvUserInterface2* pInterface, float fPercentComplete)
+{
+#ifdef KEK_LIMIT_TURN_TIMER_BAR_UPDATES
+	static DWORD s_dwLastUpdate = 0;
+	const DWORD dwNow = GetTickCount();
+	if(dwNow - s_dwLastUpdate < KEK_TURN_TIMER_BAR_INTERVAL_MS)
+		return;
+	s_dwLastUpdate = dwNow;
+#endif
+	pInterface->updateEndTurnTimer(fPercentComplete);
+}
+
+//	-----------------------------------------------------------------------------------------------
 bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 {//gameLoopUpdate - Indicates that we're updating the turn timer for the game loop update.  
  //					This forces the active player's turn to finish if her turn time has elapsed.
@@ -2154,7 +2169,7 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 
 				//hold the turn timer at 0 seconds with 0% completion
 				CvPreGame::setEndTurnTimerLength(0.0f);
-				iface->updateEndTurnTimer(0.0f);
+				UpdateEndTurnTimerBar(iface, 0.0f);
 			}
 			else
 			{//turn timer is actively ticking.
@@ -2234,7 +2249,7 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				if(isLocalPlayer)
 				{//update the local end turn timer.
 					CvPreGame::setEndTurnTimerLength(gameTurnEnd);
-					iface->updateEndTurnTimer(timeElapsed / gameTurnEnd);
+					UpdateEndTurnTimerBar(iface, timeElapsed / gameTurnEnd);
 				}
 			}
 		}
@@ -2256,7 +2271,7 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 				if(isLocalPlayer)
 				{//update the local end turn timer.
 					CvPreGame::setEndTurnTimerLength(gameTurnEnd);
-					iface->updateEndTurnTimer(timeElapsed / gameTurnEnd);
+					UpdateEndTurnTimerBar(iface, timeElapsed / gameTurnEnd);
 				}
 			}
 		}
@@ -2264,7 +2279,7 @@ bool CvGame::hasTurnTimerExpired(PlayerTypes playerID)
 		else if(isLocalPlayer){
 			//hold the turn timer at 0 seconds with 0% completion
 			CvPreGame::setEndTurnTimerLength(0.0f);
-			iface->updateEndTurnTimer(0.0f);
+			UpdateEndTurnTimerBar(iface, 0.0f);
 		}
 	}
 
