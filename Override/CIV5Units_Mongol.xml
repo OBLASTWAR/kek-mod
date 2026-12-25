@@ -125260,7 +125260,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: No unit upgrades from ruins</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged.</Text>
+			<Text>Ancient ruins never upgrade a unit (for example a warrior to a spearman). The other rewards are unchanged. This also goes for the Shoshone Pathfinder's choice.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Fair barbarian camps</Text>
@@ -127868,7 +127868,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Keine Einheiten-Aufwertung aus Ruinen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich.</Text>
+			<Text>Antike Ruinen werten nie eine Einheit auf (zum Beispiel einen Krieger zum Speerkämpfer). Die anderen Belohnungen bleiben gleich. Das gilt auch für die Auswahl des schoschonischen Fährtenlesers.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Faire Barbarenlager</Text>
@@ -131127,7 +131127,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Las ruinas no mejoran unidades</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian.</Text>
+			<Text>Las ruinas antiguas nunca mejoran una unidad (por ejemplo, un guerrero a lancero). Las demás recompensas no cambian. Esto también se aplica a la elección del Rastreador shoshoni.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Campamentos bárbaros justos</Text>
@@ -134386,7 +134386,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer : Pas d'amélioration d'unité par les ruines</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas.</Text>
+			<Text>Les ruines antiques n'améliorent jamais une unité (par exemple un guerrier en lancier). Les autres récompenses ne changent pas. Cela vaut aussi pour le choix du Défricheur shoshone.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer : Campements barbares équitables</Text>
@@ -137645,7 +137645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Le rovine non migliorano le unità</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano.</Text>
+			<Text>Le rovine antiche non migliorano mai un'unità (per esempio un guerriero in lanciere). Le altre ricompense non cambiano. Questo vale anche per la scelta del Pathfinder shoshone.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Accampamenti barbari equi</Text>
@@ -140904,7 +140904,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 遺跡でユニットをアップグレードしない</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。</Text>
+			<Text>古代遺跡がユニットをアップグレードすることはありません(例: 戦士から槍兵)。その他の報酬は変わりません。ショショーニの先導者が選ぶ報酬にも適用されます。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: 公平な蛮族の野営地</Text>
@@ -144163,7 +144163,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: 유적에서 유닛 업그레이드 없음</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다.</Text>
+			<Text>고대 유적은 유닛을 업그레이드하지 않습니다(예: 전사를 창병으로). 다른 보상은 그대로입니다. 쇼숀 길잡이의 보상 선택에도 적용됩니다.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: 공정한 야만인 주둔지</Text>
@@ -147422,7 +147422,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Ruiny nie ulepszają jednostek</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają.</Text>
+			<Text>Starożytne ruiny nigdy nie ulepszają jednostki (na przykład wojownika do włócznika). Pozostałe nagrody się nie zmieniają. Dotyczy to także wyboru szoszońskich Tropicieli.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Uczciwe obozy barbarzyńców</Text>
@@ -150700,7 +150700,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer: Руины не улучшают юниты</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются.</Text>
+			<Text>Древние руины никогда не улучшают юнит (например, воина до копейщика). Остальные награды не меняются. Это относится и к выбору шошонских следопытов.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer: Честные лагеря варваров</Text>
@@ -154029,7 +154029,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Teamer：遺跡不升級單位</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_NO_RUIN_UPGRADE_HELP">
-			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。</Text>
+			<Text>古代遺跡永遠不會升級單位（例如戰士升為長矛兵）。其他獎勵不變。肖松尼探路者的選擇也適用此規則。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_FAIR_BARBARIAN_CAMPS">
 			<Text>Teamer：公平蠻族營地</Text>
