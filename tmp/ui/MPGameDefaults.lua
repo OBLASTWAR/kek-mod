@@ -20,7 +20,21 @@ function ResetMultiplayerOptions()
 	-- Default Map Type
 	PreGame.SetLoadWBScenario(false);
 	PreGame.SetRandomMapScript(false);
-	local mapScript = GameInfo.MapScripts{FileName = "Assets\\Maps\\Fish Map Script\\VanillaPangaea.lua"}();
+	-- kek: the Fish map. From 1.1 on its version is in the file name (VanillaPangaea_v1.1.lua), so take the
+	-- newest one in its folder; 1.0 (VanillaPangaea.lua) has none.
+	local mapScript = nil;
+	local mapVersion = -1;
+	for row in GameInfo.MapScripts() do
+		local file = string.match(row.FileName or "", "\\Fish Map Script\\VanillaPangaea(.*)%.lua$");
+		if(file ~= nil) then
+			local major, minor = string.match(file, "^_v(%d+)%.?(%d*)");
+			local version = (tonumber(major) or 0) * 1000 + (tonumber(minor) or 0);
+			if(version > mapVersion) then
+				mapScript = row;
+				mapVersion = version;
+			end
+		end
+	end
 	if(mapScript ~= nil) then
 		PreGame.SetMapScript(mapScript.FileName);
 	else
