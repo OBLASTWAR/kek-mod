@@ -46,7 +46,7 @@ release is out, the **UPDATE** button turns red.
    version in its name**. It must be exactly
 
    ```
-   ...\Sid Meier's Civilization V\Assets\Maps\Fish Map Script\VanillaPangaea.lua
+   ...\Sid Meier's Civilization V\Assets\Maps\Fish Map Script\VanillaPangaea_v<version>.lua
    ```
 
    Windows **Extract All** adds an extra `FishMapScript-v<version>` folder
@@ -111,7 +111,7 @@ It also updates itself. To remove the installer, run
    version in its name**. It must be exactly
 
    ```
-   .../Sid Meier's Civilization V/Assets/Maps/Fish Map Script/VanillaPangaea.lua
+   .../Sid Meier's Civilization V/Assets/Maps/Fish Map Script/VanillaPangaea_v<version>.lua
    ```
 
    Don't rename it or nest it inside a `FishMapScript-v<version>` folder.
