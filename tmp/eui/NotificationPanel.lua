@@ -881,6 +881,12 @@ local function FindPlayerID( controlTable, control )
 			return ID
 		end
 	end
+	-- the left-anchored list has its own controls
+	if controlTable == g_majorControlTable then
+		return FindPlayerID( g_majorControlTableL, control )
+	elseif controlTable == g_minorControlTable then
+		return FindPlayerID( g_minorControlTableL, control )
+	end
 	return -1
 end
 
