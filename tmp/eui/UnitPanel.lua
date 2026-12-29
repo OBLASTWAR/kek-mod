@@ -2167,7 +2167,8 @@ local AddOrRemove = { [true] = "Remove", [false] = "Add" }
 local function UpdateOptions()
 
 	local flag = EUI_options.GetValue( "UnitRibbon" ) == 0
-	if g_isHideUnitList ~= flag then
+	local isUnitListToggled = g_isHideUnitList ~= flag
+	if isUnitListToggled then
 		g_isHideUnitList = flag
 		Events.SerialEventUnitCreated[AddOrRemove[flag]]( CreateUnit )
 		Events.SerialEventUnitDestroyed[AddOrRemove[flag]]( DestroyUnit )
@@ -2191,7 +2192,8 @@ local function UpdateOptions()
 	Controls.CityPanel:SetHide( g_isHideCityList )
 
 	flag = EUI_options.GetValue( "HideUnitTypes" ) == 1
-	if g_isHideUnitTypes ~= flag then
+	-- unit events are not tracked while the unit list is off: recount the unit types when it is turned back on
+	if g_isHideUnitTypes ~= flag or ( isUnitListToggled and not g_isHideUnitList ) then
 		g_unitTypes.Initialize( flag )
 		g_isHideUnitTypes = flag
 		Controls.UnitTypesOpen:SetHide( not flag )
