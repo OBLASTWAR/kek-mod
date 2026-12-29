@@ -125754,6 +125754,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Larger Espionage Overview Button
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Unit Panel
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Shows how many units of each type you have. Tick a type to show those units in the Unit List.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
 			<Text>
 				Construct a Lumber Mill (Jungle)
@@ -129122,6 +129132,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Größere Spionageübersicht-Schaltfläche
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Einheitenübersicht
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Zeigt, wie viele Einheiten jedes Typs du hast. Hake einen Typ an, um diese Einheiten in der Einheitenliste anzuzeigen.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
 			<Text>
 				Sägewerk bauen (Dschungel)
@@ -132379,6 +132399,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
 			<Text>
 				Botón de espionaje más grande
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Panel de unidades
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Muestra cuántas unidades de cada tipo tienes. Marca un tipo para mostrar esas unidades en la lista de unidades.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
@@ -135640,6 +135670,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				Bouton d'aperçu de l'espionnage agrandi
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Panneau des unités
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Affiche le nombre d'unités de chaque type que vous possédez. Cochez un type pour afficher ces unités dans la liste des unités.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
 			<Text>
 				Construire une scierie (jungle)
@@ -138897,6 +138937,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
 			<Text>
 				Pulsante panoramica spionaggio più grande
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Pannello unità
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Mostra quante unità di ogni tipo possiedi. Spunta un tipo per mostrare quelle unità nella lista delle unità.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
@@ -142158,6 +142208,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				諜報概要ボタンを大きくする
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				ユニットパネル
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				ユニットの種類ごとの数を表示します。種類にチェックを入れると、そのユニットがユニットリストに表示されます。
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
 			<Text>
 				製材所を建設（ジャングル）
@@ -145417,6 +145477,16 @@ The ship has weather'd every rack; the prize we sought is won."
 				첩보 개요 버튼 크게 표시
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				유닛 패널
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				유닛 종류별 보유 수를 표시합니다. 종류를 선택하면 해당 유닛이 유닛 목록에 표시됩니다.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
 			<Text>
 				제재소 건설 (정글)
@@ -148674,6 +148744,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
 			<Text>
 				Większy przycisk przeglądu szpiegostwa
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Panel jednostek
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Pokazuje, ile masz jednostek każdego typu. Zaznacz typ, aby pokazać te jednostki na liście jednostek.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
@@ -151962,6 +152042,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
 			<Text>
 				Большая кнопка "Шпионаж"
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				Панель юнитов
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				Показывает, сколько у вас юнитов каждого типа. Отметьте тип, чтобы эти юниты отображались в списке юнитов.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 
@@ -155281,6 +155371,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LARGE_ESPIONAGE_OV_OPTION"> 
 			<Text>
 				放大諜報概覽按鈕
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION"> 
+			<Text>
+				單位面板
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_UNIT_PANEL_OPTION_TT"> 
+			<Text>
+				顯示每種單位的數量。勾選某個種類，即可在單位列表中顯示這些單位。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_JUNGLE_LUMBERMILL"> 

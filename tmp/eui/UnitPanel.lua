@@ -2121,7 +2121,7 @@ local function CreateUnit( playerID, unitID ) --hexVec, unitType, cultureType, c
 --print("Create unit", unitID, unit and unit:GetName() )
 		if unit then
 			addUnitType( unit )
-			if FilterUnit( unit ) then
+			if not g_isHideUnitList and FilterUnit( unit ) then
 				g_units.Create( unitID, unit )
 				return UpdateDisplay()
 			end
@@ -2164,18 +2164,42 @@ local function DestroyCity( hexPos, playerID, cityID )
 end
 
 local AddOrRemove = { [true] = "Remove", [false] = "Add" }
+local g_isUnitEventsOff
 local function UpdateOptions()
 
-	local flag = EUI_options.GetValue( "UnitRibbon" ) == 0
-	local isUnitListToggled = g_isHideUnitList ~= flag
-	if isUnitListToggled then
-		g_isHideUnitList = flag
+	-- the unit list (units along the left edge) and the unit panel (count of each unit type) are shown independently
+	local isHideUnitList = EUI_options.GetValue( "UnitRibbon" ) == 0
+	local unitPanelOption = EUI_options.GetValue( "UnitTypesPanel" )
+	local isHideUnitTypes
+	if unitPanelOption == nil then
+		-- never set: keep what the player had when the unit list option controlled both
+		isHideUnitTypes = isHideUnitList or EUI_options.GetValue( "HideUnitTypes" ) == 1
+	else
+		isHideUnitTypes = unitPanelOption == 0
+	end
+	local isUnitOptionsChanged = g_isHideUnitList ~= isHideUnitList or g_isHideUnitTypes ~= isHideUnitTypes
+	g_isHideUnitList = isHideUnitList
+	g_isHideUnitTypes = isHideUnitTypes
+
+	-- track units while either one is shown
+	local flag = isHideUnitList and isHideUnitTypes
+	if g_isUnitEventsOff ~= flag then
+		g_isUnitEventsOff = flag
 		Events.SerialEventUnitCreated[AddOrRemove[flag]]( CreateUnit )
 		Events.SerialEventUnitDestroyed[AddOrRemove[flag]]( DestroyUnit )
 	end
 	g_unitUpdateRequired = true
-	g_units.Initialize( g_isHideUnitList )
-	Controls.UnitPanel:SetHide( g_isHideUnitList )
+	g_units.Initialize( isHideUnitList )
+	-- holds the unit list and the button which opens and closes the unit panel
+	Controls.UnitPanel:SetHide( flag )
+
+	-- units may have changed while they were not tracked: recount the unit types
+	if isUnitOptionsChanged then
+		g_unitTypes.Initialize( isHideUnitTypes )
+		Controls.UnitTypesOpen:SetHide( not isHideUnitTypes )
+		Controls.UnitTypesClose:SetHide( isHideUnitTypes )
+	end
+	Controls.UnitTypesPanel:SetHide( isHideUnitTypes )
 
 	flag = EUI_options.GetValue( "CityRibbon" ) == 0
 	if g_isHideCityList ~= flag then
@@ -2191,21 +2215,12 @@ local function UpdateOptions()
 	g_cities.Initialize( g_isHideCityList )
 	Controls.CityPanel:SetHide( g_isHideCityList )
 
-	flag = EUI_options.GetValue( "HideUnitTypes" ) == 1
-	-- unit events are not tracked while the unit list is off: recount the unit types when it is turned back on
-	if g_isHideUnitTypes ~= flag or ( isUnitListToggled and not g_isHideUnitList ) then
-		g_unitTypes.Initialize( flag )
-		g_isHideUnitTypes = flag
-		Controls.UnitTypesOpen:SetHide( not flag )
-		Controls.UnitTypesClose:SetHide( flag )
-	end
-	Controls.UnitTypesPanel:SetHide( g_isHideUnitList or g_isHideUnitTypes )
 	return UpdateDisplay()
 end
 
 Controls.UnitTypesButton:RegisterCallback( Mouse.eLClick,
 function()
-	EUI_options.SetValue( "HideUnitTypes", g_isHideUnitTypes and 0 or 1 )
+	EUI_options.SetValue( "UnitTypesPanel", g_isHideUnitTypes and 1 or 0 )
 	return UpdateOptions()
 end)
 
@@ -2326,7 +2341,7 @@ LuaEvents.EnemyPanelHide.Add(
 		if g_isWorkerActionPanelOpen then
 			Controls.WorkerActionPanel:SetHide( not isEnemyPanelHide )
 		end
-		if not g_isHideUnitTypes and not g_isHideUnitList then
+		if not g_isHideUnitTypes then
 			Controls.UnitTypesPanel:SetHide( not isEnemyPanelHide )
 		end
 	end)
