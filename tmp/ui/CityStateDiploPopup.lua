@@ -20,6 +20,7 @@ local g_iMinorCivID = -1;
 local g_iMinorCivTeamID = -1;
 local m_PopupInfo = nil;
 local m_bNewQuestAvailable = false;
+local m_pendingSpend = nil; -- edit: what "Yes" runs for a marriage / gold gift confirmation
 local lastBackgroundImage = "citystatebackgroundculture.dds"
 local WordWrapOffset = 19;
 local WordWrapAnimOffset = 3;
@@ -68,9 +69,7 @@ function InputHandler( uiMsg, wParam, lParam )
 			if (Controls.BullyConfirm:IsHidden()) then
 	            OnCloseButtonClicked();
 			else
-				m_iPendingAction = kiNoAction;
-				Controls.BullyConfirm:SetHide(true);
-            	Controls.BGBlock:SetHide(false);
+				CloseConfirm();
 			end
 			return true;
         end
@@ -87,6 +86,7 @@ function ShowHideHandler( bIsHide, bInitState )
         	UI.incTurnTimerSemaphore();
         	Events.SerialEventGameMessagePopupShown(m_PopupInfo);
         else
+            CloseConfirm();
             UI.decTurnTimerSemaphore();
             
             if(m_PopupInfo ~= nil) then
@@ -125,7 +125,7 @@ function OnEventReceived( popupInfo )
     g_iMinorCivTeamID = iTeam;
 	
 	m_iLastAction = kiNoAction;
-	m_iPendingAction = kiNoAction;
+	CloseConfirm();
 	
 	if (iQuestFlags == 1) then
 		m_bNewQuestAvailable = true;
@@ -669,15 +669,55 @@ end
 Controls.RevokePledgeButton:RegisterCallback( Mouse.eLClick, OnRevokePledgeButtonClicked );
 
 ----------------------------------------------------------------
+-- edit: confirm marriage and gold gifts (one stray click spent the gold)
+----------------------------------------------------------------
+function CloseConfirm()
+	m_pendingSpend = nil;
+	m_iPendingAction = kiNoAction;
+	Controls.BullyConfirm:SetHide(true);
+	Controls.BGBlock:SetHide(false);
+end
+
+function ConfirmSpend( titleKey, detailText, onYes )
+	local cityStateName = Locale.Lookup(Players[g_iMinorCivID]:GetCivilizationShortDescriptionKey());
+	m_pendingSpend = onYes;
+	Controls.BullyConfirmLabel:SetText( cityStateName .. ": " .. Locale.ConvertTextKey(titleKey) .. "[NEWLINE][NEWLINE]" .. detailText );
+	Controls.BullyConfirm:SetHide(false);
+	Controls.BGBlock:SetHide(true);
+end
+
+function ConfirmGoldGift( iGold )
+	local iActivePlayer = Game.GetActivePlayer();
+	local iMinor = g_iMinorCivID;
+	if Players[iActivePlayer]:GetGold() < iGold then
+		return;
+	end
+
+	local iInfluence = Players[iMinor]:GetFriendshipFromGoldGift(iActivePlayer, iGold);
+	ConfirmSpend( "TXT_KEY_POP_CSTATE_GIFT_GOLD", Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iInfluence), function()
+		if Players[iActivePlayer]:GetGold() >= iGold then
+			Game.DoMinorGoldGift(iMinor, iGold);
+			m_iLastAction = kiGiftedGold;
+			OnCloseGive();
+		end
+	end );
+end
+
+----------------------------------------------------------------
 -- Buyout
 ----------------------------------------------------------------
 function OnBuyoutButtonClicked()
 	local iActivePlayer = Game.GetActivePlayer();
-	local pMinor = Players[g_iMinorCivID];
-	
-	if (pMinor:CanMajorBuyout(iActivePlayer)) then
-		UIManager:DequeuePopup( ContextPtr );
-		Game.DoMinorBuyout(iActivePlayer, g_iMinorCivID);
+	local iMinor = g_iMinorCivID;
+	local pMinor = Players[iMinor];
+
+	if pMinor:CanMajorBuyout(iActivePlayer) then
+		ConfirmSpend( "TXT_KEY_POP_CSTATE_BUYOUT", "-" .. pMinor:GetBuyoutCost(iActivePlayer) .. " [ICON_GOLD]", function()
+			if pMinor:CanMajorBuyout(iActivePlayer) then
+				UIManager:DequeuePopup( ContextPtr );
+				Game.DoMinorBuyout(iActivePlayer, iMinor);
+			end
+		end );
 	end
 end
 Controls.BuyoutButton:RegisterCallback( Mouse.eLClick, OnBuyoutButtonClicked );
@@ -882,41 +922,17 @@ end
 -- Gold Gifts
 ----------------------------------------------------------------
 function OnSmallGold ()
-	local iActivePlayer = Game.GetActivePlayer();
-	local pActivePlayer = Players[iActivePlayer];
-	local iNumGoldPlayerHas = pActivePlayer:GetGold();
-	
-	if (iNumGoldPlayerHas >= iGoldGiftSmall) then
-		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftSmall);
-		m_iLastAction = kiGiftedGold;
-		OnCloseGive();
-	end
+	ConfirmGoldGift( iGoldGiftSmall );
 end
 Controls.SmallGiftButton:RegisterCallback( Mouse.eLClick, OnSmallGold );
 
 function OnMediumGold ()
-	local iActivePlayer = Game.GetActivePlayer();
-	local pActivePlayer = Players[iActivePlayer];
-	local iNumGoldPlayerHas = pActivePlayer:GetGold();
-	
-	if (iNumGoldPlayerHas >= iGoldGiftMedium) then
-		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftMedium);
-		m_iLastAction = kiGiftedGold;
-		OnCloseGive();
-	end
+	ConfirmGoldGift( iGoldGiftMedium );
 end
 Controls.MediumGiftButton:RegisterCallback( Mouse.eLClick, OnMediumGold );
 
 function OnBigGold ()
-	local iActivePlayer = Game.GetActivePlayer();
-	local pActivePlayer = Players[iActivePlayer];
-	local iNumGoldPlayerHas = pActivePlayer:GetGold();
-	
-	if (iNumGoldPlayerHas >= iGoldGiftLarge) then
-		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftLarge);
-		m_iLastAction = kiGiftedGold;
-		OnCloseGive();
-	end
+	ConfirmGoldGift( iGoldGiftLarge );
 end
 Controls.LargeGiftButton:RegisterCallback( Mouse.eLClick, OnBigGold );
 
@@ -1098,6 +1114,13 @@ Controls.ExitTakeButton:RegisterCallback( Mouse.eLClick, OnCloseTake );
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 function OnYesBully( )
+	if m_pendingSpend then
+		local onYes = m_pendingSpend;
+		CloseConfirm();
+		onYes();
+		return;
+	end
+
 	local iActivePlayer = Game.GetActivePlayer();
 	if (m_iPendingAction == kiBulliedGold) then
 		Game.DoMinorBullyGold(iActivePlayer, g_iMinorCivID);
@@ -1118,8 +1141,7 @@ end
 Controls.YesBully:RegisterCallback( Mouse.eLClick, OnYesBully );
 
 function OnNoBully( )
-	Controls.BullyConfirm:SetHide(true);
-	Controls.BGBlock:SetHide(false);
+	CloseConfirm();
 end
 Controls.NoBully:RegisterCallback( Mouse.eLClick, OnNoBully );
 
