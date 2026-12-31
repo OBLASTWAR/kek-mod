@@ -125029,6 +125029,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]You have started this proposal recently, and may not do so again until turn {1_Num}.[ENDCOLOR]
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} pinged a tile.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Wait until the next turn to start another proposal.[ENDCOLOR]
@@ -127635,6 +127640,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Sie haben diesen Antrag erst kürzlich gestellt und können ihn erst in Runde {1_Num} wieder stellen.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} hat ein Feld markiert.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -130896,6 +130906,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Has iniciado esta propuesta hace poco y no puedes volver a hacerlo hasta el turno {1_Num}.[ENDCOLOR]
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} ha marcado una casilla.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Espera al siguiente turno para iniciar otra propuesta.[ENDCOLOR]
@@ -134153,6 +134168,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Vous avez lancé cette proposition récemment et ne pourrez pas la relancer avant le tour {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} a signalé une case.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -137414,6 +137434,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Hai avviato questa proposta di recente e non potrai farlo di nuovo fino al turno {1_Num}.[ENDCOLOR]
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} ha segnalato una casella.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Attendi il turno successivo per avviare un'altra proposta.[ENDCOLOR]
@@ -140671,6 +140696,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]最近この提案を行ったため、ターン{1_Num}まで再び行うことはできません。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}がタイルをマークしました。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -143932,6 +143962,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]최근에 이 안건을 시작했으므로 {1_Num}턴까지 다시 시작할 수 없습니다.[ENDCOLOR]
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}님이 타일을 표시했습니다.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]다음 턴까지 기다린 후 새 안건을 시작하십시오.[ENDCOLOR]
@@ -147189,6 +147224,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Niedawno rozpocząłeś tę propozycję i możesz to zrobić ponownie dopiero w turze {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} oznacza pole.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -150467,6 +150507,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Вы недавно начинали это голосование. Дождитесь хода {1_Num}, чтобы начать новое.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} отмечает клетку.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -153796,6 +153841,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]你最近已發起過此提案，須到第{1_Num}回合才能再次發起。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}標記了一個單元格。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 

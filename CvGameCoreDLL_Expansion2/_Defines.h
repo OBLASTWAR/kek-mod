@@ -1996,4 +1996,8 @@
 // killed them is done, so the next order finds the same units on every PC.
 #define KEK_REMOVE_KILLED_UNITS_AT_ONCE
 
+// X pings the tile under the mouse for the other players, or for the team in teamers
+// (InGame.lua). Idea from ImmoSS' map pings.
+#define KEK_MAP_PING
+
 #endif

@@ -146,6 +146,10 @@ copy /y "%T%\ui\NetworkKickedPopup.lua" "%U%\NetworkKickedPopup.lua" >nul 2>&1
 call :check ui NetworkKickedPopup.lua
 copy /y "%T%\ui\KekSyncCheck.lua" "%U%\KekSyncCheck.lua" >nul 2>&1
 call :check ui KekSyncCheck.lua
+copy /y "%T%\ui\NotificationLogPopup.lua" "%U%\NotificationLogPopup.lua" >nul 2>&1
+call :check ui NotificationLogPopup.lua
+copy /y "%T%\ui\NotificationLogPopup.xml" "%U%\NotificationLogPopup.xml" >nul 2>&1
+call :check ui NotificationLogPopup.xml
 
 REM -------------------------------------------------
 set text="-- destroy: check fix for need to update plot & cargo & airbase"

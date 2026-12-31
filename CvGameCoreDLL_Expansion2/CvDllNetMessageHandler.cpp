@@ -1260,9 +1260,54 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 	}
 }
 //------------------------------------------------------------------------------
+#ifdef KEK_MAP_PING
+// Shows a player's ping on this PC. Only display, nothing in the game changes. Everyone sees it,
+// but a player with living teammates pings for the team only.
+static void KekShowMapPing(PlayerTypes ePlayer, int iPackedPlot)
+{
+	const uint uiPacked = static_cast<uint>(iPackedPlot);
+	const int iX = static_cast<int>(uiPacked >> 16);
+	const int iY = static_cast<int>(uiPacked & 0xFFFF);
+	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || iX >= GC.getMap().getGridWidth() || iY >= GC.getMap().getGridHeight())
+		return;
+
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	const PlayerTypes eMe = GC.getGame().getActivePlayer();
+	CvPlot* pPlot = GC.getMap().plot(iX, iY);
+	if (pPlot == NULL || eMe == NO_PLAYER || !kPlayer.isAlive() || !pPlot->isRevealed(kPlayer.getTeam()))
+		return;
+
+	const TeamTypes eMyTeam = GET_PLAYER(eMe).getTeam();
+	if (GET_TEAM(kPlayer.getTeam()).getAliveCount() > 1 && eMyTeam != kPlayer.getTeam())
+		return;
+	// a mark on a tile this player doesn't know yet would tell them something about it
+	if (!pPlot->isRevealed(eMyTeam))
+		return;
+
+	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+	if (pkScriptSystem)
+	{
+		CvLuaArgsHandle args;
+		bool bResult;
+		args->Push((int)ePlayer);
+		args->Push(iX);
+		args->Push(iY);
+		LuaSupport::CallHook(pkScriptSystem, "KekMapPing", args.get(), bResult);
+	}
+}
+//------------------------------------------------------------------------------
+#endif
 void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes eMinor, int iUnitID)
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseGiftUnit");
+#ifdef KEK_MAP_PING
+	// -13 -- map ping, eMinor holds the tile
+	if (iUnitID == -13)
+	{
+		KekShowMapPing(ePlayer, (int)eMinor);
+		return;
+	}
+#endif
 #ifdef KEK_ORDER_SAFE_RAND
 	KekOrderScope kOrderScope((int)ePlayer);
 #endif
