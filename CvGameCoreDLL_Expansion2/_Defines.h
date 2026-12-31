@@ -2040,4 +2040,8 @@
 // (InGame.lua). Idea from ImmoSS' map pings.
 #define KEK_MAP_PING
 
+// The turn timer pauses while a player who still has to finish the turn is disconnected, and
+// goes on when they are back, kicked or out. Idea from Lekmod. Only the host decides.
+#define KEK_TIMER_PAUSE_ON_DISCONNECT
+
 #endif
