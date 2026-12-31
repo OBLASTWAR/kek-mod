@@ -107,6 +107,10 @@ CvGame::CvGame() :
 	, m_bForceEndingTurn(false)
 	, m_pDiploResponseQuery(NULL)
 	, m_bFOW(true)
+#ifdef REVEAL_MAP_GAME_OVER
+	, m_bEndGameView(false)
+	, m_bOtherHumanSeen(false)
+#endif
 	, m_bArchaeologyTriggered(false)
 	, m_lastTurnAICivsProcessed(-1)
 {
@@ -1167,6 +1171,10 @@ void CvGame::uninit()
 	m_bMPOrderedMoveOnTurnLoading = false;
 	m_bReceivedFirstMission = false;
 #endif
+#ifdef REVEAL_MAP_GAME_OVER
+	m_bEndGameView = false;
+	m_bOtherHumanSeen = false;
+#endif
 	m_iTurnSlice = 0;
 	m_iCutoffSlice = 0;
 	m_iNumCities = 0;
@@ -1657,6 +1665,9 @@ void CvGame::assignStartingPlots()
 //	---------------------------------------------------------------------------
 void CvGame::update()
 {
+#ifdef REVEAL_MAP_GAME_OVER
+	updateOtherHumanSeen();
+#endif
 	// Hang watchdog heartbeat (plan/CRASH_REPORTER_PLAN.md Phase 2).
 	KekCrashReporter_Heartbeat();
 
@@ -6080,25 +6091,89 @@ bool CvGame::isDebugMode() const
 }
 
 //	--------------------------------------------------------------------------------
-// End-game full view: once the game is over, and through One More Turn after it, this machine
+// End-game full view: once the game has a result, and through One More Turn after it, this machine
 // draws the whole map with no fog of war for its own team (units, improvements, roads, borders,
 // city banners), so players can see what everyone was doing. Debug mode still reveals as stock.
 // Display only: it feeds the bDebug view queries (fog drawing, revealed owner/improvement/
-// route, city reveal), never the real visibility counts or revealed bits, so game state is
-// identical on every machine.
+// route, city reveal), never the real visibility counts or revealed bits.
 bool CvGame::isRevealAllView(TeamTypes eTeam)
 {
 	if(isDebugMode())
 		return true;
 
 #ifdef REVEAL_MAP_GAME_OVER
-	// EXTENDED too: after One More Turn the view stays on (it would otherwise drop only on
-	// the plots that happen to redraw, leaving a patchwork of fog)
-	return eTeam != NO_TEAM && eTeam == getActiveTeam() && (getGameState() == GAMESTATE_OVER || getGameState() == GAMESTATE_EXTENDED);
+	return eTeam != NO_TEAM && eTeam == getActiveTeam() && m_bEndGameView;
 #else
 	return false;
 #endif
 }
+
+#ifdef REVEAL_MAP_GAME_OVER
+//	--------------------------------------------------------------------------------
+bool CvGame::isEndGameView() const
+{
+	return m_bEndGameView;
+}
+
+//	--------------------------------------------------------------------------------
+// The view must not help anyone spy on a game that others still play. "Game over" alone is not
+// enough: a killed player's own machine is over while the rest play on, and so is a save someone
+// loads alone and retires from. It takes a result (setWinner, the same on every machine) and
+// another human who was connected since this game was started or loaded here.
+void CvGame::updateOtherHumanSeen()
+{
+	if(m_bOtherHumanSeen || !isNetworkMultiPlayer())
+		return;
+
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if((PlayerTypes)iI != getActivePlayer() && kPlayer.isHuman() && !kPlayer.isObserver() && kPlayer.isConnected())
+		{
+			m_bOtherHumanSeen = true;
+			return;
+		}
+	}
+}
+
+//	--------------------------------------------------------------------------------
+void CvGame::revealMapAtGameEnd()
+{
+	CvMap& kMap = GC.getMap();
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		kMap.setRevealedPlots((TeamTypes)iI, true, true);
+	}
+	kMap.updateDeferredFog();
+
+	// Every plot, not only the newly revealed ones: explored plots out of sight kept their fog
+	kMap.updateFog();
+	kMap.updateVisibility();
+	for (int iJ = 0; iJ < kMap.numPlots(); iJ++)
+	{
+		CvPlot* pLoopPlot = kMap.plotByIndexUnchecked(iJ);
+		if (pLoopPlot->getResourceType() != NO_RESOURCE)
+		{
+			pLoopPlot->updateYield();
+		}
+		pLoopPlot->setLayoutDirty(true);
+		if (pLoopPlot->getOwner() != NO_PLAYER)
+		{
+			auto_ptr<ICvPlot1> pDllPlot = GC.WrapPlotPointer(pLoopPlot);
+			GC.GetEngineUserInterface()->UpdateCountryBorder(pDllPlot.get());
+		}
+	}
+
+	// A killed player's machine was over before this, so no end-game screen tells its city banners
+	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+	if (pkScriptSystem)
+	{
+		CvLuaArgsHandle args;
+		bool bResult;
+		LuaSupport::CallHook(pkScriptSystem, "KekEndGameView", args.get(), bResult);
+	}
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 void CvGame::setFOW(bool bMode)
@@ -6487,6 +6562,9 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 		if (eNewVictory != NO_VICTORY)
 		{
 			CvHttp_OnGameEnd();
+#ifdef REVEAL_MAP_GAME_OVER
+			m_bEndGameView = m_bOtherHumanSeen;
+#endif
 		}
 
 		if(getVictory() != NO_VICTORY && !IsStaticTutorialActive())
@@ -7278,6 +7356,13 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 			}
 		}
 
+#ifdef REVEAL_MAP_GAME_OVER
+		if (m_bEndGameView && getVictory() != NO_VICTORY)
+		{
+			revealMapAtGameEnd();
+		}
+#endif
+
 		GC.GetEngineUserInterface()->setDirty(Center_DIRTY_BIT, true);
 
 		GC.GetEngineUserInterface()->setDirty(Soundtrack_DIRTY_BIT, true);
@@ -7661,43 +7746,6 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 
 				}
 			}
-
-#ifdef REVEAL_MAP_GAME_OVER
-			for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
-			{
-				TeamTypes eLoopTeam = (TeamTypes)iI;
-				GC.getMap().setRevealedPlots(eLoopTeam, true, true);
-				GC.getMap().updateDeferredFog();
-
-				for (int iJ = 0; iJ < GC.getMap().numPlots(); iJ++)
-				{
-					CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iJ);
-					ResourceTypes eResource = pLoopPlot->getResourceType();
-
-					if (eResource != NO_RESOURCE)
-					{
-						pLoopPlot->updateYield();
-						if (pLoopPlot->isRevealed(eLoopTeam))
-						{
-							pLoopPlot->setLayoutDirty(true);
-						}
-					}
-				}
-			}
-
-			// Full view: drop the fog and redraw every plot's units, improvements, roads and borders
-			GC.getMap().updateVisibility();
-			for (int iJ = 0; iJ < GC.getMap().numPlots(); iJ++)
-			{
-				CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(iJ);
-				pLoopPlot->setLayoutDirty(true);
-				if (pLoopPlot->getOwner() != NO_PLAYER)
-				{
-					auto_ptr<ICvPlot1> pDllPlot = GC.WrapPlotPointer(pLoopPlot);
-					GC.GetEngineUserInterface()->UpdateCountryBorder(pDllPlot.get());
-				}
-			}
-#endif
 
 			saveReplay();
 			showEndGameSequence();

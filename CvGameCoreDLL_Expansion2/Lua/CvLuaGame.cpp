@@ -200,6 +200,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(SetWinner);
 	Method(GetGameState);
 	Method(SetGameState);
+	Method(IsEndGameView);
 
 	Method(GetVotesNeededForDiploVictory);
 	Method(IsUnitedNationsActive);
@@ -1305,6 +1306,13 @@ int CvLuaGame::lSetGameState(lua_State* L)
 
 	GC.getGame().setGameState(eGameState);
 	return 0;
+}
+//------------------------------------------------------------------------------
+//bool IsEndGameView(); KEK: the whole map is shown because the game has ended
+int CvLuaGame::lIsEndGameView(lua_State* L)
+{
+	lua_pushboolean(L, GC.getGame().isRevealAllView(GC.getGame().getActiveTeam()) && !GC.getGame().isDebugMode());
+	return 1;
 }
 //------------------------------------------------------------------------------
 //int GetVotesNeededForDiploVictory();

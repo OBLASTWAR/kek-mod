@@ -321,6 +321,11 @@ public:
 
 	bool isDebugMode() const;
 	bool isRevealAllView(TeamTypes eTeam);
+#ifdef REVEAL_MAP_GAME_OVER
+	bool isEndGameView() const;
+	void updateOtherHumanSeen();
+	void revealMapAtGameEnd();
+#endif
 	void setDebugMode(bool bDebugMode);
 	void toggleDebugMode();
 	void updateDebugModeCache();
@@ -783,6 +788,10 @@ protected:
 	PlayerTypes m_eWaitDiploPlayer;
 
 	bool m_bFOW;
+#ifdef REVEAL_MAP_GAME_OVER
+	bool m_bEndGameView;    // not saved, see updateOtherHumanSeen
+	bool m_bOtherHumanSeen; // not saved
+#endif
 
 	// slewis - tutorial values
 	bool m_bStaticTutorialActive;
