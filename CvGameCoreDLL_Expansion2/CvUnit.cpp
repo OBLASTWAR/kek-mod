@@ -15064,6 +15064,9 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 						CvPromotionEntry* pkNewPromotionInfo = GC.getPromotionInfo(eNewPromotion);
 						Localization::String localizedText = Localization::Lookup(pkNewPromotionInfo->GetDescriptionKey());
 						float fDelay = GC.getPOST_COMBAT_TEXT_DELAY() * 2;
+#ifdef KEK_HIDE_PROMOTION_TEXT_IN_FOG
+						if(plot()->isRevealed(GC.getGame().getActiveTeam()))
+#endif
 						DLLUI->AddPopupText(getX(), getY(), localizedText.toUTF8(), fDelay);
 					}
 				}
