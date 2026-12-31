@@ -3256,6 +3256,22 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 				}
 				else if (pNewCity->getOriginalOwner() != GetID() || GetPlayerTraits()->IsNoAnnexing() || bIsMinorCivBuyout)
 				{
+#ifdef KEK_AUTO_PUPPET_CONQUERED_CITY
+					if (bConquest && !bGift && !bIsMinorCivBuyout && eLiberatedPlayer == NO_PLAYER)
+					{
+						pNewCity->DoCreatePuppet();
+						// The popup used to show the loot
+						if(GC.getGame().getActivePlayer() == GetID() && (iCaptureGold > 0 || iCaptureCulture > 0 || iCaptureGreatWorks > 0))
+						{
+							if (iCaptureCulture == 0 && iCaptureGreatWorks == 0)
+								strBuffer = GetLocalizedText("TXT_KEY_POPUP_GOLD_CITY_CAPTURE", iCaptureGold, pNewCity->getNameKey());
+							else
+								strBuffer = GetLocalizedText("TXT_KEY_POPUP_GOLD_AND_CULTURE_CITY_CAPTURE", iCaptureGold, iCaptureCulture, iCaptureGreatWorks, pNewCity->getNameKey());
+							GC.GetEngineUserInterface()->AddCityMessage(0, pNewCity->GetIDInfo(), GetID(), true, GC.getEVENT_MESSAGE_TIME(), strBuffer);
+						}
+					}
+					else
+#endif
 					if(GC.getGame().getActivePlayer() == GetID())
 					{
 						int iTemp[5] = { pNewCity->GetID(), iCaptureGold, iCaptureCulture, iCaptureGreatWorks, eLiberatedPlayer };
@@ -5270,6 +5286,17 @@ void CvPlayer::doTurnPostDiplomacy()
 #ifdef DO_TURN_CHANGE_ORDER
 	// Gold
 	GetTreasury()->DoGold();
+#endif
+
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	// Science and gold of this turn are in, from here the city screen shows the next turn's yield
+	{
+		int iLoop = 0;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->SetFinishedOrderThisTurn(false);
+		}
+	}
 #endif
 
 	GetEspionage()->DoTurn();
@@ -15825,6 +15852,19 @@ void CvPlayer::ChangeGreatPeopleSpawnCounter(int iChange)
 
 //	--------------------------------------------------------------------------------
 /// Create a GreatPeople
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+/// Drop everything from this player's city queues that can't be built any more
+void CvPlayer::CleanUpCityQueues()
+{
+	int iLoop = 0;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->CleanUpQueue();
+	}
+}
+#endif
+
+//	--------------------------------------------------------------------------------
 void CvPlayer::DoSpawnGreatPerson(PlayerTypes eMinor)
 {
 	CvAssertMsg(eMinor >= MAX_MAJOR_CIVS, "eMinor is expected to be non-negative (invalid Index)");

@@ -677,6 +677,10 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 			pkGameReligions->FoundReligion(ePlayer, eReligion, szCustomName, eBelief1, eBelief2, eBelief3, eBelief4, pkCity);
 		else
 		{
+#ifdef KEK_RETURN_PROPHET_WHEN_BEATEN
+			// Beaten to the last religion: they were told when they got the prophet back
+			if(eResult != CvGameReligions::FOUNDING_NO_RELIGIONS_AVAILABLE || GET_PLAYER(ePlayer).GetReligions()->IsFoundingReligion())
+#endif
 			CvGameReligions::NotifyPlayer(ePlayer, eResult);
 			// We don't want them to lose the opportunity to found the religion, and the Great Prophet is already gone so just repost the notification
 			// If someone beat them to the last religion, well... tough luck.

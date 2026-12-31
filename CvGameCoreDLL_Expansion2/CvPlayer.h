@@ -955,6 +955,9 @@ public:
 	void ChangeGreatPeopleSpawnCounter(int iChange);
 
 	void DoSpawnGreatPerson(PlayerTypes eMinor);
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+	void CleanUpCityQueues();
+#endif
 	void DoGreatPeopleSpawnTurn();
 	CvCity* GetGreatPersonSpawnCity(UnitTypes eUnit);
 

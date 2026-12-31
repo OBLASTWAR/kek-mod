@@ -7029,6 +7029,10 @@ void CvPlot::updateWorkingCity()
 			// Remove Citizen from this plot if another City's using it
 			if(pOldWorkingCity != NULL)
 			{
+#ifdef KEK_CLEAR_TILE_LOCK_ON_CITY_CHANGE
+				// The old city's manual lock on this tile goes too
+				pOldWorkingCity->GetCityCitizens()->SetForcedWorkingPlot(this, false);
+#endif
 				// Remove citizen
 				pOldWorkingCity->GetCityCitizens()->SetWorkingPlot(this, false);
 			}

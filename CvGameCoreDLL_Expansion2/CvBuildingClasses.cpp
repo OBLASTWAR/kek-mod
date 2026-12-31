@@ -2429,6 +2429,11 @@ void CvCityBuildings::DoSellBuilding(BuildingTypes eIndex)
 	SetNumRealBuilding(eIndex, 0);
 
 	SetSoldBuildingThisTurn(true);
+
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+	// Selling can make a national wonder in another city impossible
+	GET_PLAYER(m_pCity->getOwner()).CleanUpCityQueues();
+#endif
 }
 
 /// How much of a refund will the player get from selling eIndex?

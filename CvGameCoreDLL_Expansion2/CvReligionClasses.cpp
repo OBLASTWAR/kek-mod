@@ -866,6 +866,36 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 	GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 }
 
+#ifdef KEK_RETURN_PROPHET_WHEN_BEATEN
+/// The last religion is taken: a human who used a Great Prophet and hasn't picked beliefs yet
+/// gets the prophet back in the capital. The founding mark is cleared, so it happens once.
+void CvGameReligions::ReturnProphetsOfBeatenFounders()
+{
+	if(GetNumReligionsStillToFound() > 0)
+		return;
+
+	const UnitTypes eProphet = (UnitTypes)GC.getInfoTypeForString("UNIT_PROPHET", true);
+	if(eProphet == NO_UNIT)
+		return;
+
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if(!kPlayer.isAlive() || !kPlayer.isHuman() || !kPlayer.GetReligions()->IsFoundingReligion() || HasCreatedReligion((PlayerTypes)iI))
+			continue;
+
+		CvCity* pCapital = kPlayer.getCapitalCity();
+		if(pCapital == NULL)
+			continue;
+
+		kPlayer.GetReligions()->SetFoundingReligion(false);
+		// Not counted again, the next prophet costs the same as before
+		pCapital->GetCityCitizens()->DoSpawnGreatPerson(eProphet, false /*bIncrementCount*/, false);
+		NotifyPlayer((PlayerTypes)iI, FOUNDING_NO_RELIGIONS_AVAILABLE);
+	}
+}
+#endif
+
 /// Create a new religion
 void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity)
 {
@@ -1003,6 +1033,11 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 			gDLL->UnlockAchievement(ACHIEVEMENT_XP1_11);
 		}
 	}
+
+#ifdef KEK_RETURN_PROPHET_WHEN_BEATEN
+	ReturnProphetsOfBeatenFounders();
+#endif
+
 	GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 }
 
