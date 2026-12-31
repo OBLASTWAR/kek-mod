@@ -301,6 +301,12 @@ size_t FAutoVariable<std::vector<ElementType>, ClassContainer>::size() const
 template<typename ElementType, typename ClassContainer>
 bool FAutoVariable<std::vector<ElementType>, ClassContainer>::compare(FDataStream & otherValue) const
 {
+	if (!KekSyncCompareBegin(otherValue))
+	{
+		m_commands.clear();
+		return false;
+	}
+
 	std::vector< ElementType > otherValueVec;
 	// kekmod 2.9: the engine throws when the other player's data doesn't fit; nothing
 	// caught it (crash report 138). Unreadable counts as different: a resync follows.
@@ -310,9 +316,11 @@ bool FAutoVariable<std::vector<ElementType>, ClassContainer>::compare(FDataStrea
 	}
 	catch(...)
 	{
+		KekSyncCompareEnd(otherValue, false, m_owner.numVariables(), m_owner.getVariableName(*this));
 		m_commands.clear();
 		return false;
 	}
+	KekSyncCompareEnd(otherValue, true, m_owner.numVariables(), NULL);
 	bool result = m_value == otherValueVec;
 	m_commands.clear();
 	return result;

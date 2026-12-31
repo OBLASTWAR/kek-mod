@@ -419,6 +419,9 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(KekStatsDemographicsOpened);
 	Method(KekStatsCityScreenEntered);
 #endif
+#ifdef KEKMOD_BUILD_DEV
+	Method(KekTestCutSyncMessage);
+#endif
 #ifdef KEK_SYNC_FINGERPRINT
 	Method(KekSyncGetLatest);
 	Method(KekSyncCompare);
@@ -3251,6 +3254,16 @@ int CvLuaGame::lGetTurnTimeElapsed(lua_State* L)
 	lua_pushinteger(L, static_cast<int>(GC.getGame().getTimeElapsed() * 1000));
 
 	return 1;
+}
+#endif
+#ifdef KEKMOD_BUILD_DEV
+//------------------------------------------------------------------------------
+// Game.KekTestCutSyncMessage(iMode), dev builds only: see CvSyncFingerprint.cpp.
+void KekSyncTestCutNextMessage(int iMode);
+int CvLuaGame::lKekTestCutSyncMessage(lua_State* L)
+{
+	KekSyncTestCutNextMessage(luaL_checkint(L, 1));
+	return 0;
 }
 #endif
 #ifdef KEK_SYNC_FINGERPRINT
