@@ -148,7 +148,9 @@
         </Box>
 
 		<!-- NEW: expandable Unit List size for EUI & vanilla UI -->
-		<Slider ID="VerticalSizeDragArea" Anchor="L,B" Vertical="1" Texture="Blank.dds" BranchAlpha="0" Length="32" Size="390,1" Offset="0,10" />
+		<Button ID="VerticalSizeDragArea" Anchor="L,B" Size="390,15" Offset="0,6" />
+		<!-- shows where to drag -->
+		<Box Anchor="C,B" Offset="0,15" Size="60,3" Color="255,230,170,140" />
 
         <TextButton Offset="0,22" Anchor="C,B" Style="Font14or20" ColorSet="Beige_Black_Alpha" String="TXT_KEY_CLOSE" FontStyle="Shadow" MouseOverStyle="SoftShadow" ConsumeMouse="1" ID="CloseButton" />
 
