@@ -7,13 +7,146 @@
 #include "CvHttpUtils.h"
 #include "CvGame.h"
 #include "CvPreGame.h"
-
-#ifdef KEK_SYNC_FINGERPRINT
+#include <Fireworks/FMemoryStream.h>
 
 #include <stdlib.h>
 #include <string.h>
 #include <string>
 #include <vector>
+
+//-----------------------------------------------------------------------------
+// The engine's sync comparison (crash reports 138, 150, 151)
+//
+// For each city, unit, plot or player another client sends, the exe runs this loop:
+//   read the number of fields; for each: read a field number, call that field's compare()
+// It throws when the data ends too early, where nothing catches it, and uses the field
+// number as an index without checking it. Only compare() is ours, and it is handed the
+// stream: the exe's own copy of the message, rewound before the loop and destroyed
+// after it.
+//
+// So after each field we look at the next field number. If it can't be read or isn't
+// valid, we put a 0 at the start of the copy and rewind: the exe then reads field
+// number 0, a valid one, and calls compare() again. That call sees it stands right
+// after the first 4 bytes. Real data never does (the field count and a field number
+// come first, 8 bytes), so it rewinds again and answers "different". The loop ends by
+// itself, and the resync a difference causes follows as usual.
+//-----------------------------------------------------------------------------
+namespace
+{
+
+// FMemoryStream keeps its pointers protected. The layout is the exe's (its copy
+// constructor at 0x47E3B0 and Rewind at 0x47E790 match FMemoryStream.h).
+struct KekStreamAccess : public FMemoryStream
+{
+	static char* Start(FDataStream& kStream) { return static_cast<KekStreamAccess&>(kStream).m_pStart; }
+	static char* Pos(FDataStream& kStream)   { return static_cast<KekStreamAccess&>(kStream).m_pData; }
+	static char* Stop(FDataStream& kStream)  { return static_cast<KekStreamAccess&>(kStream).m_pStop; }
+#ifdef KEKMOD_BUILD_DEV
+	static void CutTo(FDataStream& kStream, char* pStop) { static_cast<KekStreamAccess&>(kStream).m_pStop = pStop; }
+#endif
+};
+
+void LogSyncCompare(const char* szWhat, const char* szName, int iPos, int iSize)
+{
+	FILogFileMgr* pLogMgr = FILogFileMgr::PeekInstance();
+	FILogFile* pLog = pLogMgr ? pLogMgr->GetLog("kek_sync.log", FILogFile::kDontTimeStamp) : NULL;
+	if (pLog)
+		pLog->Msg("turn %d sync compare: %s %s at %d of %d bytes",
+			GC.getGame().getGameTurn(), szWhat, szName, iPos, iSize);
+}
+
+#ifdef KEKMOD_BUILD_DEV
+int s_iTestCut = 0;
+bool s_bTestNoGuard = false;
+#endif
+
+} // namespace
+
+#ifdef KEKMOD_BUILD_DEV
+// DEV BUILDS ONLY, Game.KekTestCutSyncMessage(iMode): cuts the next sync message with
+// two or more fields. 1: right after its first field, as in crash report 151.
+// 2: inside its first field. 3 and 4: the same without the guard below, which crashes.
+void KekSyncTestCutNextMessage(int iMode)
+{
+	s_iTestCut = iMode;
+	s_bTestNoGuard = iMode >= 3;
+}
+#endif
+
+bool KekSyncCompareBegin(FDataStream& otherValue)
+{
+#ifdef KEKMOD_BUILD_DEV
+	if (s_iTestCut == 2 || s_iTestCut == 4)
+	{
+		char* pFirst = KekStreamAccess::Start(otherValue);
+		int iFields = 0;
+		if (pFirst != NULL && KekStreamAccess::Pos(otherValue) - pFirst == 8)
+			memcpy(&iFields, pFirst, 4);
+		if (iFields >= 2)
+		{
+			LogSyncCompare("TEST cut inside", "the first field", 8, (int)(KekStreamAccess::Stop(otherValue) - pFirst));
+			KekStreamAccess::CutTo(otherValue, pFirst + 8);
+			s_iTestCut = 0;
+		}
+	}
+	if (s_bTestNoGuard)
+		return true;
+#endif
+	char* pStart = KekStreamAccess::Start(otherValue);
+	if (pStart == NULL || KekStreamAccess::Pos(otherValue) - pStart != 4)
+		return true;
+
+	LogSyncCompare("missing", "field", 4, (int)(KekStreamAccess::Stop(otherValue) - pStart));
+	otherValue.Rewind();
+	return false;
+}
+
+void KekSyncCompareEnd(FDataStream& otherValue, bool readable, size_t numVariables, const std::string* name)
+{
+	char* pStart = KekStreamAccess::Start(otherValue);
+	char* pPos = KekStreamAccess::Pos(otherValue);
+#ifdef KEKMOD_BUILD_DEV
+	if ((s_iTestCut == 1 || s_iTestCut == 3) && pStart != NULL && readable)
+	{
+		int iFields = 0;
+		memcpy(&iFields, pStart, 4);
+		if (iFields >= 2)
+		{
+			LogSyncCompare("TEST cut after", "a field", (int)(pPos - pStart), (int)(KekStreamAccess::Stop(otherValue) - pStart));
+			KekStreamAccess::CutTo(otherValue, pPos);
+			s_iTestCut = 0;
+		}
+	}
+	if (s_bTestNoGuard)
+		return;
+#endif
+	const int iSize = (int)(KekStreamAccess::Stop(otherValue) - pStart);
+	const int iPos = (int)(pPos - pStart);
+	if (pStart == NULL || iSize < 4)
+		return;
+
+	bool bNextValid = false;
+	unsigned int uiNext = 0;
+	if (readable && iPos >= 0 && iSize - iPos >= 4)
+	{
+		memcpy(&uiNext, pPos, 4);
+		bNextValid = uiNext < numVariables;
+	}
+	if (bNextValid)
+		return;
+
+	// Standing exactly at the end is normal after the last field. If it wasn't the
+	// last one, KekSyncCompareBegin logs the fields that are missing.
+	if (!readable)
+		LogSyncCompare("unreadable", name ? name->c_str() : "?", iPos, iSize);
+	else if (iPos != iSize)
+		LogSyncCompare("bad field number after", "a field", iPos, iSize);
+
+	memset(pStart, 0, 4);
+	otherValue.Rewind();
+}
+
+#ifdef KEK_SYNC_FINGERPRINT
 
 #define KEK_SYNC_LOG "kek_desync.log"
 
