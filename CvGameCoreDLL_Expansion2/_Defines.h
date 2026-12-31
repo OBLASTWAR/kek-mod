@@ -2036,4 +2036,8 @@
 // An IRR passes without a vote for a player who ever lost their capital.
 #define KEK_IRR_AFTER_LOST_CAPITAL
 
+// X pings the tile under the mouse for the other players, or for the team in teamers
+// (InGame.lua). Idea from ImmoSS' map pings.
+#define KEK_MAP_PING
+
 #endif

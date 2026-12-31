@@ -125055,6 +125055,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET]You have lost your capital in this game: your irr passes at once, without a vote.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} pinged a tile.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Wait until the next turn to start another proposal.[ENDCOLOR]
@@ -127697,6 +127702,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]Sie haben in diesem Spiel Ihre Hauptstadt verloren: Ihr IRR gilt sofort, ohne Abstimmung.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} hat ein Feld markiert.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -130994,6 +131004,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET]Has perdido tu capital en esta partida: tu irr se aprueba al instante, sin votación.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} ha marcado una casilla.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Espera al siguiente turno para iniciar otra propuesta.[ENDCOLOR]
@@ -134287,6 +134302,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]Vous avez perdu votre capitale dans cette partie : votre IRR est accepté aussitôt, sans vote.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} a signalé une case.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -137584,6 +137604,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET]Hai perso la capitale in questa partita: il tuo irr passa subito, senza votazione.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} ha segnalato una casella.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Attendi il turno successivo per avviare un'altra proposta.[ENDCOLOR]
@@ -140877,6 +140902,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]このゲームで首都を失ったため、IRRは投票なしですぐに成立します。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}がタイルをマークしました。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -144174,6 +144204,11 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_BULLET]이 게임에서 수도를 잃었으므로 IRR이 투표 없이 바로 통과됩니다.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}님이 타일을 표시했습니다.
+			</Text>
+		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]다음 턴까지 기다린 후 새 안건을 시작하십시오.[ENDCOLOR]
@@ -147467,6 +147502,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]W tej grze straciłeś stolicę: twój irr przechodzi od razu, bez głosowania.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} oznacza pole.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -150781,6 +150821,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]Вы теряли столицу в этой игре: ваш ИРР принимается сразу, без голосования.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1} отмечает клетку.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -154146,6 +154191,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
 			<Text>
 				[ICON_BULLET]你在本局曾失去首都：你的IRR無須投票，立即通過。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_MAP_PING">
+			<Text>
+				{1}標記了一個單元格。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
