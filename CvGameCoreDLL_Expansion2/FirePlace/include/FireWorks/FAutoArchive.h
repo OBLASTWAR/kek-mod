@@ -51,6 +51,7 @@ public:
 	void reset();
 
 	bool hasDeltas() const;
+	size_t numVariables() const { return m_contents.size(); }
 	__forceinline void touch(FAutoVariableBase & dirtyVariable)
 	{
 #ifdef FAUTOARCHIVE_DEBUG

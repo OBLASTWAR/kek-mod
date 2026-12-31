@@ -69,6 +69,12 @@ namespace FSerialization
 	}
 }
 
+// kekmod 2.10: keeps the engine's sync comparison inside its data (crash report 151).
+// Both are in CvSyncFingerprint.cpp, which explains how. A compare() returns false at
+// once when Begin does, and calls End when it is done with its own value.
+bool KekSyncCompareBegin(FDataStream & otherValue);
+void KekSyncCompareEnd(FDataStream & otherValue, bool readable, size_t numVariables, const std::string * name);
+
 class FAutoVariableBase
 {
 public:
