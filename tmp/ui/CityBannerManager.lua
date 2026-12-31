@@ -93,13 +93,12 @@ function UseTeamBanner( team, iActiveTeam, playerID )
 end
 
 -------------------------------------------------
--- KEK: the end-game full view (game over, and One More Turn after it). The DLL reveals every
+-- KEK: the end-game full view (the game has a result, and One More Turn after it; not for a killed player while others play on). The DLL reveals every
 -- plot then, so every city banner is shown. Stock otherwise shows a banner only from fog
 -- events: one created in black fog stayed hidden when its plot's event didn't come again.
 -------------------------------------------------
 function IsEndGameView()
-	local state = Game.GetGameState();
-	return state == GameplayGameStateTypes.GAMESTATE_OVER or state == GameplayGameStateTypes.GAMESTATE_EXTENDED;
+	return Game.IsEndGameView();
 end
 
 function ShowAllCityBanners()
@@ -1292,10 +1291,14 @@ Events.GameplaySetActivePlayer.Add(OnCityBannerActivePlayerChanged);
 ----------------------------------------------------------------
 -- The game just ended: switch every city to the team banner
 ----------------------------------------------------------------
-Events.EndGameShow.Add( function()
+local function OnEndGameView()
 	OnCityBannerActivePlayerChanged( Game.GetActivePlayer(), Game.GetActivePlayer() );
-	ShowAllCityBanners();
-end);
+	if IsEndGameView() then
+		ShowAllCityBanners();
+	end
+end
+Events.EndGameShow.Add( OnEndGameView );
+GameEvents.KekEndGameView.Add( OnEndGameView );
 
 ------------------------------------------------------------
 ------------------------------------------------------------

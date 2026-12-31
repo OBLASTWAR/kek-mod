@@ -800,12 +800,11 @@ end
 -------------------------------------------------
 -- Update banners to reflect latest city info
 -------------------------------------------------
--- End-game full view: once the game is over, every major civ's city gets the active
+-- End-game full view: once the game has ended for everyone, every major civ's city gets the active
 -- team's banner (growth and production bars, turns to grow and build), so you can see
 -- what everyone was building. City states keep their own banner.
 local function IsGameOverView( cityOwner )
-	local state = Game.GetGameState()
-	return (state == GameplayGameStateTypes.GAMESTATE_OVER or state == GameplayGameStateTypes.GAMESTATE_EXTENDED) and not cityOwner:IsMinorCiv()
+	return Game.IsEndGameView() and not cityOwner:IsMinorCiv()
 end
 
 local function RefreshCityBannersNow()
@@ -1476,6 +1475,7 @@ end
 Events.GameplaySetActivePlayer.Add( RebuildAllCityBanners )
 -- The game just ended: switch every city to the team banner
 Events.EndGameShow.Add( function() RebuildAllCityBanners() end )
+GameEvents.KekEndGameView.Add( function() RebuildAllCityBanners() end )
 
 -------------------------------------------------
 -- Hide Garrisson Ring during Animated Combat

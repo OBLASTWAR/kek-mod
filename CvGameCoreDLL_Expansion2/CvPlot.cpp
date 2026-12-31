@@ -5809,7 +5809,9 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 				bDebug = true;
 #endif
 #ifdef REVEAL_MAP_GAME_OVER
-			if (GC.getGame().getGameState() == GAMESTATE_OVER)
+			// With the end-game view only: a killed player's machine is over while the others play on,
+			// and this answer reaches game rules
+			if (GC.getGame().getGameState() == GAMESTATE_OVER && GC.getGame().isEndGameView())
 				bDebug = true;
 #endif
 
