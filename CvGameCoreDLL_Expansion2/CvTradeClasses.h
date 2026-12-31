@@ -89,6 +89,9 @@ public:
 	int GetEmptyTradeRouteIndex (void);
 	bool IsTradeRouteIndexEmpty (int iIndex);
 	bool EmptyTradeRoute (int iIndex);
+#ifdef KEK_END_TRADE_ROUTE_WITH_UNIT
+	void EndTradeRouteOfDeadUnit (int iUnitID, PlayerTypes eOwner);
+#endif
 
 	void ClearAllCityTradeRoutes (CvPlot* pPlot); // called when a city is captured or traded
 	void ClearAllCivTradeRoutes (PlayerTypes ePlayer); // called from world congress code

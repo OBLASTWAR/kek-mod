@@ -837,6 +837,10 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	if (kTradeConnection.m_unitID != -1)
 	{
 		CvUnit* pkUnit = GET_PLAYER(kTradeConnection.m_eOriginOwner).getUnit(kTradeConnection.m_unitID);
+#ifdef KEK_END_TRADE_ROUTE_WITH_UNIT
+		// Detach the unit first: its kill() ends the route it is attached to, which is this one
+		kTradeConnection.m_unitID = -1;
+#endif
 		if (pkUnit)
 		{
 			pkUnit->kill(false);
@@ -872,6 +876,23 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	gDLL->TradeVisuals_DestroyRoute(iIndex, eOriginPlayer);
 	return true;
 }
+
+#ifdef KEK_END_TRADE_ROUTE_WITH_UNIT
+//	--------------------------------------------------------------------------------
+/// Called when a trade unit dies: ends the route it was on, without giving a unit back
+void CvGameTrade::EndTradeRouteOfDeadUnit(int iUnitID, PlayerTypes eOwner)
+{
+	int iIndex = GetIndexFromUnitID(iUnitID, eOwner);
+	if (iIndex < 0)
+	{
+		return; // not on a route, or the route is already being emptied
+	}
+
+	// The unit is already dying, so EmptyTradeRoute must not kill it again
+	m_aTradeConnections[iIndex].m_unitID = -1;
+	EmptyTradeRoute(iIndex);
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 /// Called when a city changes hands
@@ -1368,6 +1389,14 @@ bool CvGameTrade::StepUnit (int iIndex)
 	{
 		pkUnit->setXY(kTradeConnection.m_aPlotList[kTradeConnection.m_iTradeUnitLocationIndex].m_iX, kTradeConnection.m_aPlotList[kTradeConnection.m_iTradeUnitLocationIndex].m_iY, true, false, true, true);
 	}
+
+#ifdef KEK_END_TRADE_ROUTE_WITH_UNIT
+	// If the move killed the unit, its route is gone and has no plots left to look at
+	if (IsTradeRouteIndexEmpty(iIndex))
+	{
+		return false;
+	}
+#endif
 
 	// auto-pillage when a trade unit moves under an enemy unit
 	CvPlot* pPlot = GC.getMap().plot(kTradeConnection.m_aPlotList[kTradeConnection.m_iTradeUnitLocationIndex].m_iX, kTradeConnection.m_aPlotList[kTradeConnection.m_iTradeUnitLocationIndex].m_iY);

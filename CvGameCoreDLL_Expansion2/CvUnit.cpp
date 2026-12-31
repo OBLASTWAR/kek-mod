@@ -1450,6 +1450,13 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		LuaSupport::CallHook(pkScriptSystem, "UnitPrekill", args.get(), bResult);
 	}
 
+#ifdef KEK_END_TRADE_ROUTE_WITH_UNIT
+	if(isTrade())
+	{
+		GC.getGame().GetGameTrade()->EndTradeRouteOfDeadUnit(GetID(), getOwner());
+	}
+#endif
+
 	if(bDelay)
 	{
 		startDelayedDeath();

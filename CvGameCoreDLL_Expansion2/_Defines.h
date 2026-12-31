@@ -1955,4 +1955,12 @@
 #define KEK_TURN_TIMER_BAR_INTERVAL_MS 10
 #endif
 
+// Base game bug: a caravan or cargo ship that died other than by plundering (damage
+// from an enemy citadel) left its trade route running without a unit. The owner could
+// build a replacement, and when the route ran out the game handed back a unit as well,
+// one over the trade route limit (game 9630: 5 cargo ships with 4 slots). The route now
+// ends when its unit dies. It ends at the death itself, not when the dead unit is
+// deleted: that waits for animations, so its timing can differ between machines.
+#define KEK_END_TRADE_ROUTE_WITH_UNIT
+
 #endif
