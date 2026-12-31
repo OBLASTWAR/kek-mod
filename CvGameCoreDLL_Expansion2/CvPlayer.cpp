@@ -3256,6 +3256,22 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift)
 				}
 				else if (pNewCity->getOriginalOwner() != GetID() || GetPlayerTraits()->IsNoAnnexing() || bIsMinorCivBuyout)
 				{
+#ifdef KEK_AUTO_PUPPET_CONQUERED_CITY
+					if (bConquest && !bGift && !bIsMinorCivBuyout && eLiberatedPlayer == NO_PLAYER)
+					{
+						pNewCity->DoCreatePuppet();
+						// The popup used to show the loot
+						if(GC.getGame().getActivePlayer() == GetID() && (iCaptureGold > 0 || iCaptureCulture > 0 || iCaptureGreatWorks > 0))
+						{
+							if (iCaptureCulture == 0 && iCaptureGreatWorks == 0)
+								strBuffer = GetLocalizedText("TXT_KEY_POPUP_GOLD_CITY_CAPTURE", iCaptureGold, pNewCity->getNameKey());
+							else
+								strBuffer = GetLocalizedText("TXT_KEY_POPUP_GOLD_AND_CULTURE_CITY_CAPTURE", iCaptureGold, iCaptureCulture, iCaptureGreatWorks, pNewCity->getNameKey());
+							GC.GetEngineUserInterface()->AddCityMessage(0, pNewCity->GetIDInfo(), GetID(), true, GC.getEVENT_MESSAGE_TIME(), strBuffer);
+						}
+					}
+					else
+#endif
 					if(GC.getGame().getActivePlayer() == GetID())
 					{
 						int iTemp[5] = { pNewCity->GetID(), iCaptureGold, iCaptureCulture, iCaptureGreatWorks, eLiberatedPlayer };

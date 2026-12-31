@@ -1984,4 +1984,16 @@
 // or clearing a feature the improvement doesn't need.
 #define KEK_NO_CONFIRM_WHEN_IMPROVEMENT_STAYS
 
+// A strategic or luxury resource counted twice when its tech arrived while the
+// improvement on it was pillaged: once at the tech and again at the repair.
+#define KEK_NO_RESOURCE_FROM_PILLAGED_ON_TECH
+
+// A tile that went to another of the player's cities stayed locked in the old city's
+// citizen list, which cost that city a locked citizen it could not use.
+#define KEK_CLEAR_TILE_LOCK_ON_CITY_CHANGE
+
+// A conquered city becomes a puppet by itself, unless it can be liberated: then, and for
+// traded or bought cities, the player is asked as before. It can be annexed any time.
+#define KEK_AUTO_PUPPET_CONQUERED_CITY
+
 #endif

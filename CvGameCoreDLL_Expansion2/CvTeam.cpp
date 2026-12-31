@@ -5425,7 +5425,12 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 											if(bNewValue)
 											{
 												// slewis - added in so resources wouldn't be double counted when the minor civ researches the technology
+#ifdef KEK_NO_RESOURCE_FROM_PILLAGED_ON_TECH
+												// A pillaged improvement gives its resource when it is repaired
+												if (!(kLoopPlayer.isMinorCiv() && pLoopPlot->IsImprovedByGiftFromMajor()) && (pLoopPlot->isCity() || !pLoopPlot->IsImprovementPillaged()))
+#else
 												if (!(kLoopPlayer.isMinorCiv() && pLoopPlot->IsImprovedByGiftFromMajor()))
+#endif
 												{
 													kLoopPlayer.changeNumResourceTotal(eResource, pLoopPlot->getNumResourceForPlayer(eLoopPlayer));
 												}
@@ -5440,10 +5445,19 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 												{
 													pLoopPlot->DoFindCityToLinkResourceTo();
 												}
+#ifdef KEK_NO_RESOURCE_FROM_PILLAGED_ON_TECH
+												if (!pLoopPlot->isCity() && pLoopPlot->IsImprovementPillaged() && pLoopPlot->GetResourceLinkedCity() != NULL)
+												{
+													pLoopPlot->SetResourceLinkedCityActive(false);
+												}
+#endif
 											}
 											// Removing Tech
 											else
 											{
+#ifdef KEK_NO_RESOURCE_FROM_PILLAGED_ON_TECH
+												if (pLoopPlot->isCity() || !pLoopPlot->IsImprovementPillaged())
+#endif
 												kLoopPlayer.changeNumResourceTotal(eResource, -pLoopPlot->getNumResourceForPlayer(eLoopPlayer));
 
 												// Disconnect resource link
