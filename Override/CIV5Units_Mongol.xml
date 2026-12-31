@@ -124969,6 +124969,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				ui_check.bat finished with {1_Num} warning(s). See ui_check_result.txt in the KEK Mod folder.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>New cities: Production Focus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Cities you found start on [ICON_PRODUCTION] Production Focus instead of the default focus.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
 				Open Streamer Panel
@@ -127586,6 +127592,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				ui_check.bat wurde mit {1_Num} Warnung(en) beendet. Siehe ui_check_result.txt im KEK-Mod-Ordner.
 			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Neue Städte: Produktion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Von Ihnen gegründete Städte beginnen mit dem Schwerpunkt [ICON_PRODUCTION] Produktion statt mit dem Standardschwerpunkt.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
@@ -130856,6 +130868,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				ui_check.bat terminó con {1_Num} advertencia(s). Consulta ui_check_result.txt en la carpeta de KEK Mod.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Ciudades nuevas: producción</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Las ciudades que fundes empiezan priorizando la [ICON_PRODUCTION] producción en lugar de la prioridad predeterminada.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
 				Abrir panel de streamer
@@ -134124,6 +134142,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				ui_check.bat s'est terminé avec {1_Num} avertissement(s). Voir ui_check_result.txt dans le dossier KEK Mod.
 			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Nouvelles villes : production</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Les villes que vous fondez commencent avec la priorité à la [ICON_PRODUCTION] production au lieu de la priorité par défaut.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
@@ -137394,6 +137418,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				ui_check.bat è terminato con {1_Num} avviso/i. Vedi ui_check_result.txt nella cartella di KEK Mod.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Nuove città: produzione</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Le città che fondi iniziano con priorità alla [ICON_PRODUCTION] produzione invece della priorità predefinita.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
 				Apri pannello streamer
@@ -140662,6 +140692,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				ui_check.bat は {1_Num} 件の警告付きで終了しました。KEK Mod フォルダーの ui_check_result.txt を確認してください。
 			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>新しい都市：生産力重視</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>あなたが建設した都市は、標準の設定ではなく[ICON_PRODUCTION]生産力重視で始まります。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
@@ -143932,6 +143968,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				ui_check.bat가 경고 {1_Num}개와 함께 완료되었습니다. KEK Mod 폴더의 ui_check_result.txt를 확인하세요.
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>새 도시: 생산력 중점</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>내가 세운 도시가 기본 설정 대신 [ICON_PRODUCTION] 생산력 중점으로 시작합니다.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
 				스트리머 패널 열기
@@ -147200,6 +147242,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				ui_check.bat zakończył się z ostrzeżeniami ({1_Num}). Zobacz ui_check_result.txt w folderze KEK Mod.
 			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Nowe miasta: produkcja</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Założone przez ciebie miasta zaczynają z priorytetem [ICON_PRODUCTION] produkcji zamiast domyślnego.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
@@ -150489,6 +150537,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Предложение отвергнуто
 			</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>Новые города: производство</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>Основанные вами города начинают с приоритета [ICON_PRODUCTION] производства, а не с приоритета по умолчанию.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
 				Открыть панель стримера
@@ -153827,6 +153881,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				ui_check.bat 已執行完成，但有 {1_Num} 個警告。請查看 KEK Mod 資料夾中的 ui_check_result.txt。
 			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS">
+			<Text>新城市：產能優先</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT">
+			<Text>你建立的城市以[ICON_PRODUCTION]產能優先開始，而不是預設模式。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TOGGLE_STREAMER_PANEL_OPEN"> 
 			<Text>
