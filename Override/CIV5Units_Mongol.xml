@@ -127166,6 +127166,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_RESEARCH] Known to {1_Num} of the {2_Num} civilizations you have met (lowers its cost)[NEWLINE]Techs gained under AI control don't count
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] is disconnected: the Turn Timer is paused</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>The Turn Timer goes on</Text>
+		</Replace>
 	</Language_en_US>
 	<Language_DE_DE>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -129874,6 +129880,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[ICON_RESEARCH] Bekannt bei {1_Num} der {2_Num} Zivilisationen, die Sie getroffen haben (senkt die Kosten)[NEWLINE]Unter KI-Kontrolle erlangte Technologien zählen nicht
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] ist nicht verbunden: Der Rundentimer ist angehalten</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>Der Rundentimer läuft weiter</Text>
 		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
@@ -133202,6 +133214,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_RESEARCH] La tienen {1_Num} de las {2_Num} civilizaciones que has conocido (reduce su coste)[NEWLINE]Las tecnologías obtenidas bajo control de la IA no cuentan
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] está desconectado: el temporizador de turno está en pausa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>El temporizador de turno se reanuda</Text>
+		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
 			<Text>
@@ -136528,6 +136546,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[ICON_RESEARCH] Connue de {1_Num} des {2_Num} civilisations que vous avez rencontrées (réduit son coût)[NEWLINE]Les technologies obtenues sous contrôle de l'IA ne comptent pas
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] est déconnecté : le minuteur de tour est en pause</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>Le minuteur de tour reprend</Text>
 		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
@@ -139856,6 +139880,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_RESEARCH] Conosciuta da {1_Num} delle {2_Num} civiltà che hai incontrato (ne riduce il costo)[NEWLINE]Le tecnologie ottenute sotto il controllo dell'IA non contano
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR] è disconnesso: il timer del turno è in pausa</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>Il timer del turno riprende</Text>
+		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
 			<Text>
@@ -143182,6 +143212,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[ICON_RESEARCH] 接触済みの{2_Num}文明のうち{1_Num}文明が保有（研究コストが下がります）[NEWLINE]AIの管理下で得た技術は数えません
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]の接続が切れたため、ターンタイマーを一時停止しました</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>ターンタイマーを再開しました</Text>
 		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
@@ -146510,6 +146546,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_RESEARCH] 만난 문명 {2_Num}개 중 {1_Num}개가 보유 (연구 비용 감소)[NEWLINE]AI 통제 중에 얻은 기술은 포함되지 않음
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]님의 연결이 끊겨 턴 타이머가 일시 정지되었습니다</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>턴 타이머가 다시 시작되었습니다</Text>
+		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
 			<Text>
@@ -149836,6 +149878,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[ICON_RESEARCH] Znana {1_Num} z {2_Num} poznanych cywilizacji (obniża jej koszt)[NEWLINE]Technologie zdobyte pod kontrolą SI nie są liczone
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]: utracono połączenie, licznik tury jest wstrzymany</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>Licznik tury został wznowiony</Text>
 		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
@@ -153253,6 +153301,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_RESEARCH] Есть у {1_Num} из {2_Num} встреченных цивилизаций (снижает её стоимость)[NEWLINE]Технологии, полученные под управлением ИИ, не учитываются
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]: нет соединения, таймер хода остановлен</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>Таймер хода снова идёт</Text>
+		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">
 			<Text>
@@ -156612,6 +156666,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				[ICON_RESEARCH] 已接觸的 {2_Num} 個文明中有 {1_Num} 個已擁有（降低研究成本）[NEWLINE]在 AI 控制下取得的科技不計入
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT">
+			<Text>[COLOR_POSITIVE_TEXT]{1_PlyrName}[ENDCOLOR]已斷線，回合計時器暫停</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_KEK_TIMER_RESUME_DISCONNECT">
+			<Text>回合計時器繼續計時</Text>
 		</Replace>
 		<!-- kekmod 2.7: translations filled in (all 10 languages) -->
 		<Replace Tag="TXT_KEY_BELIEF_GODDESS_OF_THE_FIELDS">

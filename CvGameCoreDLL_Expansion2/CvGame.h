@@ -711,6 +711,13 @@ public:
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	bool m_bIsPaused;
 #endif
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+	enum { KEK_MSG_DISCONNECT_PAUSE = -14, KEK_MSG_DISCONNECT_RESUME = -15 };
+	void KekDisconnectPause_Reset();
+	void KekDisconnectPause_Update();
+	void KekDisconnectPause_OnMessage(int iMessage, PlayerTypes eMissing);
+	void KekDisconnectPause_OnButton();
+#endif
 
 public:
 

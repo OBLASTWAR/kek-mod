@@ -1271,6 +1271,14 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		return;
 	}
 #endif
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+	// -14 -- a player is missing (eMinor), the timer pauses; -15 -- it goes on
+	if (iUnitID == CvGame::KEK_MSG_DISCONNECT_PAUSE || iUnitID == CvGame::KEK_MSG_DISCONNECT_RESUME)
+	{
+		GC.getGame().KekDisconnectPause_OnMessage(iUnitID, eMinor);
+		return;
+	}
+#endif
 #ifdef KEK_ORDER_SAFE_RAND
 	CvKekRandScope kRandScope((int)ePlayer);
 #endif
@@ -1353,6 +1361,9 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		KekStats_OnTimerReset(ePlayer);
 #endif
 		GC.getGame().resetTurnTimer(true);
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+		GC.getGame().KekDisconnectPause_OnButton();
+#endif
 		DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_RESET", GET_PLAYER(ePlayer).getName()).GetCString());
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		CvLuaArgsHandle args;
@@ -1393,6 +1404,9 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 				GC.getGame().m_bIsPaused = false;
 				DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), GetLocalizedText("TXT_KEY_MISC_TURN_TIMER_UNPAUSE", GET_PLAYER(ePlayer).getName()).GetCString());
 			}
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+			GC.getGame().KekDisconnectPause_OnButton();
+#endif
 			ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 			CvLuaArgsHandle args;
 			bool bResult;

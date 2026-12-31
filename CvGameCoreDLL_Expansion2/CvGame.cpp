@@ -1205,6 +1205,9 @@ void CvGame::uninit()
 #ifdef TURN_TIMER_PAUSE_BUTTON
 	m_fTimeElapsed = 0.0f;
 #endif
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+	KekDisconnectPause_Reset();
+#endif
 
 	m_bScoreDirty = false;
 	m_bCircumnavigated = false;
@@ -1663,8 +1666,133 @@ void CvGame::assignStartingPlots()
 }
 
 //	---------------------------------------------------------------------------
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+// Local to each machine, never saved or synced: only the host acts on it.
+static bool s_bDisconnectPause = false;		// the pause that is on came from a disconnect, not the button
+static unsigned int s_uiPauseWaived = 0;	// missing players the others chose to play on without
+static int s_iDisconnectPauseState = -1;
+static DWORD s_dwDisconnectPauseSince = 0;
+
+void CvGame::KekDisconnectPause_Reset()
+{
+	s_bDisconnectPause = false;
+	s_uiPauseWaived = 0;
+	s_iDisconnectPauseState = -1;
+}
+
+static bool KekIsMissing(PlayerTypes ePlayer)
+{
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	return kPlayer.isAlive() && kPlayer.isHuman() && !kPlayer.isObserver() && !kPlayer.isConnected() && !gDLL->IsPlayerKicked(ePlayer);
+}
+
+//	--------------------------------------------------------------------------------
+// The host compares the timer with who is connected, so it also works when the host changes
+// or a player is kicked, and a message sent twice does nothing.
+void CvGame::KekDisconnectPause_Update()
+{
+	if(!CvPreGame::isNetworkMultiplayerGame() || !isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || getElapsedGameTurns() <= 0
+		|| getGameState() != GAMESTATE_ON || isPaused())
+	{
+		s_iDisconnectPauseState = -1;
+		return;
+	}
+
+	PlayerTypes eMissing = NO_PLAYER;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const PlayerTypes eLoop = (PlayerTypes)iI;
+		if(!KekIsMissing(eLoop))
+			s_uiPauseWaived &= ~(1u << iI);
+		else if(eMissing == NO_PLAYER && !(s_uiPauseWaived & (1u << iI)) && GET_PLAYER(eLoop).isTurnActive() && !gDLL->HasReceivedTurnComplete(eLoop))
+			eMissing = eLoop;
+	}
+
+	// The timer only starts once the AI is done
+	if(!gDLL->IsHost() || !gDLL->allAICivsProcessedThisTurn() || !allUnitAIProcessed())
+	{
+		s_iDisconnectPauseState = -1;
+		return;
+	}
+
+	// Act on what stayed the same for 2 seconds: no pause for a hiccup, no flood of messages
+	const int iState = ((int)eMissing + 1) * 4 + (m_bIsPaused ? 2 : 0) + (s_bDisconnectPause ? 1 : 0);
+	const DWORD dwNow = GetTickCount();
+	if(iState != s_iDisconnectPauseState)
+	{
+		s_iDisconnectPauseState = iState;
+		s_dwDisconnectPauseSince = dwNow;
+		return;
+	}
+	if(dwNow - s_dwDisconnectPauseSince < 2000)
+		return;
+	s_dwDisconnectPauseSince = dwNow;
+
+	if(eMissing != NO_PLAYER && !m_bIsPaused)
+		gDLL->sendGiftUnit(eMissing, KEK_MSG_DISCONNECT_PAUSE);
+	else if(eMissing == NO_PLAYER && m_bIsPaused && s_bDisconnectPause)
+		gDLL->sendGiftUnit(NO_PLAYER, KEK_MSG_DISCONNECT_RESUME);
+}
+
+//	--------------------------------------------------------------------------------
+void CvGame::KekDisconnectPause_OnMessage(int iMessage, PlayerTypes eMissing)
+{
+	const bool bPause = (iMessage == KEK_MSG_DISCONNECT_PAUSE);
+	if(!isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || bPause == m_bIsPaused)
+		return;
+	if(bPause && (eMissing < 0 || eMissing >= MAX_MAJOR_CIVS))
+		return;
+
+	CvString strMessage;
+	if(bPause)
+	{
+		m_fCurrentTurnTimerPauseDelta += m_curTurnTimer.Stop();
+		m_timeSinceGameTurnStart.Stop();
+		strMessage = GetLocalizedText("TXT_KEY_KEK_TIMER_PAUSE_DISCONNECT", GET_PLAYER(eMissing).getName());
+	}
+	else
+	{
+		resetTurnTimer(true);
+		m_timeSinceGameTurnStart.StartWithOffset(getTimeElapsed());
+		m_curTurnTimer.StartWithOffset(getTimeElapsed());
+		strMessage = GetLocalizedText("TXT_KEY_KEK_TIMER_RESUME_DISCONNECT");
+	}
+	m_bIsPaused = bPause;
+	s_bDisconnectPause = bPause;
+	DLLUI->AddMessage(0, CvPreGame::activePlayer(), true, GC.getEVENT_MESSAGE_TIME(), strMessage.GetCString());
+
+	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
+	if(pkScriptSystem)
+	{
+		CvLuaArgsHandle args;
+		bool bResult;
+		args->Push(m_bIsPaused);
+		LuaSupport::CallHook(pkScriptSystem, "EndTurnTimerPause", args.get(), bResult);
+	}
+}
+
+//	--------------------------------------------------------------------------------
+// Somebody used the pause or the reset button: that wins. If the timer runs now, whoever is
+// missing does not pause it again until they have been back.
+void CvGame::KekDisconnectPause_OnButton()
+{
+	s_bDisconnectPause = false;
+	if(m_bIsPaused)
+		return;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		if(KekIsMissing((PlayerTypes)iI))
+			s_uiPauseWaived |= (1u << iI);
+	}
+}
+
+#endif
+//	--------------------------------------------------------------------------------
 void CvGame::update()
 {
+#ifdef KEK_TIMER_PAUSE_ON_DISCONNECT
+	KekDisconnectPause_Update();
+#endif
 #ifdef REVEAL_MAP_GAME_OVER
 	updateOtherHumanSeen();
 #endif
