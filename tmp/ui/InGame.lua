@@ -152,7 +152,12 @@ local function OnMapPing( playerID, x, y )
 		return;
 	end
 	g_LastPing[playerID] = now;
-	local _, color = Players[playerID]:GetPlayerColors();
+	-- white for a player not met yet: the colour would tell their civ
+	local color = { x = 1, y = 1, z = 1 };
+	if Teams[Game.GetActiveTeam()]:IsHasMet( Players[playerID]:GetTeam() ) then
+		local _, civColor = Players[playerID]:GetPlayerColors();
+		color = civColor;
+	end
 	g_Pings[playerID] = { hex = ToHexFromGrid( Vector2( x, y ) ), color = color, left = PING_SECONDS };
 	if playerID ~= Game.GetActivePlayer() then
 		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_KEK_MAP_PING", Players[playerID]:GetName() ) );
@@ -165,6 +170,7 @@ function UpdateMapPings( fDTime )
 		return;
 	end
 	Events.ClearHexHighlightStyle( "KekPing" );
+	Events.ClearHexHighlightStyle( "KekPingFill" );
 	for playerID, ping in pairs( g_Pings ) do
 		ping.left = ping.left - fDTime;
 		if ping.left <= 0 then
@@ -173,6 +179,7 @@ function UpdateMapPings( fDTime )
 			-- two blinks a second, fading out over the last second
 			local alpha = ( 0.6 + 0.4 * math.cos( ping.left * 4 * math.pi ) ) * math.min( 1, ping.left );
 			Events.SerialEventHexHighlight( ping.hex, true, Vector4( ping.color.x, ping.color.y, ping.color.z, alpha ), "KekPing" );
+			Events.SerialEventHexHighlight( ping.hex, true, Vector4( ping.color.x, ping.color.y, ping.color.z, alpha * 0.6 ), "KekPingFill" );
 		end
 	end
 end
