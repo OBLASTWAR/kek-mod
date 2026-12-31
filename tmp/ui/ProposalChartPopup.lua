@@ -29,7 +29,7 @@ end
 local g_MPVotingSystemLastId = 0
 
 local function onVoteReceived( Id, playerId, bVote )
-	print('--- vote received --- Id:', Id, 'playerId:', playerId, 'bVote:', bVote)
+	print('--- vote received --- Id:', Id)	-- not who: a scrap is anonymous
 	if Id == g_MPVotingSystemLastId then
 		UpdateAndSort(Id, 0);
 	end
@@ -197,7 +197,9 @@ function UpdatePlayerData( pPlayer, controlTable, Id )
     local bIsEligible = Game.GetProposalVoterEligibility(Id, playerID);
     if bIsEligible == true then
     	local bHasVoted = Game.GetProposalVoterHasVoted(Id, playerID);
-    	if bHasVoted == true then
+    	if Game.GetProposalType(Id) == 2 and not bIsLocalPlayer then
+    		controlTable.Vote:SetText( "" );	-- scrap: who has voted would give the proposer away
+    	elseif bHasVoted == true then
     		controlTable.Vote:SetText( "--" );
     		--[[local bVote = Game.GetProposalVoterVote(Id, playerID);
     		if bVote == true then
@@ -348,7 +350,9 @@ function UpdateAndSort(Id, iResult)
 		local maxVotes = Game.GetMaxVotes(Id)
 		Controls.ProposalName:LocalizeAndSetText("TXT_KEY_MP_PROPOSAL_SCREEN_SUMMARY_REMAP", GetRemapVotesNeeded(maxVotes), maxVotes)
 	end
-	if owner ~= nil then
+	if proposalType == 2 then
+		Controls.ProposalStartedBy:LocalizeAndSetText("TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY")
+	elseif owner ~= nil then
 		Controls.ProposalStartedBy:LocalizeAndSetText("TXT_KEY_MP_PROPOSAL_SCREEN_STARTED_BY", owner)
 	else
 		Controls.ProposalStartedBy:LocalizeAndSetText("TXT_KEY_MP_PROPOSAL_SCREEN_STARTED_AUTOMATICALLY")

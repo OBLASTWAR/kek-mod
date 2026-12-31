@@ -2028,4 +2028,12 @@
 // The Impi defended against aircraft with its weak spear throw instead of its strength.
 #define KEK_IMPI_AIR_DEFENSE
 
+// Votes, 2.10. A scrap can be proposed once in 10 turns, like a CC. With two humans left,
+// IRR and CC have no wait; scrap keeps it.
+#define KEK_VOTE_COOLDOWN_RULES
+// Nobody sees who proposed a scrap. The replay events in the save still have it, for GDR.
+#define KEK_ANONYMOUS_SCRAP
+// An IRR passes without a vote for a player who ever lost their capital.
+#define KEK_IRR_AFTER_LOST_CAPITAL
+
 #endif

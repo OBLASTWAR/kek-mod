@@ -408,6 +408,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(IsPlayerHasActiveProposal);
 	Method(IsAnyActiveProposalType);
 	Method(IsProposalTypeOnCooldown);
+	Method(IsIrrWithoutVote);
 	Method(IsProposalTypeAvailable);
 #endif
 #ifdef INGAME_HOTKEY_MANAGER
@@ -3077,7 +3078,7 @@ int CvLuaGame::lGetProposalOwner(lua_State* L)
 	const int iUI_Id = luaL_checkint(L, 1);
 	const int iProposalId = GC.getGame().GetMPVotingSystem()->GetProposalIDbyUIid(iUI_Id);
 
-	lua_pushinteger(L, static_cast<int>(GC.getGame().GetMPVotingSystem()->GetProposalOwner(iProposalId)));
+	lua_pushinteger(L, static_cast<int>(GC.getGame().GetMPVotingSystem()->GetShownProposalOwner(iProposalId)));
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -3169,6 +3170,12 @@ int CvLuaGame::lIsAnyActiveProposalType(lua_State* L)
 	const MPVotingSystemProposalTypes eType = static_cast<MPVotingSystemProposalTypes>(luaL_checkint(L, 1));
 
 	lua_pushboolean(L, GC.getGame().GetMPVotingSystem()->IsAnyActiveProposalType(eType));
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaGame::lIsIrrWithoutVote(lua_State* L)
+{
+	lua_pushboolean(L, CvMPVotingSystem::IsIrrWithoutVote((PlayerTypes)luaL_checkint(L, 1)));
 	return 1;
 }
 //------------------------------------------------------------------------------

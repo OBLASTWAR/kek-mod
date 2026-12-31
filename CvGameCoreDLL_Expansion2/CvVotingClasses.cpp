@@ -17,6 +17,7 @@
 #include "CvTechAI.h"
 #include "cvStopWatch.h"
 #include "CvHttpUtils.h"
+#include "CvReplayMessage.h"
 
 #include "LintFree.h"
 
@@ -11075,7 +11076,11 @@ int CvMPVotingSystem::GetProposalTypeCooldownResetTurn(MPVotingSystemProposalTyp
 		}
 	}
 	SLOG("iMaxTurn %d getGameTurn %d", iMaxTurn, GC.getGame().getGameTurn());
+#ifdef KEK_VOTE_COOLDOWN_RULES
+	if (iMaxTurn == -1)
+#else
 	if ((iMaxTurn == -1) || (eType == PROPOSAL_SCRAP))
+#endif
 	{
 		return -1;
 	}
@@ -11257,6 +11262,16 @@ bool CvMPVotingSystem::IsProposalTypeOnCooldown(MPVotingSystemProposalTypes eTyp
 		return false;
 	}
 
+#ifdef KEK_IRR_AFTER_LOST_CAPITAL
+	if (eType == PROPOSAL_IRR && IsIrrWithoutVote(ePlayerID))
+		return false;
+#endif
+#ifdef KEK_VOTE_COOLDOWN_RULES
+	// 1v1: leaving or conceding only concerns the two of them
+	if ((eType == PROPOSAL_IRR || eType == PROPOSAL_CC) && IsOneOnOne())
+		return false;
+#endif
+
 	if (eType == PROPOSAL_IRR)
 	{
 		if (GC.getGame().getGameTurn() - iMaxTurn < PROPOSAL_COOLDOWN)
@@ -11269,9 +11284,58 @@ bool CvMPVotingSystem::IsProposalTypeOnCooldown(MPVotingSystemProposalTypes eTyp
 	}
 	else if (eType == PROPOSAL_SCRAP)
 	{
+#ifdef KEK_VOTE_COOLDOWN_RULES
+		if (GC.getGame().getGameTurn() - iMaxTurn < PROPOSAL_COOLDOWN)
+			return true;
+#endif
 	}
 
 	return false;
+}
+
+PlayerTypes CvMPVotingSystem::GetShownProposalOwner(int iProposalID)
+{
+#ifdef KEK_ANONYMOUS_SCRAP
+	if (GetProposalType(iProposalID) == PROPOSAL_SCRAP)
+		return NO_PLAYER;
+#endif
+	return GetProposalOwner(iProposalID);
+}
+
+// The game's own flag is cleared when the player retakes their capital, so look at the
+// saved city transfers too: having lost it once is enough.
+bool CvMPVotingSystem::IsIrrWithoutVote(PlayerTypes ePlayerID)
+{
+#ifdef KEK_IRR_AFTER_LOST_CAPITAL
+	if (ePlayerID < 0 || ePlayerID >= MAX_MAJOR_CIVS)
+		return false;
+	if (GET_PLAYER(ePlayerID).IsHasLostCapital())
+		return true;
+#if defined(REPLAY_EVENTS) && defined(KEK_SAVE_DATA)
+	CvGame& kGame = GC.getGame();
+	for (uint i = 0; i < kGame.getNumReplayEvents(); i++)
+	{
+		const CvReplayEvent* pEvent = kGame.getReplayEvent(i);
+		// args: x, y, old owner, new owner, was the old owner's capital, ...
+		if (pEvent != NULL && pEvent->m_eEventType == REPLAYEVENT_CityAcquired && pEvent->m_vNumericArgs.size() > 4 &&
+		    pEvent->m_vNumericArgs[2] == (int)ePlayerID && pEvent->m_vNumericArgs[4] == 1)
+			return true;
+	}
+#endif
+#endif
+	return false;
+}
+
+bool CvMPVotingSystem::IsOneOnOne()
+{
+	int iHumans = 0;
+	for (int i = 0; i < MAX_MAJOR_CIVS; i++)
+	{
+		CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)i);
+		if (kPlayer.isHuman() && kPlayer.isAlive() && !kPlayer.isObserver())
+			iHumans++;
+	}
+	return iHumans == 2;
 }
 
 bool CvMPVotingSystem::IsProposalTypeAvailable(MPVotingSystemProposalTypes eType)
@@ -11380,7 +11444,7 @@ void CvMPVotingSystem::DoTurn()
 				{
 					args->Push(it->iUIid);
 					args->Push((int)it->iExpirationCounter);
-					args->Push((int)it->eProposalOwner);
+					args->Push((int)GetShownProposalOwner(it->iID));
 					args->Push((int)it->eProposalSubject);
 					args->Push((int)it->eType);
 					args->Push((int)it->eStatus);
@@ -11577,7 +11641,7 @@ void CvMPVotingSystem::DoCheckVoters(int iProposalID)
 					{
 						args->Push(pProposal.iUIid);
 						args->Push((int)GetProposalExpirationCounter(iProposalID));
-						args->Push((int)GetProposalOwner(iProposalID));
+						args->Push((int)GetShownProposalOwner(iProposalID));
 						args->Push((int)GetProposalSubject(iProposalID));
 						args->Push((int)GetProposalType(iProposalID));
 						args->Push((int)GetProposalStatus(iProposalID));
@@ -11641,6 +11705,11 @@ void CvMPVotingSystem::DoUpdateProposalStatus(int iProposalID)
 	if (eType == NO_PROPOSAL) {
 		SetProposalStatus(iProposalID, STATUS_INVALID);
 	}
+#ifdef KEK_IRR_AFTER_LOST_CAPITAL
+	else if (eType == PROPOSAL_IRR && IsIrrWithoutVote(GetProposalSubject(iProposalID))) {
+		SetProposalStatus(iProposalID, STATUS_PASSED);
+	}
+#endif
 	else if (eType == PROPOSAL_IRR) {
 		if ((totalVotes < maxVoters) && (yesVotes < irrVotersThreshold))
 			SetProposalStatus(iProposalID, STATUS_ACTIVE);
@@ -11718,7 +11787,7 @@ void CvMPVotingSystem::DoUpdateProposalStatus(int iProposalID)
 		{
 			args->Push(GetProposalUIid(iProposalID));
 			args->Push((int)GetProposalExpirationCounter(iProposalID));
-			args->Push((int)GetProposalOwner(iProposalID));
+			args->Push((int)GetShownProposalOwner(iProposalID));
 			args->Push((int)GetProposalSubject(iProposalID));
 			args->Push((int)GetProposalType(iProposalID));
 			args->Push((int)GetProposalStatus(iProposalID));
@@ -11787,7 +11856,7 @@ void CvMPVotingSystem::AddProposalNotification(int iProposalID)
 		break;
 	case PROPOSAL_SCRAP:
 		eNotification = (NotificationTypes)NOTIFICATION_MP_SCRAP_PROPOSAL;
-		sMessage = GetLocalizedText("TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP", GET_PLAYER(kProposal.eProposalOwner).getName());
+		sMessage = GetLocalizedText("TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP");
 		sSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL");
 		break;
 	case PROPOSAL_REMAP:
@@ -11800,7 +11869,7 @@ void CvMPVotingSystem::AddProposalNotification(int iProposalID)
 	}
 
 	CvPlayerAI& kActivePlayer = GET_PLAYER(GC.getGame().getActivePlayer());
-	kProposal.iUIid = kActivePlayer.GetNotifications()->Add(eNotification, sMessage, sSummary, -1, -1, kProposal.eProposalOwner);
+	kProposal.iUIid = kActivePlayer.GetNotifications()->Add(eNotification, sMessage, sSummary, -1, -1, GetShownProposalOwner(iProposalID));
 }
 
 // Adds the active player's result notification for a completed proposal (any
@@ -11822,7 +11891,7 @@ void CvMPVotingSystem::AddResultNotification(int iProposalID)
 		sSummary = GetLocalizedText(bPassed ? "TXT_KEY_NOTIFICATION_SUMMARY_MP_CC_PROPOSAL_PASSED" : "TXT_KEY_NOTIFICATION_SUMMARY_MP_CC_PROPOSAL_FAILED");
 		break;
 	case PROPOSAL_SCRAP:
-		sMessage = GetLocalizedText(bPassed ? "TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED" : "TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED", GET_PLAYER(kProposal.eProposalOwner).getName());
+		sMessage = GetLocalizedText(bPassed ? "TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED" : "TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED");
 		sSummary = GetLocalizedText(bPassed ? "TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED" : "TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED");
 		break;
 	case PROPOSAL_REMAP:
@@ -11834,7 +11903,7 @@ void CvMPVotingSystem::AddResultNotification(int iProposalID)
 	}
 
 	CvPlayerAI& kActivePlayer = GET_PLAYER(GC.getGame().getActivePlayer());
-	kProposal.iUIid = kActivePlayer.GetNotifications()->Add((NotificationTypes)NOTIFICATION_MP_PROPOSAL_RESULT, sMessage, sSummary, -1, -1, (int)kProposal.eProposalOwner, (int)kProposal.eStatus);
+	kProposal.iUIid = kActivePlayer.GetNotifications()->Add((NotificationTypes)NOTIFICATION_MP_PROPOSAL_RESULT, sMessage, sSummary, -1, -1, (int)GetShownProposalOwner(iProposalID), (int)kProposal.eStatus);
 }
 FDataStream& operator>>(FDataStream& loadFrom, MPVotingSystemProposalTypes& writeTo)
 {
