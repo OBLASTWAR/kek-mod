@@ -889,8 +889,18 @@ void CvGameReligions::ReturnProphetsOfBeatenFounders()
 			continue;
 
 		kPlayer.GetReligions()->SetFoundingReligion(false);
-		// Not counted again, the next prophet costs the same as before
+		// The spawn always counts a prophet. This one was counted when it first came, so take
+		// that back: the next prophet costs the same as before.
+		const int iProphetsBefore = kPlayer.GetReligions()->GetNumProphetsSpawned();
 		pCapital->GetCityCitizens()->DoSpawnGreatPerson(eProphet, false /*bIncrementCount*/, false);
+		const int iCountedAgain = kPlayer.GetReligions()->GetNumProphetsSpawned() - iProphetsBefore;
+		if(iCountedAgain != 0)
+		{
+			kPlayer.GetReligions()->ChangeNumProphetsSpawned(-iCountedAgain);
+#ifdef EG_REPLAYDATASET_TOTALNUMOFPROPHETS
+			kPlayer.ChangeNumProphetsTotal(-iCountedAgain);
+#endif
+		}
 		NotifyPlayer((PlayerTypes)iI, FOUNDING_NO_RELIGIONS_AVAILABLE);
 	}
 }
