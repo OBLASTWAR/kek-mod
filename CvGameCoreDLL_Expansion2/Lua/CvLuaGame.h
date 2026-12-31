@@ -403,6 +403,7 @@ protected:
 	static int lIsPlayerHasActiveProposal(lua_State* L);
 	static int lIsAnyActiveProposalType(lua_State* L);
 	static int lIsProposalTypeOnCooldown(lua_State* L);
+	static int lIsIrrWithoutVote(lua_State* L);
 	static int lIsProposalTypeAvailable(lua_State* L);
 #endif
 #ifdef INGAME_HOTKEY_MANAGER

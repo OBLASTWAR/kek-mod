@@ -746,6 +746,10 @@ function SetupScreen()
 		table.insert(tstrHintIrr, Locale.Lookup("TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN", Game.GetProposalTypeCooldownResetTurn(0, pPlayer)));
 	end
 
+	if (Game.IsIrrWithoutVote(pPlayer) == true and Game.IsProposalTypeAvailable(0) == true) then
+		table.insert(tstrHintIrr, Locale.Lookup("TXT_KEY_KEK_IRR_LOST_CAPITAL_TT"));
+	end
+
 	local tstrHintCC = {};
 	if (Game.IsAnyActiveProposalType(1) == true) then
 		table.insert(tstrHintCC, Locale.Lookup("TXT_KEY_WARN_MP_PROPOSAL_TYPE_ACTIVE"));
@@ -765,7 +769,7 @@ function SetupScreen()
 		table.insert(tstrHintScrap, Locale.Lookup("TXT_KEY_WARN_MP_PROPOSAL_TYPE_UNAVAILABLE"));
 	end
 	if (Game.IsProposalTypeOnCooldown(2, pPlayer) == true) then
-		table.insert(tstrHintScrap, Locale.Lookup("TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN", Game.GetProposalTypeCooldownResetTurn(2, pPlayer)));
+		table.insert(tstrHintScrap, Locale.Lookup("TXT_KEY_KEK_SCRAP_ON_COOLDOWN", Game.GetProposalTypeCooldownResetTurn(2, pPlayer)));
 	end
 
 	if (Game.GetElapsedGameTurns() < g_NextProposalRequestTurn) then

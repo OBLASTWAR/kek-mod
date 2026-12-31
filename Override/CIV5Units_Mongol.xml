@@ -125012,7 +125012,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} proposed scrap!
+				A scrap was proposed!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -125033,6 +125033,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]You have started this proposal recently, and may not do so again until turn {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Proposed anonymously
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]A scrap was proposed recently. The next one can be proposed on turn {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} lost their capital and left (irr).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]You have lost your capital in this game: your irr passes at once, without a vote.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -125097,7 +125117,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Scrap Proposal by {1} Passed!
+				Scrap Proposal Passed!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -125127,7 +125147,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Scrap Proposal by {1} Failed!
+				Scrap Proposal Failed!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -127636,7 +127656,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} schlägt Scrap vor!
+				Ein Scrap wurde vorgeschlagen!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -127657,6 +127677,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Sie haben diesen Antrag erst kürzlich gestellt und können ihn erst in Runde {1_Num} wieder stellen.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Anonym vorgeschlagen
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Vor Kurzem wurde ein Scrap vorgeschlagen. Der nächste ist in Runde {1_Num} möglich.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} hat die Hauptstadt verloren und das Spiel verlassen (IRR).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]Sie haben in diesem Spiel Ihre Hauptstadt verloren: Ihr IRR gilt sofort, ohne Abstimmung.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -127721,7 +127761,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Scrap-Antrag von {1} angenommen!
+				Scrap-Antrag angenommen!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -127751,7 +127791,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Scrap-Antrag von {1} abgelehnt!
+				Scrap-Antrag abgelehnt!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -130911,7 +130951,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				¡{1} ha propuesto scrap!
+				¡Se ha propuesto scrap!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -130932,6 +130972,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Has iniciado esta propuesta hace poco y no puedes volver a hacerlo hasta el turno {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Propuesta anónima
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Hace poco se propuso scrap. Se podrá volver a proponer en el turno {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} perdió su capital y ha abandonado la partida (irr).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]Has perdido tu capital en esta partida: tu irr se aprueba al instante, sin votación.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -130996,7 +131056,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				¡Propuesta de scrap de {1} aprobada!
+				¡Propuesta de scrap aprobada!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -131026,7 +131086,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				¡Propuesta de scrap de {1} rechazada!
+				¡Propuesta de scrap rechazada!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -134186,7 +134246,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} propose le scrap !
+				Un scrap a été proposé !
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -134207,6 +134267,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Vous avez lancé cette proposition récemment et ne pourrez pas la relancer avant le tour {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Proposition anonyme
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Un scrap a été proposé récemment. Le prochain pourra être proposé au tour {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} a perdu sa capitale et quitte la partie (IRR).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]Vous avez perdu votre capitale dans cette partie : votre IRR est accepté aussitôt, sans vote.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -134271,7 +134351,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Proposition de scrap de {1} adoptée !
+				Proposition de scrap adoptée !
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -134301,7 +134381,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Proposition de scrap de {1} rejetée !
+				Proposition de scrap rejetée !
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -137461,7 +137541,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} ha proposto lo scrap!
+				È stato proposto lo scrap!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -137482,6 +137562,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Hai avviato questa proposta di recente e non potrai farlo di nuovo fino al turno {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Proposta anonima
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Lo scrap è stato proposto di recente. Si potrà riproporre al turno {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} ha perso la capitale e lascia la partita (irr).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]Hai perso la capitale in questa partita: il tuo irr passa subito, senza votazione.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -137546,7 +137646,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Proposta di scrap di {1} approvata!
+				Proposta di scrap approvata!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -137576,7 +137676,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Proposta di scrap di {1} respinta!
+				Proposta di scrap respinta!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -140736,7 +140836,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1}がスクラップを提案しました！
+				スクラップが提案されました！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -140757,6 +140857,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]最近この提案を行ったため、ターン{1_Num}まで再び行うことはできません。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				匿名の提案
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]最近スクラップが提案されました。次はターン{1_Num}から提案できます。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1}は首都を失い、ゲームを離脱しました（IRR）。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]このゲームで首都を失ったため、IRRは投票なしですぐに成立します。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -140821,7 +140941,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				{1}によるスクラップの提案が可決されました！
+				スクラップの提案が可決されました！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -140851,7 +140971,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				{1}によるスクラップの提案が否決されました！
+				スクラップの提案が否決されました！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -144011,7 +144131,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1}님이 스크랩을 제안했습니다!
+				스크랩이 제안되었습니다!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -144032,6 +144152,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]최근에 이 안건을 시작했으므로 {1_Num}턴까지 다시 시작할 수 없습니다.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				익명으로 제안됨
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]최근에 스크랩이 제안되었습니다. 다음 제안은 {1_Num}턴부터 가능합니다.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1}님이 수도를 잃고 게임을 떠났습니다(IRR).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]이 게임에서 수도를 잃었으므로 IRR이 투표 없이 바로 통과됩니다.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -144096,7 +144236,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				{1}님의 스크랩 안건 가결!
+				스크랩 안건 가결!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -144126,7 +144266,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				{1}님의 스크랩 안건 부결!
+				스크랩 안건 부결!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -147286,7 +147426,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} proponuje scrap!
+				Zaproponowano scrap!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -147307,6 +147447,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Niedawno rozpocząłeś tę propozycję i możesz to zrobić ponownie dopiero w turze {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Propozycja anonimowa
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Niedawno zaproponowano scrap. Następny można zaproponować w turze {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} traci stolicę i opuszcza grę (irr).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]W tej grze straciłeś stolicę: twój irr przechodzi od razu, bez głosowania.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -147371,7 +147531,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Propozycja scrapu gracza {1} przyjęta!
+				Propozycja scrapu przyjęta!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -147401,7 +147561,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Propozycja scrapu gracza {1} odrzucona!
+				Propozycja scrapu odrzucona!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -150580,7 +150740,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1} предлагает скрап!
+				Предложен скрап!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -150601,6 +150761,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Вы недавно начинали это голосование. Дождитесь хода {1_Num}, чтобы начать новое.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				Предложено анонимно
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]Скрап недавно уже предлагали. Следующий можно предложить на ходу {1_Num}.[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1} теряет столицу и покидает игру (ИРР).
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]Вы теряли столицу в этой игре: ваш ИРР принимается сразу, без голосования.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -150665,7 +150845,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				Предложение Скрапнуть Игру от {1}: Одобрено!
+				Предложение скрапнуть игру: одобрено!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -150695,7 +150875,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				Предложение Скрапнуть Игру от {1}: Отклонено!
+				Предложение скрапнуть игру: отклонено!
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 
@@ -153925,7 +154105,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_MP_MESSAGE_PROPOSED_SCRAP"> 
 			<Text>
-				{1}提議作廢本局！
+				有人提議作廢本局！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MESSAGE_MP_PROPOSAL_FINISHED"> 
@@ -153946,6 +154126,26 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_TYPE_ON_COOLDOWN"> 
 			<Text>
 				[ICON_BULLET][COLOR_NEGATIVE_TEXT]你最近已發起過此提案，須到第{1_Num}回合才能再次發起。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_STARTED_ANONYMOUSLY">
+			<Text>
+				匿名提案
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_SCRAP_ON_COOLDOWN">
+			<Text>
+				[ICON_BULLET][COLOR_NEGATIVE_TEXT]最近已有人提議作廢本局，須到第{1_Num}回合才能再次提出。[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_LEFT">
+			<Text>
+				{1}失去首都並離開遊戲（IRR）。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_KEK_IRR_LOST_CAPITAL_TT">
+			<Text>
+				[ICON_BULLET]你在本局曾失去首都：你的IRR無須投票，立即通過。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WARN_MP_PROPOSAL_WAIT_NEXT_TURN"> 
@@ -154010,7 +154210,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_PASSED"> 
 			<Text>
-				{1}發起的作廢提案已通過！
+				作廢提案已通過！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_PASSED"> 
@@ -154040,7 +154240,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_MP_SCRAP_PROPOSAL_FAILED"> 
 			<Text>
-				{1}發起的作廢提案未通過！
+				作廢提案未通過！
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MP_SCRAP_PROPOSAL_FAILED"> 

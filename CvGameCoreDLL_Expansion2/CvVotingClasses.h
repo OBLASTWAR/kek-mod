@@ -1393,6 +1393,12 @@ public:
 	bool IsAnyProposalType(MPVotingSystemProposalTypes eType);
 	bool IsProposalTypeOnCooldown(MPVotingSystemProposalTypes eType, PlayerTypes ePlayerID);
 	bool IsProposalTypeAvailable(MPVotingSystemProposalTypes eType);
+	/// The proposer as other players may see it: NO_PLAYER for a scrap, which is anonymous.
+	PlayerTypes GetShownProposalOwner(int iProposalID);
+	/// This player's IRR passes without a vote: they lost their capital at some point.
+	static bool IsIrrWithoutVote(PlayerTypes ePlayerID);
+	/// Two humans left in the game.
+	static bool IsOneOnOne();
 #ifdef TEAMER_BALANCE_TEAM_CC
 	/// TeamerBalance mode: no IRR, and a CC only to a player of another team.
 	bool IsTeamerProposalAllowed(MPVotingSystemProposalTypes eType, PlayerTypes eOwner, PlayerTypes eSubject);
