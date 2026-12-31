@@ -4335,7 +4335,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES"> 
 			<Text>
-				+100 [ICON_GOLD] Gold when each city first converts to this religion
+				+67 [ICON_GOLD] Gold when each city first converts to this religion
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES_SHORT"> 
@@ -4635,7 +4635,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY"> 
 			<Text>
-				Gain 50 [ICON_PEACE] Faith each time a Great Person is expended
+				Gain 33 [ICON_PEACE] Faith each time a Great Person is expended
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY_SHORT"> 
@@ -130466,6 +130466,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				[ICON_GOLD] Goldbonus für die Entdeckung eines Naturwunders. [ICON_CULTURE] Kultur, [ICON_HAPPINESS_1] Zufriedenheit und Geländeerträge von Naturwundern verdoppelt.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>+67 [ICON_GOLD] Gold beim 1. Übertritt einer Stadt zu diesem Glauben</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>Erhaltet 33 [ICON_PEACE] Glauben für jede verbrauchte Große Persönlichkeit</Text>
+		</Replace>
 	</Language_DE_DE>
 	<Language_ES_ES>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -133765,6 +133771,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				Oro [ICON_GOLD] adicional por descubrir una Maravilla natural. Se doblan la Cultura [ICON_CULTURE], la Felicidad [ICON_HAPPINESS_1] y los rendimientos por casilla de las Maravillas naturales.
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>+67 de Oro [ICON_GOLD] cuando cada ciudad se convierta a esta religión por primera vez</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>Se gana 33 de Fe [ICON_PEACE] por cada Gran personaje que se gaste</Text>
 		</Replace>
 	</Language_ES_ES>
 	<Language_FR_FR>
@@ -137066,6 +137078,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Bonus [ICON_GOLD] d'or lors de la découverte d'une merveille naturelle. [ICON_CULTURE] Culture, [ICON_HAPPINESS_1] bonheur et bonus "merveille naturelle" de la case doublés.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>[ICON_GOLD] Or +67 la première fois que chaque ville se convertit à cette religion.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>Vous gagnez 33 [ICON_PEACE] foi chaque fois que vous utilisez un personnage illustre.</Text>
+		</Replace>
 	</Language_FR_FR>
 	<Language_IT_IT>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -140365,6 +140383,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				Bonus in [ICON_GOLD] Oro per la scoperta di una Meraviglia naturale. [ICON_CULTURE] Cultura, [ICON_HAPPINESS_1] Felicità e resa delle caselle che contengono una Meraviglia naturale sono tutte raddoppiate.
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>+67 [ICON_GOLD] Oro ogni volta che una città si converte per la prima volta a questa religione</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>Guadagni 33 [ICON_PEACE] Fede ogni volta che un Grande Personaggio viene consumato</Text>
 		</Replace>
 	</Language_IT_IT>
 	<Language_JA_JP>
@@ -143666,6 +143690,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				自然遺産の発見時に[ICON_GOLD]ゴールドのボーナスが得られる。自然遺産が生み出す[ICON_CULTURE]文化力、[ICON_HAPPINESS_1]幸福度、タイルの産出物が2倍になる。
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>都市が初めてこの宗教に改宗するたびに[ICON_GOLD]ゴールド+67</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>偉人を1人消費するたびに[ICON_PEACE]信仰力を33獲得</Text>
+		</Replace>
 	</Language_JA_JP>
 	<Language_KO_KR>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -146966,6 +146996,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				자연경관을 발견하면 [ICON_GOLD] 금을 얻습니다. 자연경관 타일이 생산하는 [ICON_CULTURE] 문화, [ICON_HAPPINESS_1] 행복 및 기타 생산 항목이 두 배로 증가합니다.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>처음으로 종교를 전파한 도시 하나당 [ICON_GOLD] 금이 67만큼 증가</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>위인을 소모할 때마다 [ICON_PEACE] 신앙을 33만큼 획득</Text>
+		</Replace>
 	</Language_KO_KR>
 	<Language_PL_PL>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -150265,6 +150301,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				Premia [ICON_GOLD] złota za odkrycie cudu natury. Premie od cudów natury obejmujące [ICON_CULTURE] kulturę, [ICON_HAPPINESS_1] zadowolenie i dochód z pól zostają podwojone.
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>+67 [ICON_GOLD], gdy każde z miast po raz pierwszy nawróci się na tę religię</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>+33 do [ICON_PEACE] wiary za każdą poświęconą wielką osobę</Text>
 		</Replace>
 	</Language_PL_PL>
 	<Language_RU_RU>
@@ -153655,6 +153697,12 @@ The ship has weather'd every rack; the prize we sought is won."
 				Награда [ICON_GOLD] золотом за обнаружение чуда природы. [ICON_CULTURE] Культура, [ICON_HAPPINESS_1] настроение и доход с клеток от чудес природы удваиваются.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>+67 [ICON_GOLD] каждый раз, когда какой-нибудь город принимает эту религию</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>Дает по 33 [ICON_PEACE] очков веры после каждого использования и исчезновения великого человека.</Text>
+		</Replace>
 	</Language_RU_RU>
 	<Language_ZH_Hant_HK>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -156954,6 +157002,12 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				發現自然奇觀時獲得[ICON_GOLD]金幣獎勵。自然奇觀提供的[ICON_CULTURE]文化值、[ICON_HAPPINESS_1]幸福度和產出物加倍。
 			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_INITIATION_RITES">
+			<Text>每座首次皈依該宗教的城市提供+67[ICON_GOLD]金幣</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_RELIQUARY">
+			<Text>每消耗一位偉人可獲得33點[ICON_PEACE]信仰值</Text>
 		</Replace>
 	</Language_ZH_Hant_HK>
 
