@@ -10241,8 +10241,13 @@ void CvMinorCivAI::DoTileImprovementGiftFromMajor(PlayerTypes eMajor, int iPlotX
 	pPlot->setImprovementType(eImprovement, eMajor);
 
 	// VFX
-	auto_ptr<ICvPlot1> pDllPlot(new CvDllPlot(pPlot));
-	gDLL->GameplayDoFX(pDllPlot.get());
+#ifdef KEK_IMPROVEMENT_GIFT_FX_FOR_GIVER
+	if(eMajor == GC.getGame().getActivePlayer())
+#endif
+	{
+		auto_ptr<ICvPlot1> pDllPlot(new CvDllPlot(pPlot));
+		gDLL->GameplayDoFX(pDllPlot.get());
+	}
 
 	const int iCost = GetGiftTileImprovementCost(eMajor);
 	GET_PLAYER(eMajor).GetTreasury()->LogExpenditure(GetPlayer()->GetMinorCivAI()->GetNamesListAsString(0), iCost,5);

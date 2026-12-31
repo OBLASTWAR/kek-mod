@@ -1163,6 +1163,10 @@ void CvGame::uninit()
 	m_iStartYear = 0;
 	m_iEstimateEndTurn = 0;
 	m_iDefaultEstimateEndTurn = 0;
+#ifdef KEK_RESET_MOVE_LOCK_ON_LOAD
+	m_bMPOrderedMoveOnTurnLoading = false;
+	m_bReceivedFirstMission = false;
+#endif
 	m_iTurnSlice = 0;
 	m_iCutoffSlice = 0;
 	m_iNumCities = 0;
@@ -3465,6 +3469,15 @@ void CvGame::handleAction(int iAction)
 								{
 									if(pPlot->getImprovementType() != NO_IMPROVEMENT && !(pPlot->getFeatureType() == FEATURE_FALLOUT && pBuildInfo->isFeatureRemove(FEATURE_FALLOUT)))
 									{
+#ifdef KEK_NO_CONFIRM_WHEN_IMPROVEMENT_STAYS
+										// A build without an improvement of its own only costs the old one when
+										// it removes the feature the old one needs (a lumber mill's forest)
+										CvImprovementEntry* pkOldImprovement = GC.getImprovementInfo(pPlot->getImprovementType());
+										const bool bRemovesFeature = pPlot->getFeatureType() != NO_FEATURE && pBuildInfo->isFeatureRemove(pPlot->getFeatureType());
+										const bool bImprovementStays = pBuildInfo->getImprovement() == NO_IMPROVEMENT &&
+											(pBuildInfo->IsRemoveRoute() || (bRemovesFeature && pkOldImprovement && !pkOldImprovement->IsRequiresFeature()));
+										if(!bImprovementStays)
+#endif
 										bShowConfirmPopup = true;
 									}
 								}
@@ -11931,7 +11944,7 @@ void CvGame::Write(FDataStream& kStream) const
 
 	CvInfosSerializationHelper::WriteHashedDataArray<SpecialUnitTypes, bool>(kStream, m_pabSpecialUnitValid, GC.getNumSpecialUnitInfos());
 
-	CvInfosSerializationHelper::WriteHashedDataArray<VictoryTypes, int>(kStream, m_ppaaiTeamVictoryRank, GC.getNUM_VICTORY_POINT_AWARDS(), GC.getNumSpecialUnitInfos());
+	CvInfosSerializationHelper::WriteHashedDataArray<VictoryTypes, int>(kStream, m_ppaaiTeamVictoryRank, GC.getNUM_VICTORY_POINT_AWARDS(), GC.getNumVictoryInfos());
 
 	kStream << m_aszDestroyedCities;
 	kStream << m_aszGreatPeopleBorn;

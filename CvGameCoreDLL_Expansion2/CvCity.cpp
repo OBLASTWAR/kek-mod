@@ -12076,6 +12076,9 @@ void CvCity::DoAcquirePlot(int iPlotX, int iPlotY)
 
 	GET_PLAYER(getOwner()).AddAPlot(pPlot);
 	pPlot->setOwner(getOwner(), GetID(), /*bCheckUnits*/ true, /*bUpdateResources*/ true);
+#ifdef KEK_UPDATE_FOG_ON_PLOT_ACQUISITION
+	GC.getMap().updateDeferredFog();
+#endif
 
 	DoUpdateCheapestPlotInfluence();
 }
