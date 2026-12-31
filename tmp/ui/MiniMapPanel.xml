@@ -45,6 +45,8 @@
 				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowYield" String="TXT_KEY_MAP_OPTIONS_YIELD_ICONS" />
 				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowGrid" String="TXT_KEY_MAP_OPTIONS_HEX_GRID" />
 				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="ShowTrade" String="TXT_KEY_MAP_OPTIONS_TRADE_ROUTES" />
+				<Box Anchor="C,T" Offset="0,5" Size="175,1" Color="Beige,120" />
+				<CheckBox Anchor="L,T"  TextAnchorSide="Right" Offset="0,0" TextOffset="40,0" IsChecked="0" ID="NewCityProdFocus" String="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS" ToolTip="TXT_KEY_KEK_NEW_CITY_PROD_FOCUS_TT" />
 				<Box Anchor="C,T" Size="210,1" Color="0,0,0,0" />
 			</Stack>
 		</Grid>

@@ -542,6 +542,29 @@ function OnRecommendationChecked( bIsChecked )
 end
 Controls.HideRecommendation:RegisterCheckHandler( OnRecommendationChecked );
 
+-------------------------------------------------
+-- KEK: "New cities: Production Focus". Off by default, kept on this computer for all games. The
+-- focus is set with the same order as a click in the city screen, so it is synced and works for
+-- every player on their own.
+-------------------------------------------------
+local g_KekUserData = Modding.OpenUserData( "KEK Mod Options", 1 );
+local g_NewCityProdFocus = g_KekUserData.GetValue( "NewCityProdFocus" ) == 1;
+Controls.NewCityProdFocus:SetCheck( g_NewCityProdFocus );
+Controls.NewCityProdFocus:RegisterCheckHandler( function( bIsChecked )
+	g_NewCityProdFocus = bIsChecked;
+	g_KekUserData.SetValue( "NewCityProdFocus", bIsChecked and 1 or 0 );
+end );
+
+GameEvents.PlayerCityFounded.Add( function( iPlayer, iX, iY )
+	if g_NewCityProdFocus and iPlayer == Game.GetActivePlayer() then
+		local pPlot = Map.GetPlot( iX, iY );
+		local pCity = pPlot and pPlot:GetPlotCity();
+		if pCity then
+			Network.SendSetCityAIFocus( pCity:GetID(), CityAIFocusTypes.CITY_AI_FOCUS_TYPE_PRODUCTION );
+		end
+	end
+end );
+
 ----------------------------------------------------------------        
 ----------------------------------------------------------------   
 function UpdateStrategicViewToggleTT()
