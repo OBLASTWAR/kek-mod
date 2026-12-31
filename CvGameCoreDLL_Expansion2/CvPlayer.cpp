@@ -5485,7 +5485,18 @@ void CvPlayer::DoUnitReset()
 		int iCitadelDamage;
 		if(pLoopUnit->IsNearEnemyCitadel(iCitadelDamage))
 		{
+#ifdef KEK_CITADEL_DEATH_NOTIFICATION
+			const bool bWasAlive = !pLoopUnit->IsDead();
+#endif
 			pLoopUnit->changeDamage(iCitadelDamage, NO_PLAYER, /*fAdditionalTextDelay*/ 0.5f);
+#ifdef KEK_CITADEL_DEATH_NOTIFICATION
+			if(bWasAlive && pLoopUnit->IsDead() && GetNotifications())
+			{
+				CvString strBuffer = GetLocalizedText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_ATTRITION", pLoopUnit->getNameKey());
+				Localization::String strSummary = Localization::Lookup("TXT_KEY_UNIT_LOST");
+				GetNotifications()->Add(NOTIFICATION_UNIT_DIED, strBuffer, strSummary.toUTF8(), pLoopUnit->getX(), pLoopUnit->getY(), (int)pLoopUnit->getUnitType(), GetID());
+			}
+#endif
 		}
 
 		// Finally (now that healing is done), restore movement points

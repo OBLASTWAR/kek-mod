@@ -1963,4 +1963,25 @@
 // deleted: that waits for animations, so its timing can differ between machines.
 #define KEK_END_TRADE_ROUTE_WITH_UNIT
 
+// Loading an MP save right after starting Civ could leave the one-move-while-loading
+// flags unset, and no unit would move until another player's order arrived.
+#define KEK_RESET_MOVE_LOCK_ON_LOAD
+
+// A tile improvement gifted to a city-state played its sound and effect for every
+// player. Now only for the player who gave it.
+#define KEK_IMPROVEMENT_GIFT_FX_FOR_GIVER
+
+// Fog around a bought tile or grown border cleared only at the next fog update.
+#define KEK_UPDATE_FOG_ON_PLOT_ACQUISITION
+
+// The text of a promotion that changes after combat showed up on unrevealed tiles.
+#define KEK_HIDE_PROMOTION_TEXT_IN_FOG
+
+// A unit killed by an enemy Citadel died without a notification.
+#define KEK_CITADEL_DEATH_NOTIFICATION
+
+// No "replace the improvement?" question when the improvement stays: removing a road,
+// or clearing a feature the improvement doesn't need.
+#define KEK_NO_CONFIRM_WHEN_IMPROVEMENT_STAYS
+
 #endif
