@@ -1996,4 +1996,17 @@
 // traded or bought cities, the player is asked as before. It can be annexed any time.
 #define KEK_AUTO_PUPPET_CONQUERED_CITY
 
+// A city that finished a build and went on to Research or Wealth got this turn's
+// production twice: in the build and again as science or gold.
+#define KEK_NO_PROCESS_YIELD_AFTER_BUILD
+
+// Things that can't be built any more leave the city queues at once after a plane is
+// bought or rebased (no air slot left), a building is sold or a city is annexed (national
+// wonders). Until now they kept their place, and their production, until the turn ended.
+#define KEK_CLEAN_QUEUE_AT_ONCE
+
+// Two players used a Great Prophet for the last religion: the one who picks later lost the
+// prophet for nothing. It comes back in the capital.
+#define KEK_RETURN_PROPHET_WHEN_BEATEN
+
 #endif

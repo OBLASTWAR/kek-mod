@@ -225,6 +225,9 @@ public:
 	int GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, PlayerTypes eWinningPlayer);
 
 	static void NotifyPlayer(PlayerTypes ePlayer, CvGameReligions::FOUNDING_RESULT eResult);
+#ifdef KEK_RETURN_PROPHET_WHEN_BEATEN
+	void ReturnProphetsOfBeatenFounders();
+#endif
 
 	// Public logging functions
 	CvString GetLogFileName() const;

@@ -5288,6 +5288,17 @@ void CvPlayer::doTurnPostDiplomacy()
 	GetTreasury()->DoGold();
 #endif
 
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	// Science and gold of this turn are in, from here the city screen shows the next turn's yield
+	{
+		int iLoop = 0;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->SetFinishedOrderThisTurn(false);
+		}
+	}
+#endif
+
 	GetEspionage()->DoTurn();
 
 	// Faith
@@ -15841,6 +15852,19 @@ void CvPlayer::ChangeGreatPeopleSpawnCounter(int iChange)
 
 //	--------------------------------------------------------------------------------
 /// Create a GreatPeople
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+/// Drop everything from this player's city queues that can't be built any more
+void CvPlayer::CleanUpCityQueues()
+{
+	int iLoop = 0;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->CleanUpQueue();
+	}
+}
+#endif
+
+//	--------------------------------------------------------------------------------
 void CvPlayer::DoSpawnGreatPerson(PlayerTypes eMinor)
 {
 	CvAssertMsg(eMinor >= MAX_MAJOR_CIVS, "eMinor is expected to be non-negative (invalid Index)");

@@ -259,6 +259,9 @@ CvCity::CvCity() :
 	, m_aiYieldRank("CvCity::m_aiYieldRank", m_syncArchive)
 	, m_abYieldRankValid("CvCity::m_abYieldRankValid", m_syncArchive)
 	, m_bOwedCultureBuilding(false)
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	, m_bFinishedOrderThisTurn(false)
+#endif
 #ifdef OWED_FOOD_BUILDING
 	, m_bOwedFoodBuilding(false)
 #endif
@@ -752,6 +755,9 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_bIndustrialRouteToCapital = false;
 	m_bFeatureSurrounded = false;
 	m_bOwedCultureBuilding = false;
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	m_bFinishedOrderThisTurn = false;
+#endif
 #ifdef OWED_FOOD_BUILDING
 	m_bOwedFoodBuilding = false;
 #endif
@@ -9442,6 +9448,11 @@ void CvCity::DoAnnex()
 
 	GET_PLAYER(getOwner()).DoUpdateNextPolicyCost();
 
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+	// Annexing can make a national wonder in another city impossible
+	GET_PLAYER(getOwner()).CleanUpCityQueues();
+#endif
+
 	DLLUI->setDirty(CityInfo_DIRTY_BIT, true);
 	DLLUI->setDirty(GameData_DIRTY_BIT, true);
 }
@@ -10320,7 +10331,12 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 
 	int iProcessYield = 0;
 
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	// This turn's production already went into the build that just finished
+	if(getProductionToYieldModifier(eIndex) != 0 && !m_bFinishedOrderThisTurn)
+#else
 	if(getProductionToYieldModifier(eIndex) != 0)
+#endif
 	{
 		CvAssertMsg(eIndex != YIELD_PRODUCTION, "GAMEPLAY: should not be trying to convert Production into Production via process.");
 
@@ -13783,6 +13799,13 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 					kPlayer.ChangeNumTrainedUnits(1);
 				}
 #endif
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+				// A bought plane can take the city's last air slot
+				if (pUnit->getDomainType() == DOMAIN_AIR)
+				{
+					CleanUpQueue();
+				}
+#endif
 			}
 		}
 		else if(eBuildingType >= 0)
@@ -14627,6 +14650,9 @@ void CvCity::doProduction(bool bAllowNoProduction)
 		if(getProduction() >= getProductionNeeded() && !isProductionProcess())
 		{
 			popOrder(0, true, true);
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+			m_bFinishedOrderThisTurn = true;
+#endif
 		}
 	}
 	else

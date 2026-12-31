@@ -6818,6 +6818,14 @@ bool CvUnit::rebase(int iX, int iY)
 
 	setXY(pTargetPlot->getX(), pTargetPlot->getY(), false, bShow, false);
 
+#ifdef KEK_CLEAN_QUEUE_AT_ONCE
+	// The rebased plane can take the city's last air slot
+	if(pTargetPlot->getPlotCity() != NULL)
+	{
+		pTargetPlot->getPlotCity()->CleanUpQueue();
+	}
+#endif
+
 	return true;
 }
 

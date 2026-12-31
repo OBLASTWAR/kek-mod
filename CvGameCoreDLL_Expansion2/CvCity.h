@@ -533,6 +533,9 @@ public:
 	bool isDrafted() const;
 	void setDrafted(bool bNewValue);
 
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	void SetFinishedOrderThisTurn(bool bValue) { m_bFinishedOrderThisTurn = bValue; }
+#endif
 	bool IsOwedCultureBuilding() const;
 	void SetOwedCultureBuilding(bool bNewValue);
 
@@ -982,6 +985,9 @@ protected:
 	CvString m_strName;
 
 	bool m_bOwedCultureBuilding;
+#ifdef KEK_NO_PROCESS_YIELD_AFTER_BUILD
+	bool m_bFinishedOrderThisTurn; // only set inside the owner's turn step, so never saved
+#endif
 #ifdef OWED_FOOD_BUILDING
 	bool m_bOwedFoodBuilding;
 #endif
