@@ -436,6 +436,23 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 			-- Their Strength
 			Controls.TheirStrengthValue:SetText( Locale.ToNumber(iTheirStrength / 100, "#.##") );
 			
+			-- KEK: fighting at home or abroad, and near cities of our religion
+			local tTerritoryBonuses = {};
+			if (pToPlot:IsFriendlyTerritory(iMyPlayer)) then
+				tTerritoryBonuses["TXT_KEY_EUPANEL_FIGHT_AT_HOME_BONUS"] = pMyUnit:GetFriendlyLandsModifier();
+				tTerritoryBonuses["TXT_KEY_EUPANEL_FRIENDLY_CITY_BELIEF_BONUS"] = pMyPlayer:GetFoundedReligionFriendlyCityCombatMod(pToPlot);
+			else
+				tTerritoryBonuses["TXT_KEY_EUPANEL_OUTSIDE_HOME_BONUS"] = pMyUnit:GetOutsideFriendlyLandsModifier();
+				tTerritoryBonuses["TXT_KEY_EUPANEL_ENEMY_CITY_BELIEF_BONUS"] = pMyPlayer:GetFoundedReligionEnemyCityCombatMod(pToPlot);
+			end
+			for strBonusKey, iBonus in pairs(tTerritoryBonuses) do
+				if (iBonus ~= 0) then
+					controlTable = g_MyCombatDataIM:GetInstance();
+					controlTable.Text:LocalizeAndSetText( strBonusKey );
+					controlTable.Value:SetText( GetFormattedText(strText, iBonus, true, true) );
+				end
+			end
+
 			-- City Attack bonus
 			local iModifier = pMyUnit:CityAttackModifier();
 			if (iModifier ~= 0) then
@@ -682,7 +699,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				if (pTheirUnit:IsEmbarked()) then
 					iTheirStrength = pTheirUnit:GetEmbarkedUnitDefense();
 				else
-					iTheirStrength = pTheirUnit:GetMaxRangedCombatStrength(pMyUnit, nil, false, true);
+					iTheirStrength = pTheirUnit:GetMaxRangedCombatStrength(pMyUnit, nil, false, false);
 				end
 				
 				if (iTheirStrength == 0 or pTheirUnit:GetDomainType() == DomainTypes.DOMAIN_SEA or pTheirUnit:IsRangedSupportFire()) then
@@ -1211,14 +1228,15 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 				end
 				
-				if (pToPlot:IsHills()) then
-					iModifier = pMyUnit:TerrainAttackModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
-					if (iModifier ~= 0) then
-						controlTable = g_MyCombatDataIM:GetInstance();
-						local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
-						controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus  );
-						controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-					end
+			end
+			-- KEK: the hill counts under a forest or jungle too
+			if (pToPlot:IsHills()) then
+				iModifier = pMyUnit:TerrainAttackModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
+				if (iModifier ~= 0) then
+					controlTable = g_MyCombatDataIM:GetInstance();
+					local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
+					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_ATTACK_INTO_BONUS", terrainTypeBonus  );
+					controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 				end
 			end
 			
@@ -1588,14 +1606,15 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 						controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 					end
 					
-					if (pToPlot:IsHills()) then
-						iModifier = pTheirUnit:TerrainDefenseModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
-						if (iModifier ~= 0) then
-							controlTable = g_TheirCombatDataIM:GetInstance();
-							local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
-							controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_DEFENSE_TERRAIN", terrainTypeBonus  );
-							controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
-						end
+				end
+				-- KEK: the hill counts under a forest or jungle too
+				if (pToPlot:IsHills()) then
+					iModifier = pTheirUnit:TerrainDefenseModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
+					if (iModifier ~= 0) then
+						controlTable = g_TheirCombatDataIM:GetInstance();
+						local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
+						controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_DEFENSE_TERRAIN", terrainTypeBonus  );
+						controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 					end
 				end
 				
@@ -1951,14 +1970,15 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 			end
 			
-			if (theirPlot:IsHills()) then
-				iModifier = theirUnit:TerrainDefenseModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
-				if (iModifier ~= 0) then
-					controlTable = g_TheirCombatDataIM:GetInstance();
-					local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
-					controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_DEFENSE_TERRAIN", terrainTypeBonus  );
-					controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
-				end
+		end
+		-- KEK: the hill counts under a forest or jungle too
+		if (theirPlot:IsHills()) then
+			iModifier = theirUnit:TerrainDefenseModifier(GameInfo.Terrains["TERRAIN_HILL"].ID);
+			if (iModifier ~= 0) then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				local terrainTypeBonus = Locale.ConvertTextKey( GameInfo.Terrains["TERRAIN_HILL"].Description );
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_BONUS_DEFENSE_TERRAIN", terrainTypeBonus  );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 			end
 		end
 		

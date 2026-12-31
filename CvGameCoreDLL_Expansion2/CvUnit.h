@@ -467,6 +467,9 @@ public:
 	int GetBaseCombatStrengthConsideringDamage() const;
 
 	int GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot* pBattlePlot, bool bIgnoreUnitAdjacency) const;
+#if defined(KEK_RANGED_DEFENDER_TERRITORY_BONUS) || defined(KEK_RANGED_CITY_ATTACK_TERRITORY_BONUS)
+	int GetTerritoryCombatModifier(const CvPlot* pBattlePlot) const;
+#endif
 	int GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot, const CvUnit* pDefender) const;
 	int GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker, bool bFromRangedAttack = false) const;
 	int GetEmbarkedUnitDefense() const;

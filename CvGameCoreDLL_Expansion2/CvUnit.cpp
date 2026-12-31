@@ -11152,6 +11152,13 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 			{
 				iTempModifier = featureAttackModifier(pToPlot->getFeatureType());
 				iModifier += iTempModifier;
+#ifdef KEK_HILL_BONUS_UNDER_FEATURE
+				// The hill counts under a forest or jungle too
+				if(pToPlot->isHills())
+				{
+					iModifier += terrainAttackModifier(TERRAIN_HILL);
+				}
+#endif
 			}
 			// No Feature - Use Terrain Attack Mod
 			else
@@ -11310,6 +11317,13 @@ int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker
 		{
 			iTempModifier = featureDefenseModifier(pInPlot->getFeatureType());
 			iModifier += iTempModifier;
+#ifdef KEK_HILL_BONUS_UNDER_FEATURE
+			// The hill counts under a forest or jungle too
+			if(pInPlot->isHills())
+			{
+				iModifier += terrainDefenseModifier(TERRAIN_HILL);
+			}
+#endif
 		}
 		// No Feature - use Terrain Defense Mod
 		else
@@ -11417,6 +11431,37 @@ int CvUnit::GetBaseRangedCombatStrength() const
 
 
 //	--------------------------------------------------------------------------------
+#if defined(KEK_RANGED_DEFENDER_TERRITORY_BONUS) || defined(KEK_RANGED_CITY_ATTACK_TERRITORY_BONUS)
+/// Combat bonuses for fighting on this plot at home or abroad, and near cities of the religion this
+/// player founded. Same rules as in GetGenericMaxStrengthModifier.
+int CvUnit::GetTerritoryCombatModifier(const CvPlot* pBattlePlot) const
+{
+	if(pBattlePlot == NULL)
+		return 0;
+
+	const bool bFriendly = pBattlePlot->IsFriendlyTerritory(getOwner());
+	int iModifier = bFriendly ? getFriendlyLandsModifier() : getOutsideFriendlyLandsModifier();
+
+	const CvCity* pPlotCity = pBattlePlot->getWorkingCity();
+	if(pPlotCity != NULL && (bFriendly || atWar(getTeam(), pPlotCity->getTeam())))
+	{
+		CvGameReligions* pReligions = GC.getGame().GetGameReligions();
+		const ReligionTypes eReligion = pPlotCity->GetCityReligions()->GetReligiousMajority();
+		if(eReligion != NO_RELIGION && eReligion == pReligions->GetFounderBenefitsReligion(getOwner()))
+		{
+			const CvReligion* pCityReligion = pReligions->GetReligion(eReligion, pPlotCity->getOwner());
+			if(pCityReligion)
+			{
+				iModifier += bFriendly ? pCityReligion->m_Beliefs.GetCombatModifierFriendlyCities() : pCityReligion->m_Beliefs.GetCombatModifierEnemyCities();
+			}
+		}
+	}
+
+	return iModifier;
+}
+
+//	--------------------------------------------------------------------------------
+#endif
 int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* pCity, bool bAttacking, bool bForRangedAttack) const
 {
 	VALIDATE_OBJECT
@@ -11514,6 +11559,11 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		// Domain modifier VS other unit
 		iModifier += domainModifier(pOtherUnit->getDomainType());
 
+#ifdef KEK_RANGED_ATTACK_BONUSES_ONLY_ATTACKING
+		// Volley and the bonus against wounded units are attack bonuses
+		if(bAttacking)
+		{
+#endif
 		// Bonus VS fortified
 		if(pOtherUnit->getFortifyTurns() > 0)
 			iModifier += attackFortifiedModifier();
@@ -11521,6 +11571,9 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		// Bonus VS wounded
 		if(pOtherUnit->getDamage() > 0)
 			iModifier += attackWoundedModifier();
+#ifdef KEK_RANGED_ATTACK_BONUSES_ONLY_ATTACKING
+		}
+#endif
 
 		// Bonus against city states?
 		if(GET_PLAYER(pOtherUnit->getOwner()).isMinorCiv())
@@ -11579,6 +11632,16 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			// Rough Ground
 			if(pTargetPlot->isRoughGround())
 				iModifier += roughRangedAttackModifier();
+
+#ifdef KEK_RANGED_TERRAIN_ATTACK_BONUS
+			// Terrain and feature bonuses count for the tile shot at, as they do in melee (Altitude Training)
+			if(pTargetPlot->getFeatureType() != NO_FEATURE)
+				iModifier += featureAttackModifier(pTargetPlot->getFeatureType());
+			else
+				iModifier += terrainAttackModifier(pTargetPlot->getTerrainType());
+			if(pTargetPlot->isHills())
+				iModifier += terrainAttackModifier(TERRAIN_HILL);
+#endif
 
 			// Bonus for fighting in one's lands
 			if(pTargetPlot->IsFriendlyTerritory(getOwner()))
@@ -11663,6 +11726,11 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 		{
 			iModifier += pTraits->GetCityStateCombatModifier();
 		}
+
+#ifdef KEK_RANGED_CITY_ATTACK_TERRITORY_BONUS
+		// Just War and Foreign Lands, as in melee
+		iModifier += GetTerritoryCombatModifier(pCity->plot());
+#endif
 	}
 
 	// Ranged attack mod
@@ -11687,6 +11755,11 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			iModifier += iTempModifier;
 
 		iModifier += getDefenseModifier();
+
+#ifdef KEK_RANGED_DEFENDER_TERRITORY_BONUS
+		// Here, not with the other unit's bonuses: a city that shoots passes no unit
+		iModifier += GetTerritoryCombatModifier(plot());
+#endif
 	}
 
 	// Unit can't drop below 10% strength
@@ -11749,7 +11822,12 @@ int CvUnit::GetAirCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bInc
 			iDefenderStrength = pDefender->GetEmbarkedUnitDefense();
 		}
 		// Use Ranged combat value for defender, UNLESS it's a boat
+#ifdef KEK_IMPI_AIR_DEFENSE
+		// ... or an Impi (ranged support)
+		else if(!pDefender->isRangedSupportFire() && pDefender->GetMaxRangedCombatStrength(this, /*pCity*/ NULL, false, /*bForRangedAttack*/ false) > 0 && !pDefender->getDomainType() == DOMAIN_SEA)
+#else
 		else if(pDefender->GetMaxRangedCombatStrength(this, /*pCity*/ NULL, false, /*bForRangedAttack*/ false) > 0 && !pDefender->getDomainType() == DOMAIN_SEA)
+#endif
 #else
 		// Use Ranged combat value for defender, UNLESS it's a boat
 		if(pDefender->GetMaxRangedCombatStrength(this, /*pCity*/ NULL, false, /*bForRangedAttack*/ false) > 0 && !pDefender->getDomainType() == DOMAIN_SEA)

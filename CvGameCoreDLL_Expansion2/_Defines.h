@@ -2010,4 +2010,22 @@
 // prophet for nothing. It comes back in the capital.
 #define KEK_RETURN_PROPHET_WHEN_BEATEN
 
+// Combat rules, 2.10. These change vanilla numbers.
+// A promotion's hill bonus was lost when the hill had a forest or jungle (Ski Infantry,
+// Altitude Training). Melee, attack and defence.
+#define KEK_HILL_BONUS_UNDER_FEATURE
+// Kilimanjaro fix: Altitude Training did nothing for units that shoot. Terrain and feature
+// attack bonuses now count for the tile shot at.
+#define KEK_RANGED_TERRAIN_ATTACK_BONUS
+// Ranged units being shot at get their territory and religion bonuses (Himeji Castle,
+// Defender of the Faith), as every unit does in melee.
+#define KEK_RANGED_DEFENDER_TERRITORY_BONUS
+// A ranged unit being shot at used its own bonuses against fortified and wounded units
+// (Volley) to defend itself. They count for attacks only.
+#define KEK_RANGED_ATTACK_BONUSES_ONLY_ATTACKING
+// Ranged attacks on cities get Just War and Foreign Lands, as melee attacks do.
+#define KEK_RANGED_CITY_ATTACK_TERRITORY_BONUS
+// The Impi defended against aircraft with its weak spear throw instead of its strength.
+#define KEK_IMPI_AIR_DEFENSE
+
 #endif
