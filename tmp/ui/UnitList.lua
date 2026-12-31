@@ -150,7 +150,8 @@ function UpdateDisplay()
         -- Status field
         local buildType = unit:GetBuildType();
         local activityType = unit:GetActivityType();
-        local pCity = unit:GetPlot():GetPlotCity();
+        local pUnitPlot = unit:GetPlot();	-- nil while the unit is being removed
+        local pCity = pUnitPlot and pUnitPlot:GetPlotCity();
         if( unit:GetDomainType() == DomainTypes.DOMAIN_AIR and pCity ~= nil ) then
             sortEntry.status = pCity:GetName();
             instance.Status:SetHide( false );
@@ -187,11 +188,11 @@ function UpdateDisplay()
 			sortEntry.status = "TXT_KEY_MISSION_SLEEP";
 			instance.Status:SetHide( false );
 			
-        elseif( buildType ~= -1) then -- this is a worker who is actively building something
+        elseif( buildType ~= -1 and pUnitPlot ) then -- this is a worker who is actively building something
     		local thisBuild = GameInfo.Builds[buildType];
     		local civilianUnitStr = Locale.ConvertTextKey(thisBuild.Description);
-    		local iTurnsLeft = unit:GetPlot():GetBuildTurnsLeft(buildType, 0, 0);	
-    		local iTurnsTotal = unit:GetPlot():GetBuildTurnsTotal(buildType);	
+    		local iTurnsLeft = pUnitPlot:GetBuildTurnsLeft(buildType, 0, 0);	
+    		local iTurnsTotal = pUnitPlot:GetBuildTurnsTotal(buildType);	
     		if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
     			civilianUnitStr = civilianUnitStr.." ("..tostring(iTurnsLeft)..")";
     		end
@@ -366,60 +367,45 @@ Events.OpenInfoCorner.Add( OnOpenInfoCorner );
 
     
 -------------------------------------------------
--- NEW: expandable Unit List size
+-- expandable Unit List size: drag the bottom edge
 -------------------------------------------------
-local EUI_options = Modding.OpenUserData( "Enhanced User Interface Options", 1);
-local iUnitListSizeY = EUI_options.GetValue( "DB_iUnitListSizeY" );
-if iUnitListSizeY ~= nil then
-    local w, h = UIManager:GetScreenSizeVal();
-    local y1 = math.max( math.min( iUnitListSizeY, h - 200 ), 200 );
-    local y2 = y1 - 145;
-    Controls.MainGrid:SetSizeY(y1);
-    Controls.ScrollPanel:SetSizeY(y2);
+local LIST_CHROME_Y = 145;	-- header, footer and frame around the scroll panel
+local MIN_LIST_Y = 200;
+local EUI_options = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 
-    Controls.MilitaryStack:CalculateSize();
-    Controls.MilitaryStack:ReprocessAnchoring();
-    Controls.CivilianStack:CalculateSize();
-    Controls.CivilianStack:ReprocessAnchoring();
-    Controls.MainStack:CalculateSize();
-    Controls.MainStack:ReprocessAnchoring();
-    Controls.ScrollPanel:CalculateInternalSize();
-    Controls.ScrollPanel:ReprocessAnchoring();
+function SetListSize( iSizeY )
+	local _, iScreenY = UIManager:GetScreenSizeVal();
+	iSizeY = math.floor( math.max( math.min( iSizeY, iScreenY - 200 ), MIN_LIST_Y ) );
+	Controls.MainGrid:SetSizeY( iSizeY );
+	Controls.MainGrid:ReprocessAnchoring();
+	Controls.ScrollPanel:SetSizeY( iSizeY - LIST_CHROME_Y );
+	Controls.ScrollPanel:CalculateInternalSize();
+	Controls.ScrollPanel:ReprocessAnchoring();
+	return iSizeY;
 end
 
-local timeSinceLastDBWrite = 0;
-function OnEditVerticalSize(v)
-    if Controls.VerticalSizeDragArea:HasMouseOver() then
-        local w, h = UIManager:GetScreenSizeVal();
-        local dx, dy = UIManager:GetMouseDelta();
-        local y1 = math.max( math.min( Controls.MainGrid:GetSizeY() - dy, h - 200 ), 200 );
-        local y2 = y1 - 145;
-        Controls.MainGrid:SetSizeY(y1);
-        Controls.ScrollPanel:SetSizeY(y2);
-        if os.clock() - timeSinceLastDBWrite > 0.1 then  -- 0.1s cooldown for DB access
-            EUI_options.SetValue( "DB_iUnitListSizeY", y1 );
-            timeSinceLastDBWrite = os.clock();
-        end
+local iDragFromSize, iDragFromMouse;
+function OnDragUpdate()
+	local _, iMouseY = UIManager:GetMousePos();
+	if( Controls.VerticalSizeDragArea:IsTrackingLeftMouseButton() ) then
+		if( iDragFromSize == nil ) then
+			iDragFromSize, iDragFromMouse = Controls.MainGrid:GetSizeY(), iMouseY;
+		end
+		SetListSize( iDragFromSize + iMouseY - iDragFromMouse );
+	else
+		if( iDragFromSize ~= nil ) then	-- let go: remember the size
+			iDragFromSize = nil;
+			EUI_options.SetValue( "DB_iUnitListSizeY", Controls.MainGrid:GetSizeY() );
+		end
+		if( not Controls.VerticalSizeDragArea:HasMouseOver() ) then
+			UIManager:SetUICursor( 0 );
+			ContextPtr:ClearUpdate();
+		end
+	end
+end
+Controls.VerticalSizeDragArea:RegisterCallback( Mouse.eMouseEnter, function()
+	UIManager:SetUICursor( 15 );
+	ContextPtr:SetUpdate( OnDragUpdate );
+end );
 
-        Controls.MilitaryStack:CalculateSize();
-        Controls.MilitaryStack:ReprocessAnchoring();
-        Controls.CivilianStack:CalculateSize();
-        Controls.CivilianStack:ReprocessAnchoring();
-        Controls.MainStack:CalculateSize();
-        Controls.MainStack:ReprocessAnchoring();
-        Controls.ScrollPanel:CalculateInternalSize();
-        Controls.ScrollPanel:ReprocessAnchoring();
-    end
-end
-function OnMouseEnterDragArea()
-    UIManager:SetUICursor(15);
-    return true;
-end
-function OnMouseExitDragArea()
-    UIManager:SetUICursor(0);
-    return true;
-end
-
-Controls.VerticalSizeDragArea:RegisterSliderCallback( OnEditVerticalSize );
-Controls.VerticalSizeDragArea:RegisterCallback( Mouse.eMouseEnter, OnMouseEnterDragArea );
-Controls.VerticalSizeDragArea:RegisterCallback( Mouse.eMouseExit, OnMouseExitDragArea );
+SetListSize( EUI_options.GetValue( "DB_iUnitListSizeY" ) or Controls.MainGrid:GetSizeY() );
