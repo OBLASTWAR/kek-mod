@@ -109,7 +109,7 @@ CvGame::CvGame() :
 	, m_bFOW(true)
 #ifdef REVEAL_MAP_GAME_OVER
 	, m_bEndGameView(false)
-	, m_bOtherHumanSeen(false)
+	, m_uiLastOtherHumans(0)
 #endif
 	, m_bArchaeologyTriggered(false)
 	, m_lastTurnAICivsProcessed(-1)
@@ -1173,7 +1173,7 @@ void CvGame::uninit()
 #endif
 #ifdef REVEAL_MAP_GAME_OVER
 	m_bEndGameView = false;
-	m_bOtherHumanSeen = false;
+	m_uiLastOtherHumans = 0;
 #endif
 	m_iTurnSlice = 0;
 	m_iCutoffSlice = 0;
@@ -6119,21 +6119,49 @@ bool CvGame::isEndGameView() const
 // The view must not help anyone spy on a game that others still play. "Game over" alone is not
 // enough: a killed player's own machine is over while the rest play on, and so is a save someone
 // loads alone and retires from. It takes a result (setWinner, the same on every machine) and
-// another human who was connected since this game was started or loaded here.
+// other humans in it, see isEndGameViewAllowed.
 void CvGame::updateOtherHumanSeen()
 {
-	if(m_bOtherHumanSeen || !isNetworkMultiPlayer())
+	if(!isNetworkMultiPlayer())
 		return;
 
+	unsigned int uiOthers = 0;
 	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
 		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
 		if((PlayerTypes)iI != getActivePlayer() && kPlayer.isHuman() && !kPlayer.isObserver() && kPlayer.isConnected())
 		{
-			m_bOtherHumanSeen = true;
-			return;
+			uiOthers |= 1u << iI;
 		}
 	}
+	// nobody else connected (any more): keep who was there last
+	if(uiOthers != 0)
+		m_uiLastOtherHumans = uiOthers;
+}
+
+//	--------------------------------------------------------------------------------
+// A player who left (IRR, disconnect) keeps a copy of the running game, is its host, and could kick
+// everyone there and end it with a scrap. So another human has to be connected when the result comes,
+// or the last ones who were have been eliminated (a won 1v1: the loser is dropped right away).
+bool CvGame::isEndGameViewAllowed()
+{
+	if(!isNetworkMultiPlayer())
+		return false;
+
+	updateOtherHumanSeen();
+	if(m_uiLastOtherHumans == 0)
+		return false;
+
+	bool bAllEliminated = true;
+	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if((PlayerTypes)iI != getActivePlayer() && kPlayer.isHuman() && !kPlayer.isObserver() && kPlayer.isConnected())
+			return true;
+		if((m_uiLastOtherHumans & (1u << iI)) != 0 && kPlayer.isAlive())
+			bAllEliminated = false;
+	}
+	return bAllEliminated;
 }
 
 //	--------------------------------------------------------------------------------
@@ -6563,7 +6591,7 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 		{
 			CvHttp_OnGameEnd();
 #ifdef REVEAL_MAP_GAME_OVER
-			m_bEndGameView = m_bOtherHumanSeen;
+			m_bEndGameView = m_bEndGameView || isEndGameViewAllowed();
 #endif
 		}
 

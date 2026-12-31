@@ -324,6 +324,7 @@ public:
 #ifdef REVEAL_MAP_GAME_OVER
 	bool isEndGameView() const;
 	void updateOtherHumanSeen();
+	bool isEndGameViewAllowed();
 	void revealMapAtGameEnd();
 #endif
 	void setDebugMode(bool bDebugMode);
@@ -790,7 +791,7 @@ protected:
 	bool m_bFOW;
 #ifdef REVEAL_MAP_GAME_OVER
 	bool m_bEndGameView;    // not saved, see updateOtherHumanSeen
-	bool m_bOtherHumanSeen; // not saved
+	unsigned int m_uiLastOtherHumans; // not saved: the other humans connected when there last were any
 #endif
 
 	// slewis - tutorial values
