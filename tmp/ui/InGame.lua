@@ -122,8 +122,59 @@ function( wParam, lParam )
     elseif ( wParam == g_KeyMap[GameInfoActions[ToggleGrid].HotKeyVal] ) then
 		UI.ToggleGridVisibleMode();
 		return true;
+    elseif ( wParam == 88 and not UIManager:GetControl() and not UIManager:GetAlt() and not UIManager:GetShift() ) then	-- X
+		SendMapPing();
+		return true;
     end
     return false;
+end
+
+-- KEK map ping: X marks the tile under the mouse for everyone, or for the team in teamers.
+-- The DLL decides who sees it (KekShowMapPing).
+local PING_SECONDS = 4;
+local PING_WAIT = 0.5;	-- seconds between two pings of one player
+local g_Pings = {};		-- player -> { hex, color, left }: one ping per player at a time
+local g_LastPing = {};
+local g_LastPingSent = -PING_WAIT;
+
+function SendMapPing()
+	local plot = Map.GetPlot( UI.GetMouseOverHex() );
+	if plot == nil or not PreGame.IsMultiplayerGame() or not plot:IsRevealed( Game.GetActiveTeam(), false ) or os.clock() - g_LastPingSent < PING_WAIT then
+		return;
+	end
+	g_LastPingSent = os.clock();
+	Network.SendGiftUnit( plot:GetX() * 65536 + plot:GetY(), -13 );
+end
+
+local function OnMapPing( playerID, x, y )
+	local now = os.clock();
+	if g_LastPing[playerID] ~= nil and now - g_LastPing[playerID] < PING_WAIT / 2 then
+		return;
+	end
+	g_LastPing[playerID] = now;
+	local _, color = Players[playerID]:GetPlayerColors();
+	g_Pings[playerID] = { hex = ToHexFromGrid( Vector2( x, y ) ), color = color, left = PING_SECONDS };
+	if playerID ~= Game.GetActivePlayer() then
+		Events.GameplayAlertMessage( Locale.ConvertTextKey( "TXT_KEY_KEK_MAP_PING", Players[playerID]:GetName() ) );
+	end
+end
+GameEvents.KekMapPing.Add( OnMapPing );
+
+function UpdateMapPings( fDTime )
+	if next( g_Pings ) == nil then
+		return;
+	end
+	Events.ClearHexHighlightStyle( "KekPing" );
+	for playerID, ping in pairs( g_Pings ) do
+		ping.left = ping.left - fDTime;
+		if ping.left <= 0 then
+			g_Pings[playerID] = nil;
+		else
+			-- two blinks a second, fading out over the last second
+			local alpha = ( 0.6 + 0.4 * math.cos( ping.left * 4 * math.pi ) ) * math.min( 1, ping.left );
+			Events.SerialEventHexHighlight( ping.hex, true, Vector4( ping.color.x, ping.color.y, ping.color.z, alpha ), "KekPing" );
+		end
+	end
 end
 
 -- add all of the Interface Mode specific handling
@@ -1036,6 +1087,7 @@ Events.SerialEventUnitDestroyed.Add( OnUnitDestroyed );
 ----------------------------------------------------------------        
 ----------------------------------------------------------------        
 function OnUpdate(fDTime)
+	UpdateMapPings( fDTime );
 
 	if #alertTable > 0 then
 		for i, v in ipairs( alertTable ) do
