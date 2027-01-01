@@ -39,6 +39,26 @@ bool KekHasGameForMessage(PlayerTypes ePlayer, const char* szMessage)
 #define KEK_IGNORE_WITHOUT_GAME(ePlayer, szMessage) ((void)0)
 #endif
 
+namespace
+{
+// The unit a player's order is for, NULL if it is gone. A killed unit counts as gone.
+CvUnit* KekGetOrderedUnit(PlayerTypes ePlayer, int iUnitID, const char* szMessage)
+{
+	CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
+#ifdef KEK_IGNORE_ORDERS_FOR_DEAD_UNITS
+	if (pkUnit != NULL && pkUnit->isDelayedDeath())
+	{
+		FILogFileMgr* pLogMgr = FILogFileMgr::PeekInstance();
+		FILogFile* pLog = pLogMgr ? pLogMgr->GetLog("kek_sync.log", FILogFile::kDontTimeStamp) : NULL;
+		if (pLog)
+			pLog->Msg("turn %d: ignored %s from player %d: unit %d is dead", GC.getGame().getGameTurn(), szMessage, (int)ePlayer, iUnitID);
+		return NULL;
+	}
+#endif
+	return pkUnit;
+}
+}
+
 CvDllNetMessageHandler::CvDllNetMessageHandler()
 {
 }
@@ -100,8 +120,7 @@ void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitI
 #ifdef KEK_ORDER_SAFE_RAND
 	CvKekRandScope kRandScope((int)ePlayer);
 #endif
-	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseAutoMission");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -128,7 +147,7 @@ void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iO
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	vArgs.push_back(iOptionChosen);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseBarbarianRansom");
 	int iUnitType = -1;
 	if (pkUnit)
 	{
@@ -154,7 +173,7 @@ void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iO
 	// Abandon Unit
 	else if(iOptionChosen == 1)
 	{
-		CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+		CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseBarbarianRansom");
 		if(pkUnit != NULL)
 			pkUnit->kill(true, BARBARIAN_PLAYER);
 	}
@@ -453,7 +472,7 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 	CvKekRandScope kRandScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseDestroyUnit");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -525,7 +544,7 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 	CvKekRandScope kRandScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseDoCommand");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -1379,7 +1398,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 #if defined(TURN_TIMER_RESET_BUTTON) || defined(TURN_TIMER_PAUSE_BUTTON) || defined(EG_REPLAYDATASET_NUMTIMESOPENEDDEMOGRAPHICS) || defined(EG_REPLAYDATASET_TIMESENTEREDCITYSCREEN)
 	{
 #endif
-		CvUnit* pkUnit = GET_PLAYER(ePlayer).getUnit(iUnitID);
+		CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseGiftUnit");
 #ifdef REPLAY_EVENTS
 		int iUnitType = -1;
 		if (pkUnit)
@@ -1651,7 +1670,7 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 	CvUnit::dispatchingNetMessage(true);
 
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponsePushMission");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -1788,7 +1807,7 @@ void CvDllNetMessageHandler::ResponseGoodyChoice(PlayerTypes ePlayer, int iPlotX
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvPlot* pPlot = GC.getMap().plot(iPlotX, iPlotY);
-	CvUnit* pUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseGoodyChoice");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	vArgs.push_back(iPlotX);
@@ -1868,8 +1887,7 @@ void CvDllNetMessageHandler::ResponseRenameUnit(PlayerTypes ePlayer, int iUnitID
 #ifdef KEK_ORDER_SAFE_RAND
 	CvKekRandScope kRandScope((int)ePlayer);
 #endif
-	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseRenameUnit");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -2040,8 +2058,7 @@ void CvDllNetMessageHandler::ResponseReturnCivilian(PlayerTypes ePlayer, PlayerT
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	vArgs.push_back(eToPlayer);
-	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseReturnCivilian");
 	int iUnitType = -1;
 	if (pkUnit)
 	{
@@ -2051,7 +2068,8 @@ void CvDllNetMessageHandler::ResponseReturnCivilian(PlayerTypes ePlayer, PlayerT
 	vArgs.push_back(bReturn);
 	GC.getGame().addReplayEvent(REPLAYEVENT_ReturnCivilian, ePlayer, vArgs);
 #endif
-	GET_PLAYER(ePlayer).DoCivilianReturnLogic(bReturn, eToPlayer, iUnitID);
+	if (KekGetOrderedUnit(ePlayer, iUnitID, "ResponseReturnCivilian") != NULL)
+		GET_PLAYER(ePlayer).DoCivilianReturnLogic(bReturn, eToPlayer, iUnitID);
 }
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseSellBuilding(PlayerTypes ePlayer, int iCityID, BuildingTypes eBuilding)
@@ -2155,7 +2173,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 	CvUnit::dispatchingNetMessage(true);
 
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	CvUnit* pkUnit = kPlayer.getUnit(iUnitID);
+	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseSwapUnits");
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
 	int iUnitType = -1;
@@ -2190,6 +2208,10 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 			{
 				CvUnit* pkUnit2 = pkTargetPlot->getUnitByIndex(iI);
 
+#ifdef KEK_IGNORE_ORDERS_FOR_DEAD_UNITS
+				if(pkUnit2 && pkUnit2->isDelayedDeath())
+					continue;
+#endif
 				if(pkUnit2 && pkUnit2 != pkUnit && pkUnit2->AreUnitsOfSameType(*pkUnit))
 				{
 					vUnitsOut.push_back(std::make_pair(pkUnit2->getOwner(), pkUnit2->GetID()));
@@ -2198,7 +2220,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 
 			for(size_t iOut = 0; iOut < vUnitsOut.size(); iOut++)
 			{
-				pkUnit = kPlayer.getUnit(iUnitID);
+				pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseSwapUnits");
 				CvUnit* pkUnit2 = GET_PLAYER(vUnitsOut[iOut].first).getUnit(vUnitsOut[iOut].second);
 				if(pkUnit == NULL || pkUnit2 == NULL)
 				{

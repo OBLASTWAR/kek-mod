@@ -1984,4 +1984,11 @@
 // or clearing a feature the improvement doesn't need.
 #define KEK_NO_CONFIRM_WHEN_IMPROVEMENT_STAYS
 
+// A killed unit stays in its owner's unit list until that PC's next update, a few
+// milliseconds later. An order for it that arrived in that gap still ran, but only on the
+// PCs that had not removed it yet: game 9650, a tank shot by a city attacked the city on its
+// owner's PC only, the city fell there and everybody had to resync. Orders for a killed unit
+// are now ignored on every PC.
+#define KEK_IGNORE_ORDERS_FOR_DEAD_UNITS
+
 #endif
