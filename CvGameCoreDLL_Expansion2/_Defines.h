@@ -838,6 +838,11 @@
 // #define CREATE_APOLLO_PROGRAM_WITH_CAP_FOUND
 ///
 #define REVEAL_MAP_GAME_OVER
+
+// The replay (end screen tab and file) shows the whole map, all borders and everybody's graphs. In
+// network games it follows the end-game map: a killed player, one who left, or someone who loads a
+// save alone could read a game that others still play from it.
+#define KEK_REPLAY_ONLY_WITH_END_GAME_MAP
 // Maintain backwards compatibility with older versions
 // Starting from v7.0
 #define SAVE_BACKWARDS_COMPATIBILITY

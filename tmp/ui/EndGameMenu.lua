@@ -251,7 +251,7 @@ function OnDisplay( type, team )
 	end 
 
 	Controls.RankingButton:SetHide( bTutorialGame );
-	Controls.ReplayButton:SetHide( bTutorialGame );
+	Controls.ReplayButton:SetHide( bTutorialGame or not IsReplayAllowed() );
 	Controls.DemographicsButton:SetHide( bTutorialGame );
 	
 	local sizeY = Controls.EndGameText:GetSizeY();
@@ -296,6 +296,16 @@ function OnDemographics()
     Controls.BackgroundImage:SetColor({x=1,y=1,z=1,w=0.125});
 end
 Controls.DemographicsButton:RegisterCallback( Mouse.eLClick, OnDemographics );
+
+
+----------------------------------------------------------------
+-- KEK: the replay shows the whole map and everybody's graphs, so in network games it comes
+-- together with the end-game map (not for a killed player while the others play on).
+----------------------------------------------------------------
+function IsReplayAllowed()
+	return not Game.IsNetworkMultiPlayer() or Game.IsEndGameView();
+end
+GameEvents.KekEndGameView.Add( function() Controls.ReplayButton:SetHide( false ); end );
 
 
 ----------------------------------------------------------------

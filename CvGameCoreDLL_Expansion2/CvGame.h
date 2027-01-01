@@ -794,6 +794,7 @@ protected:
 
 	bool m_bFOW;
 #ifdef REVEAL_MAP_GAME_OVER
+	bool m_bReplayHeldBack; // not saved, see saveReplay
 	bool m_bEndGameView;    // not saved, see updateOtherHumanSeen
 	unsigned int m_uiLastOtherHumans; // not saved: the other humans connected when there last were any
 #endif
