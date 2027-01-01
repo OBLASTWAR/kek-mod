@@ -980,6 +980,9 @@ public:
 	bool isDelayedDeath() const;
 	bool isDelayedDeathExported() const;
 	void startDelayedDeath();
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+	static bool s_bKekKilledUnitsWaiting;	// not synced: only saves a search, see CvGame::KekRemoveKilledUnits
+#endif
 	bool doDelayedDeath();
 
 	bool isCombatFocus() const;

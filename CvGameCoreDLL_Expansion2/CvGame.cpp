@@ -1742,6 +1742,9 @@ void CvGame::update()
 
 				if(!isPaused())	// And again, the player can change after the automoves and that can pause the game
 				{
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+					KekRemoveKilledUnits();
+#endif
 					updateTimers();
 
 					UpdatePlayers(); // slewis added!
@@ -1757,6 +1760,10 @@ void CvGame::update()
 					}
 
 					CheckPlayerTurnDeactivate();
+
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+					KekRemoveKilledUnits();
+#endif
 
 					changeTurnSlice(1);
 
@@ -9816,6 +9823,41 @@ void CvGame::updateMoves()
 }
 
 //	-----------------------------------------------------------------------------------------------
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+/// Network games: removes every killed unit that still waits for its removal. Unlike
+/// CvUnit::doDelayedDeath it doesn't wait for the unit's movement animation, whose
+/// length depends on what this PC shows.
+void CvGame::KekRemoveKilledUnits()
+{
+	if(!CvUnit::s_bKekKilledUnitsWaiting || !isNetworkMultiPlayer() || !isFinalInitialized())
+	{
+		return;
+	}
+
+	bool bStillWaiting = false;
+	for(int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		int iLoop;
+		for(CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if(!pLoopUnit->isDelayedDeath())
+			{
+				continue;
+			}
+			if(pLoopUnit->isInCombat())
+			{
+				bStillWaiting = true;
+				continue;
+			}
+			pLoopUnit->kill(false);
+		}
+	}
+	CvUnit::s_bKekKilledUnitsWaiting = bStillWaiting;
+}
+
+//	--------------------------------------------------------------------------------
+#endif
 void CvGame::updateTimers()
 {
 	int iI;

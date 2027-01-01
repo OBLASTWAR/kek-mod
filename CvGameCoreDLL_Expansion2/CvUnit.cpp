@@ -17157,10 +17157,17 @@ bool CvUnit::isDelayedDeathExported() const
 
 
 //	--------------------------------------------------------------------------------
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+bool CvUnit::s_bKekKilledUnitsWaiting = false;
+#endif
+
 void CvUnit::startDelayedDeath()
 {
 	VALIDATE_OBJECT
 	m_bDeathDelay = true;
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+	s_bKekKilledUnitsWaiting = true;
+#endif
 }
 
 
@@ -18597,6 +18604,9 @@ bool CvUnit::CanSwapWithUnitHere(CvPlot& swapPlot) const
 void CvUnit::read(FDataStream& kStream)
 {
 	VALIDATE_OBJECT
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+	s_bKekKilledUnitsWaiting = true;	// the save can hold one; same start on every PC after a resync
+#endif
 	// Init data before load
 	reset();
 

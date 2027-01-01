@@ -1990,5 +1990,10 @@
 // owner's PC only, the city fell there and everybody had to resync. Orders for a killed unit
 // are now ignored on every PC.
 #define KEK_IGNORE_ORDERS_FOR_DEAD_UNITS
+// The same gap, seen from the other side: until its removal a killed unit still defended its
+// tile, blocked it and held a city, and a captured civilian appeared only with the removal. In
+// network games killed units are now removed as soon as the order (or the game update) that
+// killed them is done, so the next order finds the same units on every PC.
+#define KEK_REMOVE_KILLED_UNITS_AT_ONCE
 
 #endif

@@ -215,6 +215,9 @@ public:
 	void changeTurnSlice(int iChange);
 
 	void resetTurnTimer(bool resetGameTurnStart = true);
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+	void KekRemoveKilledUnits();
+#endif
 	int getMaxTurnLen();
 
 

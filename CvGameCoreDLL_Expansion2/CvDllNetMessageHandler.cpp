@@ -39,6 +39,28 @@ bool KekHasGameForMessage(PlayerTypes ePlayer, const char* szMessage)
 #define KEK_IGNORE_WITHOUT_GAME(ePlayer, szMessage) ((void)0)
 #endif
 
+#ifdef KEK_ORDER_SAFE_RAND
+namespace
+{
+// Around every order of a player: random draws come from that player's own stream, and the
+// units the order killed are gone when it ends (see KEK_REMOVE_KILLED_UNITS_AT_ONCE).
+struct KekOrderScope
+{
+	explicit KekOrderScope(int iPlayer) : m_kRandScope(iPlayer) {}
+	~KekOrderScope()
+	{
+#ifdef KEK_REMOVE_KILLED_UNITS_AT_ONCE
+		GC.getGame().KekRemoveKilledUnits();
+#endif
+	}
+private:
+	CvKekRandScope m_kRandScope;
+	KekOrderScope(const KekOrderScope&);
+	KekOrderScope& operator=(const KekOrderScope&);
+};
+}
+#endif
+
 namespace
 {
 // The unit a player's order is for, NULL if it is gone. A killed unit counts as gone.
@@ -100,7 +122,7 @@ void CvDllNetMessageHandler::ResponseAdvancedStartAction(PlayerTypes ePlayer, Ad
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseAdvancedStartAction");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -118,7 +140,7 @@ void CvDllNetMessageHandler::ResponseAutoMission(PlayerTypes ePlayer, int iUnitI
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseAutoMission");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseAutoMission");
 #ifdef REPLAY_EVENTS
@@ -141,7 +163,7 @@ void CvDllNetMessageHandler::ResponseBarbarianRansom(PlayerTypes ePlayer, int iO
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseBarbarianRansom");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 #ifdef REPLAY_EVENTS
@@ -183,7 +205,7 @@ void CvDllNetMessageHandler::ResponseChangeWar(PlayerTypes ePlayer, TeamTypes eR
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseChangeWar");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -211,7 +233,7 @@ void CvDllNetMessageHandler::ResponseIgnoreWarning(PlayerTypes ePlayer, TeamType
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseIgnoreWarning");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -230,7 +252,7 @@ void CvDllNetMessageHandler::ResponseCityBuyPlot(PlayerTypes ePlayer, int iCityI
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityBuyPlot");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -278,7 +300,7 @@ void CvDllNetMessageHandler::ResponseCityDoTask(PlayerTypes ePlayer, int iCityID
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityDoTask");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
@@ -327,7 +349,7 @@ void CvDllNetMessageHandler::ResponseCityPopOrder(PlayerTypes ePlayer, int iCity
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityPopOrder");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -352,7 +374,7 @@ void CvDllNetMessageHandler::ResponseCityPurchase(PlayerTypes ePlayer, int iCity
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityPurchase");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	ResponseCityPurchase(ePlayer, iCityID, eUnitType, eBuildingType, eProjectType, NO_YIELD);
 }
@@ -361,7 +383,7 @@ void CvDllNetMessageHandler::ResponseCityPurchase(PlayerTypes ePlayer, int iCity
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityPurchase");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -400,7 +422,7 @@ void CvDllNetMessageHandler::ResponseCityPushOrder(PlayerTypes ePlayer, int iCit
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCityPushOrder");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -429,7 +451,7 @@ void CvDllNetMessageHandler::ResponseCitySwapOrder(PlayerTypes ePlayer, int iCit
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseCitySwapOrder");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -454,7 +476,7 @@ void CvDllNetMessageHandler::ResponseChooseElection(PlayerTypes ePlayer, int iSe
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseChooseElection");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -469,7 +491,7 @@ void CvDllNetMessageHandler::ResponseDestroyUnit(PlayerTypes ePlayer, int iUnitI
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseDestroyUnit");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseDestroyUnit");
@@ -507,7 +529,7 @@ void CvDllNetMessageHandler::ResponseDiplomacyFromUI(PlayerTypes ePlayer, Player
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseDiplomacyFromUI");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -524,7 +546,7 @@ void CvDllNetMessageHandler::ResponseDiploVote(PlayerTypes ePlayer, PlayerTypes 
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseDiploVote");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -541,7 +563,7 @@ void CvDllNetMessageHandler::ResponseDoCommand(PlayerTypes ePlayer, int iUnitID,
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseDoCommand");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseDoCommand");
@@ -601,7 +623,7 @@ void CvDllNetMessageHandler::ResponseExtendedGame(PlayerTypes ePlayer)
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseExtendedGame");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -614,7 +636,7 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseFoundPantheon");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -671,7 +693,7 @@ void CvDllNetMessageHandler::ResponseFoundReligion(PlayerTypes ePlayer, Religion
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseFoundReligion");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -719,7 +741,7 @@ void CvDllNetMessageHandler::ResponseEnhanceReligion(PlayerTypes ePlayer, Religi
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseEnhanceReligion");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvGame& kGame(GC.getGame());
 #ifdef REPLAY_MESSAGE_EXTENDED
@@ -778,7 +800,7 @@ void CvDllNetMessageHandler::ResponseMoveSpy(PlayerTypes ePlayer, int iSpyIndex,
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMoveSpy");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvPlayerEspionage* pPlayerEspionage = kPlayer.GetEspionage();
@@ -833,7 +855,7 @@ void CvDllNetMessageHandler::ResponseStageCoup(PlayerTypes eSpyPlayer, int iSpyI
 {
 	KEK_IGNORE_WITHOUT_GAME(eSpyPlayer, "ResponseStageCoup");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eSpyPlayer);
+	KekOrderScope kOrderScope((int)eSpyPlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -857,7 +879,7 @@ void CvDllNetMessageHandler::ResponseFaithPurchase(PlayerTypes ePlayer, FaithPur
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseFaithPurchase");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -890,7 +912,7 @@ void CvDllNetMessageHandler::ResponseLeagueVoteEnact(LeagueTypes eLeague, int iR
 {
 	KEK_IGNORE_WITHOUT_GAME(eVoter, "ResponseLeagueVoteEnact");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eVoter);
+	KekOrderScope kOrderScope((int)eVoter);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -916,7 +938,7 @@ void CvDllNetMessageHandler::ResponseLeagueVoteRepeal(LeagueTypes eLeague, int i
 {
 	KEK_IGNORE_WITHOUT_GAME(eVoter, "ResponseLeagueVoteRepeal");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eVoter);
+	KekOrderScope kOrderScope((int)eVoter);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -942,7 +964,7 @@ void CvDllNetMessageHandler::ResponseLeagueVoteAbstain(LeagueTypes eLeague, Play
 {
 	KEK_IGNORE_WITHOUT_GAME(eVoter, "ResponseLeagueVoteAbstain");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eVoter);
+	KekOrderScope kOrderScope((int)eVoter);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -966,7 +988,7 @@ void CvDllNetMessageHandler::ResponseLeagueProposeEnact(LeagueTypes eLeague, Res
 {
 	KEK_IGNORE_WITHOUT_GAME(eProposer, "ResponseLeagueProposeEnact");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eProposer);
+	KekOrderScope kOrderScope((int)eProposer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1026,7 +1048,7 @@ void CvDllNetMessageHandler::ResponseLeagueProposeRepeal(LeagueTypes eLeague, in
 {
 	KEK_IGNORE_WITHOUT_GAME(eProposer, "ResponseLeagueProposeRepeal");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eProposer);
+	KekOrderScope kOrderScope((int)eProposer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1084,7 +1106,7 @@ void CvDllNetMessageHandler::ResponseLeagueEditName(LeagueTypes eLeague, PlayerT
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseLeagueEditName");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1106,7 +1128,7 @@ void CvDllNetMessageHandler::ResponseSetSwappableGreatWork(PlayerTypes ePlayer, 
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseSetSwappableGreatWork");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1170,7 +1192,7 @@ void CvDllNetMessageHandler::ResponseSwapGreatWorks(PlayerTypes ePlayer1, int iW
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer1, "ResponseSwapGreatWorks");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer1);
+	KekOrderScope kOrderScope((int)ePlayer1);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1188,7 +1210,7 @@ void CvDllNetMessageHandler::ResponseMoveGreatWorks(PlayerTypes ePlayer, int iCi
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMoveGreatWorks");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1220,7 +1242,7 @@ void CvDllNetMessageHandler::ResponseChangeIdeology(PlayerTypes ePlayer)
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseChangeIdeology");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1242,7 +1264,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseGiftUnit");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef MP_PLAYERS_VOTING_SYSTEM
 	// -2 -- irr
@@ -1419,7 +1441,7 @@ void CvDllNetMessageHandler::ResponseLaunchSpaceship(PlayerTypes ePlayer, Victor
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseLaunchSpaceship");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1439,7 +1461,7 @@ void CvDllNetMessageHandler::ResponseLiberatePlayer(PlayerTypes ePlayer, PlayerT
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseLiberatePlayer");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1461,7 +1483,7 @@ void CvDllNetMessageHandler::ResponseMinorCivBullyGold(PlayerTypes ePlayer, Play
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMinorCivBullyGold");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1476,7 +1498,7 @@ void CvDllNetMessageHandler::ResponseMinorCivBullyUnit(PlayerTypes ePlayer, Play
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMinorCivBullyUnit");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1491,7 +1513,7 @@ void CvDllNetMessageHandler::ResponseMinorCivGiftGold(PlayerTypes ePlayer, Playe
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMinorCivGiftGold");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1510,7 +1532,7 @@ void CvDllNetMessageHandler::ResponseMinorCivGiftTileImprovement(PlayerTypes eMa
 {
 	KEK_IGNORE_WITHOUT_GAME(eMajor, "ResponseMinorCivGiftTileImprovement");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eMajor);
+	KekOrderScope kOrderScope((int)eMajor);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1526,7 +1548,7 @@ void CvDllNetMessageHandler::ResponseMinorCivBuyout(PlayerTypes eMajor, PlayerTy
 {
 	KEK_IGNORE_WITHOUT_GAME(eMajor, "ResponseMinorCivBuyout");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eMajor);
+	KekOrderScope kOrderScope((int)eMajor);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1540,7 +1562,7 @@ void CvDllNetMessageHandler::ResponseMinorNoUnitSpawning(PlayerTypes ePlayer, Pl
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMinorNoUnitSpawning");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1555,7 +1577,7 @@ void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer
 {
 	KEK_IGNORE_WITHOUT_GAME(eFromPlayer, "ResponsePlayerDealFinalized");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)eActBy);
+	KekOrderScope kOrderScope((int)eActBy);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1634,7 +1656,7 @@ void CvDllNetMessageHandler::ResponsePlayerDealFinalized(PlayerTypes eFromPlayer
 void CvDllNetMessageHandler::ResponsePlayerOption(PlayerTypes ePlayer, PlayerOptionTypes eOption, bool bValue)
 {
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1649,7 +1671,7 @@ void CvDllNetMessageHandler::ResponsePledgeMinorProtection(PlayerTypes ePlayer, 
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponsePledgeMinorProtection");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1665,7 +1687,7 @@ void CvDllNetMessageHandler::ResponsePushMission(PlayerTypes ePlayer, int iUnitI
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponsePushMission");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvUnit::dispatchingNetMessage(true);
 
@@ -1716,7 +1738,7 @@ void CvDllNetMessageHandler::ResponseGreatPersonChoice(PlayerTypes ePlayer, Unit
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseGreatPersonChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1749,7 +1771,7 @@ void CvDllNetMessageHandler::ResponseMayaBonusChoice(PlayerTypes ePlayer, UnitTy
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseMayaBonusChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1783,7 +1805,7 @@ void CvDllNetMessageHandler::ResponseFaithGreatPersonChoice(PlayerTypes ePlayer,
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseFaithGreatPersonChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1803,7 +1825,7 @@ void CvDllNetMessageHandler::ResponseGoodyChoice(PlayerTypes ePlayer, int iPlotX
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseGoodyChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvPlot* pPlot = GC.getMap().plot(iPlotX, iPlotY);
@@ -1829,7 +1851,7 @@ void CvDllNetMessageHandler::ResponseArchaeologyChoice(PlayerTypes ePlayer, Arch
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseArchaeologyChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1844,7 +1866,7 @@ void CvDllNetMessageHandler::ResponseIdeologyChoice(PlayerTypes ePlayer, PolicyB
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseIdeologyChoice");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1859,7 +1881,7 @@ void CvDllNetMessageHandler::ResponseRenameCity(PlayerTypes ePlayer, int iCityID
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseRenameCity");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pkCity = kPlayer.getCity(iCityID);
@@ -1885,7 +1907,7 @@ void CvDllNetMessageHandler::ResponseRenameUnit(PlayerTypes ePlayer, int iUnitID
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseRenameUnit");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvUnit* pkUnit = KekGetOrderedUnit(ePlayer, iUnitID, "ResponseRenameUnit");
 #ifdef REPLAY_EVENTS
@@ -1910,7 +1932,7 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseResearch");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -1927,7 +1949,7 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseResearch");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
@@ -2053,7 +2075,7 @@ void CvDllNetMessageHandler::ResponseReturnCivilian(PlayerTypes ePlayer, PlayerT
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseReturnCivilian");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
@@ -2076,7 +2098,7 @@ void CvDllNetMessageHandler::ResponseSellBuilding(PlayerTypes ePlayer, int iCity
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseSellBuilding");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvCity* pCity = GET_PLAYER(ePlayer).getCity(iCityID);
 #ifdef REPLAY_EVENTS
@@ -2112,7 +2134,7 @@ void CvDllNetMessageHandler::ResponseSetCityAIFocus(PlayerTypes ePlayer, int iCi
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseSetCityAIFocus");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvCity* pCity = GET_PLAYER(ePlayer).getCity(iCityID);
 #ifdef REPLAY_EVENTS
@@ -2140,7 +2162,7 @@ void CvDllNetMessageHandler::ResponseSetCityAvoidGrowth(PlayerTypes ePlayer, int
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseSetCityAvoidGrowth");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvCity* pCity = GET_PLAYER(ePlayer).getCity(iCityID);
 #ifdef REPLAY_EVENTS
@@ -2168,7 +2190,7 @@ void CvDllNetMessageHandler::ResponseSwapUnits(PlayerTypes ePlayer, int iUnitID,
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseSwapUnits");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvUnit::dispatchingNetMessage(true);
 
@@ -2263,7 +2285,7 @@ void CvDllNetMessageHandler::ResponseUpdateCityCitizens(PlayerTypes ePlayer, int
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseUpdateCityCitizens");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 	CvCity* pCity = GET_PLAYER(ePlayer).getCity(iCityID);
 #ifdef REPLAY_EVENTS
@@ -2291,7 +2313,7 @@ void CvDllNetMessageHandler::ResponseUpdatePolicies(PlayerTypes ePlayer, bool bN
 {
 	KEK_IGNORE_WITHOUT_GAME(ePlayer, "ResponseUpdatePolicies");
 #ifdef KEK_ORDER_SAFE_RAND
-	CvKekRandScope kRandScope((int)ePlayer);
+	KekOrderScope kOrderScope((int)ePlayer);
 #endif
 #ifdef REPLAY_EVENTS
 	std::vector<int> vArgs;
