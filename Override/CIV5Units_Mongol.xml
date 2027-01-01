@@ -130421,6 +130421,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>Große Propheten verdient Ihr, wenn Ihr [ICON_PEACE] Glauben ansammelt. Dies ist die einzige Einheit, die eine Religion gründen oder verbessern kann. Wenn Ihr ausreichend [ICON_PEACE] Glauben habt (in einem Spiel mit schneller Geschwindigkeit mindestens 134), habt Ihr die Chance, einen Großen Propheten zu erzeugen. Wenn ein Großer Prophet erscheint, könnt Ihr seine Fähigkeit 'Religion gründen' nutzen, um eine eigene Religion zu erstellen. Wie andere Große Persönlichkeiten verfügt der Große Prophet auch über andere Fähigkeiten, er kann zum Beispiel eine Spezialmodernisierung bauen.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>Erforderliche Technologie: Fallenstellen[NEWLINE]Baudauer: 5 Runden[NEWLINE]Zugang zu: Elfenbein, Pelz, Wild</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>Der Bauernhof ist die früheste und gebräuchlichste Modernisierung. Alle Zivilisationen erhalten zu Beginn des Spiels die Technologie Landwirtschaft. Bauernhöfe können auf den meisten Geländefeldern und auf vielen Ressourcen gebaut werden:[NEWLINE]Erforderliche Technologie: Landwirtschaft (bei Spielbeginn erhalten)[NEWLINE]Mögliche Bauplätze: Bauernhof-Modernisierungen können nicht auf Eis, Bergen oder Naturwundern errichten werden. Sie können nur auf Hügel- oder Wüsten-Geländefeldern errichtet werden, wenn sich das Geländefeld neben einer Süßwasserquelle wie einem Fluss bzw. einem See oder einer anderen Bauernhof-Verbesserung befindet. Bauernhöfe steigern den Ertrag um 1 Nahrung.[NEWLINE]Baudauer: 5 Runden[NEWLINE]Wald: Bauernhöfe können auf bewaldeten Geländefeldern gebaut werden, sobald Ihr über die Technologie Bergbau verfügt. Beim Bau des Bauernhofs wird der Wald gerodet. Baudauer: 8 Runden[NEWLINE]Dschungel: Bauernhöfe können im Dschungel gebaut werden, sobald Ihr über die Technologie Bronzeverarbeitung verfügt. Beim Bau des Bauernhofs wird der Dschungel gerodet. Baudauer: 10 Runden[NEWLINE]Sumpf: Bauernhöfe können im Sumpf gebaut werden, sobald Ihr über die Technologie Steinmetzkunst verfügt. Beim Bau des Bauernhofs wird der Sumpf trockengelegt. Baudauer: 9 Runden[NEWLINE]Zugang zu: Bauernhöfe haben Zugriff auf die Ressource Weizen und steigern den Ertrag des Geländefelds um 1 Nahrung.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>Sägewerke steigern den Ertrag eines bewaldeten Geländefelds um 1 Produktion, ohne den Wald zu zerstören.[NEWLINE]Erforderliche Technologie: Maschinen
+        Baudauer: 5 Runden[NEWLINE]Mögliche Bauplätze: Wald</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>Die Modernisierung "Mine" kann gebaut werden, sobald Eure Zivilisation über die Technologie Bergbau verfügt. Sie kann die Produktion vieler Geländefelder steigern und ermöglicht den Zugang zu verschiedenen Ressourcen. Minen sind genauso wichtig wie Bauernhöfe.[NEWLINE]Erforderliche Technologie: Bergbau[NEWLINE]Mögliche Bauplätze: Nur auf Hügeln. Minen steigern den Ertrag eines Geländefelds um 1 Produktion.[NEWLINE]Baudauer: 5 Runden[NEWLINE][NEWLINE]Wald: Minen können auf bewaldeten Geländefeldern gebaut werden. Beim Bau der Mine wird der Wald gerodet.[NEWLINE]Baudauer: 8 Runden[NEWLINE]Dschungel: Minen können im Dschungel gebaut werden, sobald Ihr über die Technologie Bronzeverarbeitung verfügt. Beim Bau der Mine wird der Dschungel gerodet.[NEWLINE]Baudauer: 10 Runden[NEWLINE]Sumpf: Minen können im Sumpf gebaut werden, sobald Ihr über die Technologie Steinmetzkunst verfügt. Beim Bau der Mine wird der Sumpf trockengelegt.[NEWLINE]Baudauer: 9 Runden[NEWLINE][NEWLINE]Erschließt Ressourcen: Minen ermöglichen den Zugang zu Eisen, Kohle, Aluminium, Uran, Edelsteinen, Gold und Silber. Weitere Informationen findet Ihr in den entsprechenden Ressourcen-Einträgen.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>Erforderliche Technologie: Biologie[NEWLINE]Baudauer: 7 Runden[NEWLINE]Zugang zu: Öl (an Land; für Ölvorkommen auf See ist die Bohrinsel erforderlich)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>Erforderliche Technologie: Tierzucht[NEWLINE]Baudauer: 6 Runden[NEWLINE]Zugang zu: Pferd, Vieh</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>Erforderliche Technologie: Steinmetzkunst[NEWLINE]Baudauer: 6 Runden[NEWLINE]Zugang zu: Marmor</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>Wald roden: 3 Runden[NEWLINE]Dschungel roden: 5 Runden[NEWLINE]Sumpf trockenlegen: 5 Runden</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>Ihr könnt strategische Ressourcen und Luxusgüter mit anderen Zivilisationen handeln. Für die Dauer des Handels bekommt die andere Zivilisation alle Vorteile dieser Ressourcen (25 Runden).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>Es ist möglich, durch Verhandlungen mit anderen Zivilisationen Gold zu erhalten; entweder in Form einer Einmalzahlung oder verteilt über bis zu 25 Runden.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>Es ist möglich, einen Goldhandel abzuschließen, der sich über mehrere Runden erstreckt (normalerweise 25). Ihr könnt beispielsweise einer anderen Zivilisation 25 Runden lang 5 Gold pro Runde geben. Die Abmachungen werden außer Kraft gesetzt, wenn sich die beiden Zivilisationen im Kriegszustand befinden.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>Von Zeit zu Zeit können Städte ein spezielles Luxusgut verlangen. Wenn Ihr die Forderung erfüllt, gibt es in der Stadt einen Feiertag, der 13 Runden dauert. In dieser Zeit ist die Wachstumsrate der Stadt um 25% gesteigert. Nach den 13 Runden fordert die Stadt ein weiteres Luxusgut. Erfüllt Ihr auch diesen Wunsch, so feiert die Stadt nochmals 13 Runden lang.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>Sobald Ihr genügend Kulturpunkte habt, könnt Ihr eine Sozialpolitik freischalten und einführen. Die erste Sozialpolitik wird bei 15 Kulturpunkten verfügbar, alle weiteren kosten ein wenig mehr. Die Kosten für Sozialpolitiken steigen mit jeder neuen Politik, die Ihr einführt. Fahrt mit der Maus über das Kultursymbol in der Statusleiste, um zu sehen, wie viel Kultur sie besitzen und wann die nächste Politik verfügbar sein wird. Im Abschnitt über Kultur erhaltet Ihr weitere Informationen darüber, wie Ihr mehr Kultur erlangen könnt.[NEWLINE][NEWLINE]Wenn Ihr ausreichend Kultur besitzt, werdet Ihr benachrichtigt, sobald Ihr am Zug seid. Klickt dann auf das Sozialpolitik-Symbol rechts oben (neben den Beratern), um das Sozialpolitik-Menü zu öffnen. Wenn Ihr in dieser Runde keine Sozialpolitik wählen möchtet, könnt Ihr mit rechts auf die Benachrichtigung klicken, um sie zu verwerfen. (Das Spiel wird Euch aber nicht erneut daran erinnern; das kann also riskant sein.) Hier könnt Ihr wählen, ob Ihr einen neuen Zweig einführen oder eine neue Politik innerhalb eines freigeschalteten Zweiges freischalten möchtet. Wenn Ihr Euch alle Sozialpolitiken ansehen möchtet (nicht nur jene, die Ihr freigeschaltet habt), klickt unten im Menü auf 'Erweiterte Ansicht'.[NEWLINE][NEWLINE]Wenn Ihr genug Kultur habt, klickt auf 'Politik einführen', um den entsprechenden Zweig zu erforschen. Ihr müsst erst Punkte ausgeben, um den Zweig einzuführen, bevor Ihr einzelne Politiken freischaltet. Jede Einführung eines Zweiges bringt sofortige Vorteile mit sich, und die einzelnen Politiken eines jeden Zweiges bringen mehr Bonusse der gleichen Art.[NEWLINE][NEWLINE]Einige Zweige (z. B. Autokratie und Freiheit) können nicht gleichzeitig freigeschaltet werden, und einige Zweige werden erst verfügbar, wenn ein späteres Zeitalter erforscht wird.</Text>
+		</Replace>
 	</Language_DE_DE>
 	<Language_ES_ES>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -133711,6 +133751,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>Los Grandes profetas se ganan como resultado de reunir Fe [ICON_PEACE] y son la única unidad que puede mejorar o potenciar una religión. Una vez hayas acumulado bastante Fe [ICON_PEACE] (al menos 134 en una partida a velocidad rápida), tendrás la posibilidad de generar a un Gran profeta. Cuando aparezca, podrás usar su capacidad de "Fundar una religión" para crear tu propia religión personalizada. Al igual que otros Grandes personajes, el Gran profeta también tiene otras capacidades, como la de iniciar la construcción de una mejora especial.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>Tecnología necesaria: Caza con trampas[NEWLINE]Tiempo de construcción: 5 turnos[NEWLINE]Recursos a los que se accede: Marfil, Pieles, Ciervos</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>La Granja es la mejora más temprana y más común de construir. Todas las civilizaciones empiezan el juego sabiendo cultivar. Se pueden construir Granjas en casi todas las casillas y encima de muchos recursos:[NEWLINE]Tecnología necesaria: Agricultura (se adquiere al inicio de la partida)[NEWLINE]Puede construirse en: las Granjas no pueden construirse sobre Hielo, Montañas o Maravillas naturales. Solo pueden erigirse en casillas de Colina o Desierto si éstas se encuentran al lado de una fuente de agua dulce, como ríos, lagos u otra Granja. Las Granjas aumentan el rendimiento de la casilla en 1 de Alimentos.[NEWLINE]Tiempo de construcción: 5 turnos[NEWLINE]Bosque: pueden construirse Granjas en casillas boscosas cuando se haya aprendido la tecnología de la Minería. El Bosque desaparece al construirse la Granja. Tiempo total de construcción: 8 turnos[NEWLINE]Selva: pueden construirse Granjas en casillas selváticas cuando se haya aprendido la tecnología de la Forja del bronce. La Selva desaparece al construirse la Granja. Tiempo total de construcción: 10 turnos[NEWLINE]Ciénaga: pueden construirse Granjas en casillas cenagosas cuando se haya aprendido la tecnología de la Mampostería. La Ciénaga desaparece al construirse la Granja. Tiempo total de construcción: 9 turnos[NEWLINE]Recursos a los que se accede: las Granjas dan acceso al recurso del Trigo, lo que aumenta el rendimiento de la casilla en 1 de Alimentos y 1 de Oro.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>Los Aserraderos aumentan el rendimiento de una casilla boscosa en 1 de Producción sin destruir el Bosque.[NEWLINE]Tecnología necesaria: Maquinaria
+        Tiempo de construcción: 5 turnos[NEWLINE]Puede construirse en: bosques</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>Esta mejora se aprende cuando una civilización consigue la tecnología de la Minería. Se puede utilizar para aumentar el régimen de producción de muchas casillas y además desbloquea gran variedad de recursos. La Mina es tan importante como la Granja.[NEWLINE]Tecnología necesaria: Minería[NEWLINE]Puede construirse en: solo en casillas de Colina. Las Minas aumentan el rendimiento de la casilla en 1 de Producción.[NEWLINE]Tiempo de construcción: 5 turnos[NEWLINE]Bosque: pueden construirse Minas en casillas boscosas. El Bosque desaparece al construirse la Mina. Tiempo total de construcción: 8 turnos[NEWLINE]Selva: pueden construirse Minas en casillas selváticas cuando se tenga la tecnología de la Forja del bronce. La Selva desaparece al construirse la Mina. Tiempo total de construcción: 10 turnos[NEWLINE]Ciénaga: pueden construirse Minas en casillas cenagosas cuando se tenga la tecnología de la Mampostería. La Ciénaga desaparece al construirse la Mina. Tiempo total de construcción: 9 turnos[NEWLINE]Recursos a los que se accede: las Minas desbloquean el Hierro, el Carbón, el Aluminio, el Uranio, las Gemas, el Oro y la Plata. Consulta los artículos sobre cada uno de estos recursos para obtener más información.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>Tecnología necesaria: Biología[NEWLINE]Tiempo de construcción: 7 turnos[NEWLINE]Recursos a los que se accede: Petróleo (en tierra; para conseguirlo en el mar, se necesitan Plataformas petrolíferas)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>Tecnología necesaria: Ganadería[NEWLINE]Tiempo de construcción: 6 turnos[NEWLINE]Recursos a los que se accede: Caballos, Ganado</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>Tecnología necesaria: Mampostería[NEWLINE]Tiempo de construcción: 6 turnos[NEWLINE]Recursos a los que se accede: Mármol</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>Quitar Bosque: 3 turnos[NEWLINE]Quitar Selva: 5 turnos[NEWLINE]Desecar Ciénaga: 5 turnos</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>Puedes intercambiar recursos estratégicos y de lujo con otras civilizaciones. La otra civilización recibirá todos los beneficios del recurso mientras dure el tratado (25 turnos).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>Si negocias con otras civilizaciones, puedes ganar una suma inmediata de Oro o una cierta cantidad cada turno (durante 25 turnos).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>También puedes negociar un intercambio que se produzca durante cierto número de turnos (normalmente, 25). Por ejemplo, puedes acordar pagarle a otra civilización 5 de Oro por turno durante 25 turnos. Estos acuerdos pierden su validez si ambas civilizaciones entran en guerra.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>Puede que, de vez en cuando, una ciudad te pida que consigas un Recurso de lujo en concreto. Si lo haces, la ciudad tendrá 13 turnos para celebrar el día de "Amamos al rey", durante los cuales la tasa de crecimiento de la ciudad aumentará en un 25%. Cuando terminen esos 13 turnos, la ciudad te pedirá otro Recurso de lujo. Atender esta solicitud hará que la ciudad prosiga las celebraciones durante 13 turnos más.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>Puedes elegir si adoptar y desbloquear una política social cuando hayas ganado suficientes puntos de Cultura: la primera pasa a estar disponible cuando consigues 15 de ellos, y las siguientes cuestan un poco más. El coste de cada política aumenta a medida que las vas adoptando. Para ver cuánta Cultura tienes en cada momento y cuándo estará disponible la siguiente política, pon el cursor encima del icono de Cultura, en la barra de estado. En el apartado sobre Cultura podrás obtener más información sobre cómo adquirirla.[NEWLINE][NEWLINE]Cuando tengas suficiente Cultura, se te avisará mediante una notificación durante tu turno. Haz clic en el icono de políticas sociales, en la esquina superior derecha (al lado de tus consejeros), para que aparezca el panel de políticas sociales. Si no quieres seleccionar una política ese turno, puedes hacer clic en la notificación para descartarla (aunque el juego no te lo volverá a recordar, por lo que puede resultar peligroso). Aquí puedes elegir la nueva rama que quieres adoptar o desbloquear una nueva política en una rama que ya tengas abierta. Para ver todas las políticas que hay (y no solo las que has desbloqueado), haz clic en el conmutador de Vista avanzada, en la parte inferior del panel.[NEWLINE][NEWLINE]Cuando hayas conseguido la cantidad necesaria de Cultura, haz clic en el botón "Adoptar política" para abrir la rama elegida para explorar. Primero, debes gastar los puntos para adoptar la rama y luego desbloquear las políticas individuales. Al adoptar cada rama recibirás algún beneficio inmediato, y cada una de las políticas individuales te concederá bonificaciones de la misma naturaleza.[NEWLINE][NEWLINE]Algunas ramas (como la Autocracia y la Igualdad) no pueden estar desbloqueadas y activas a la vez, y hay muchas que solo están disponibles al llegar a determinada época.</Text>
 		</Replace>
 	</Language_ES_ES>
 	<Language_FR_FR>
@@ -137003,6 +137083,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>Les prophètes illustres apparaissent une fois que vous avez accumulé suffisamment de [ICON_PEACE] foi, et sont les seules unités capables de fonder ou développer une religion. Ce n'est que lorsque vous disposerez de suffisamment de [ICON_PEACE] foi (au moins 134 pour une partie en vitesse rapide)  que vous aurez peut-être la chance de voir apparaître un prophète illustre. Une fois dans vos rangs, vous pourrez l'utiliser pour "Fonder une religion" en fonction de vos critères. Comme tous les autres personnages illustres, le prophète illustre dispose également d'autres capacités, parmi lesquelles celle de construire un aménagement spécial.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>Technologie requise : Piège[NEWLINE]Durée des travaux : 5 tours[NEWLINE]Ressources accessibles : Ivoire, Fourrures, Cervidés</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>La ferme est le premier aménagement que vous pouvez construire, et aussi le plus courant : toutes les civilisations commencent en sachant cultiver les champs. Les fermes peuvent être construites sur la plupart des cases et sur un grand nombre de ressources :[NEWLINE]Technologie requise : Agriculture (acquise dès le début du jeu)[NEWLINE]Peut être construite : il est impossible de construire une ferme sur de la glace, sur une montagne ou sur une merveille naturelle. Elle ne peut être construite sur une case de colline ou de désert que si cette dernière est adjacente à une source d'eau fraîche (une rivière, un lac, ou une autre ferme). La ferme augmente de 1 la production de nourriture d'une case.[NEWLINE]Durée des travaux : 5 tours[NEWLINE]Forêt : vous pouvez construire des fermes sur des cases de forêts dès que vous avez appris la technologie Exploitation minière. Une fois la ferme terminée, la forêt est détruite. Durée totale des travaux : 8 tours[NEWLINE]Jungle : vous pouvez construire des fermes sur des cases de jungle dès que vous avez appris la technologie Travail du fer. Une fois la ferme terminée, la jungle est détruite. Durée totale des travaux : 10 tours[NEWLINE]Marais : vous pouvez construire des fermes sur des cases de marais dès que vous avez appris la technologie Maçonnerie. Une fois la ferme terminée, le marais est détruit. Durée totale des travaux : 9 tours[NEWLINE]Ressources accessibles : les fermes peuvent être construites sur du blé, augmentant de 1 la production de nourriture et d'or de la case.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>Les scieries augmentent de 1 la production des cases de forêts sans détruire ces dernières.[NEWLINE]Technologie requise : Mécanique
+        Durée des travaux : 5 tours[NEWLINE]Peuvent être construites sur : forêt</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>Les mines deviennent disponibles à la construction une fois que votre civilisation a découvert la technologie Exploitation minière. La mine permet d'accroître la production de nombreuses cases et débloque diverses ressources. Il est aussi important d'exploiter des mines que d'exploiter des fermes.[NEWLINE]Technologie requise : Exploitation minière[NEWLINE]Peut être construite : partout sauf sur la glace. Les mines augmentent de 1 la production d'une case.[NEWLINE]Durée des travaux : 5 tours[NEWLINE]Forêt : vous pouvez construire des mines sur des cases de forêts. Une fois la mine terminée, la forêt est détruite. Durée totale des travaux : 8 tours[NEWLINE]Jungle : vous pouvez construire des mines sur des cases de jungle dès que vous avez appris la technologie Travail du fer. Une fois la mine terminée, la jungle est détruite. Durée totale des travaux : 10 tours[NEWLINE]Marais : vous pouvez construire des mines sur des cases de marais dès que vous avez appris la technologie Maçonnerie. Une fois la mine terminée, le marais est détruit. Durée totale des travaux : 9 tours[NEWLINE]Ressources accessibles : les mines débloquent le fer, le charbon, l'aluminium, l'uranium, les pierres précieuses, l'or et l'argent. Pour plus d'informations, veuillez consulter chacune de ses entrées dans la Civilopédia.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>Technologie requise : Biologie[NEWLINE]Durée des travaux : 7 tours[NEWLINE]Ressources accessibles : pétrole (sur terre ; en mer, une plateforme offshore est requise)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>Technologie requise : Élevage[NEWLINE]Durée des travaux : 6 tours[NEWLINE]Ressources accessibles : chevaux, bétail</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>Technologie requise : Maçonnerie[NEWLINE]Durée des travaux : 6 tours[NEWLINE]Ressources accessibles : marbre</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>Déforestation : 3 tours[NEWLINE]Défricher une jungle : 5 tours[NEWLINE]Assainir un marais : 5 tours</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>Il vous est possible d'échanger des ressources stratégiques et de luxe avec les autres civilisations. L'autre civilisation bénéficie de tous les avantages conférés par la ressource pendant les 25 tours que dure l'échange.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>Oui. Lors de négociations avec une autre civilisation, vous pouvez recevoir de l'or de deux façons : soit vous recevez immédiatement une somme d'or, soit vous recevez de l'or chaque tour pendant 25 tours.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>Il vous est possible de négocier un échange d'or qui s'étalera sur plusieurs tours (25, en règle générale). Par exemple, vous pouvez proposer à une civilisation de lui verser 5 Or par tour pendant 25 tours. Ce type d'accord devient caduc si les deux civilisations se déclarent la guerre.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>Périodiquement, les habitants d'une ville vous demanderont d'acquérir une certaine ressource de luxe. Si vous y parvenez, la ville organisera une "Fête du Roi" qui durera 13 tours. Durant cet événement, le taux de croissance de la ville augmentera de 25%. Une fois les 13 tours terminés, la ville demandera une nouvelle ressource de luxe. Accédez une nouvelle fois à cette requête, et les citoyens reprendront la Fête du Roi pour 13 nouveaux tours.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>Vous pouvez débloquer et adopter une nouvelle doctrine sociale dès que vous possédez suffisamment de points de culture : la première est disponible après 15 points de culture, les suivantes sont un peu plus coûteuses. Plus vous adoptez de doctrines, plus leur coût augmente. Pour connaître votre score de culture et savoir quand la prochaine doctrine sera disponible, passer votre curseur sur l'icône de culture dans la barre de statut. Pour plus d'informations sur l'acquisition de culture, consultez la section qui lui est consacrée.[NEWLINE][NEWLINE]Dès que vous disposez de suffisamment de culture pour obtenir une nouvelle doctrine, une notification vous en informe à votre tour de jeu. Cliquez alors sur l'icône des doctrines sociales (en haut à droite de l'écran, à côté des conseillers) afin d'ouvrir l'écran correspondant. Si vous ne voulez pas choisir de doctrine à ce tour, vous pouvez faire un clic droit sur la notification pour la faire disparaître (attention, elle ne reviendra plus !). Cet écran vous permet d'adopter une nouvelle catégorie de doctrines ou de débloquer une nouvelle doctrine au sein d'une catégorie déjà disponible. Pour visualiser l'intégralité des doctrines disponibles (et pas uniquement celles que vous avez débloquées), cliquez sur le bouton "Vue avancée" en bas de l'écran.[NEWLINE][NEWLINE]Une fois que vous avez acquis suffisamment de culture, cliquez sur le bouton "Changer de doctrine" pour ouvrir la catégorie qui vous intéresse (notez qu'avant d'adopter une doctrine, vous devez débloquer la catégorie dont elle dépend). Chaque fois que vous adoptez une catégorie, vous recevez immédiatement un bonus. Chaque doctrine vous rapporte, elle, un bonus de même type que celui conféré par sa catégorie.[NEWLINE][NEWLINE]Certaines catégories (comme l'autocratie et l'égalité) ne peuvent être actives en même temps, et nombre d'entre elles ne sont accessibles qu'à une certaine ère de jeu.</Text>
+		</Replace>
 	</Language_FR_FR>
 	<Language_IT_IT>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -140293,6 +140413,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>I Grandi Profeti si ottengono accumulando [ICON_PEACE] Fede, e sono gli unici che possono istituire o potenziare una religione. Una volta che avrai ottenuto abbastanza [ICON_PEACE] Fede (almeno 134 in una partita a velocità rapida), avrai la possibilità di generare un Grande Profeta. Quando ne sarà apparso uno, potrai usare la sua abilità "Istituisci religione" per creare la tua religione personalizzata. Come tutti i Grandi Personaggi, anche i Grandi Profeti hanno altre abilità, tra cui quella di costruire un miglioramento speciale.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>Tecnologia richiesta: Trappole per animali[NEWLINE]Tempo richiesto: 5 turni[NEWLINE]Risorse a cui dà accesso: Avorio, Pellicce, Cervi</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>La Fattoria è il primo e il più comune dei miglioramenti. Quando inizia il gioco tutte le civiltà sono in grado di costruire una fattoria. Le fattorie possono essere costruite nella maggior parte delle caselle e sopra un gran numero di risorse.[NEWLINE]Tecnologia richiesta: Agricoltura (acquisita all'inizio del gioco)[NEWLINE]Si può costruire: le fattorie non possono essere costruite sul ghiaccio, in montagna o sulle Meraviglie naturali. Possono essere costruite in collina o nel deserto solo se la casella è adiacente a una fonte d'acqua come un fiume, un lago o un'altra fattoria. Una fattoria aumenta di 1 la resa agricola di una casella.[NEWLINE]Durata della costruzione: 5 turni[NEWLINE]Foreste: è possibile costruire fattorie in una foresta solo dopo aver scoperto la tecnologia mineraria. La Foresta viene disboscata e distrutta nel processo. Tempo totale richiesto: 8 turni[NEWLINE]Giungla: è possibile costruire fattorie nella giungla solo dopo aver scoperto la Lavorazione del bronzo. La Giungla viene disboscata e distrutta nel processo. Tempo totale richiesto: 10 turni[NEWLINE]Paludi: è possibile costruire fattorie in una palude solo dopo aver scoperto la tecnologia della Muratura. La Palude viene prosciugata e distrutta nel processo. Tempo totale richiesto: 9 turni[NEWLINE]Risorse a cui dà accesso: le fattorie possono sfruttare il Grano, che aumenta la resa della casella di 1 Cibo e 1 Oro.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>Le segherie aumentano la resa di una foresta di 1 Produzione senza distruggere la foresta stessa.[NEWLINE]Tecnologia richiesta: Meccanica
+        Tempo richiesto: 5 turni[NEWLINE]Dove si può costruire: Foresta</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>Le Miniere si possono costruire solo dopo che la civiltà ha acquisito la tecnologia dell'Estrazione mineraria. Una miniera può aumentare la produzione di molte caselle e sbloccare una quantità di risorse diverse. Le miniere sono tanto importanti quanto le fattorie.[NEWLINE]Tecnologia richiesta: Estrazione mineraria[NEWLINE]Dove si può costruire: solo sulle caselle di Collina. Le miniere aumentano la resa di una casella di 1 Produzione.[NEWLINE]Durata della costruzione: 5 turni[NEWLINE]Foreste: è possibile costruire miniere nelle caselle di foresta. La Foresta viene disboscata e distrutta nel processo. Tempo totale richiesto: 8 turni[NEWLINE]Giungla: è possibile costruire miniere nella giungla solo dopo aver scoperto la Lavorazione del bronzo. La Giungla viene disboscata e distrutta nel processo. Tempo totale richiesto: 10 turni[NEWLINE]Paludi: è possibile costruire miniere in una palude solo dopo aver scoperto la tecnologia della Muratura. La Palude viene prosciugata e distrutta nel processo. Tempo totale richiesto: 9 turni[NEWLINE]Risorse a cui dà accesso: le miniere sbloccano le risorse Ferro, Carbone, Alluminio, Uranio, Gemme, Oro e Argento. Per ulteriori informazioni, consulta le sezioni dedicate alle singole risorse.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>Tecnologia richiesta: Biologia[NEWLINE]Tempo richiesto: 7 turni[NEWLINE]Risorse a cui dà accesso: Petrolio (sulla terra; in mare è richiesta una Piattaforma petrolifera)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>Tecnologia richiesta: Allevamento di animali[NEWLINE]Tempo richiesto: 6 turni[NEWLINE]Risorse a cui dà accesso: Cavalli, Bestiame</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>Tecnologia richiesta: Muratura[NEWLINE]Tempo richiesto: 6 turni[NEWLINE]Risorse a cui dà accesso: Marmo</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>Disboscare una foresta: 3 turni[NEWLINE]Eliminare una Giungla: 5 turni[NEWLINE]Prosciugare una palude: 5 turni</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>Puoi scambiare con le altre civiltà Risorse strategiche o di lusso. L'altra civiltà otterrà tutti i benefici della risorsa scambiata per la durata dell'accordo (25 turni).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>Durante i negoziati con un'altra civiltà è possibile chiedere oro, sia come somma forfettaria, sia come piccolo pagamento ripetuto per 25 turni.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>È possibile anche negoziare uno scambio che si svolge lungo un certo arco di tempo (di solito 25 turni). Per esempio, potresti proporre a un'altra civiltà di versarle 5 Oro ogni turno per 25 turni. Accordi di questo tipo vengono annullati nel momento in cui due civiltà entrano in guerra fra loro.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>Periodicamente una città potrebbe richiederti di acquisire una specifica risorsa di lusso. In caso di successo la città lancerà una festa "Viva il giorno del Re" della durata di 13 turni, durante i quali la sua crescita sarà del 25% più veloce. Alla fine dei 13 turni la città chiederà un'altra risorsa di lusso. Soddisfare quest'altra richiesta farà sì che la città ricominci i festeggiamenti per altri 13 turni.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>Una volta che hai accumulato abbastanza punti Cultura puoi decidere di adottare e sbloccare una nuova Politica Sociale: la prima diventa disponibile quando arrivi a 15 punti Cultura, mentre le altre costano via via sempre di più. Per vedere la tua quantità corrente di Cultura e quanto ti manca per sbloccare la Politica successiva tieni fermo il cursore sull'icona della Cultura, nella Barra di stato. Per saperne di più puoi leggere la sezione Cultura.[NEWLINE][NEWLINE]Quando avrai ottenuto una quantità di punti sufficiente, una segnalazione ti avvertirà. Clicca sull'icona Politiche Sociali nell'angolo superiore destro (accanto ai Consiglieri) e richiama il pannello delle Politiche Sociali. Se in quel turno non desideri selezionare alcuna politica, clicca col pulsante destro sul messaggio per ignorarlo (attenzione però: il gioco non te lo ricorderà più!). Nel pannello puoi scegliere se adottare un nuovo percorso o se sbloccare una nuova politica all'interno del percorso attuale. Per vedere tutte le Politiche disponibili (e non solo quelle che hai sbloccato) clicca su Visuale avanzata, in fondo al pannello.[NEWLINE][NEWLINE]Quando hai accumulato un numero sufficiente di punti Cultura clicca sul pulsante Adotta Politica per aprire il percorso prescelto: è necessario spendere punti per adottare un percorso prima di sbloccare le singole politiche. Ogni percorso adottato ti darà immediatamente qualche beneficio, mentre le politiche che lo compongono forniranno bonus aggiuntivi della stessa natura.[NEWLINE][NEWLINE]Alcuni percorsi (come Autocrazia e Uguaglianza) non possono essere sbloccati e attivi nello stesso momento, e molti diventano disponibili solo al raggiungimento di una determinata epoca.</Text>
 		</Replace>
 	</Language_IT_IT>
 	<Language_JA_JP>
@@ -143585,6 +143745,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>大預言者は[ICON_PEACE]信仰力を貯めることによって誕生する偉人であり、宗教の創始と強化を行うことができる唯一のユニットである。必要となる量(クイックのゲームスピードでは最低で134)の[ICON_PEACE]信仰力が貯まると大預言者が出現する。大預言者の能力である「宗教の創始」を行うことで、独自の宗教を作ることができる。大預言者は他の偉人と同様に様々な能力(特殊施設の建設など)を持っている。</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>必要となるテクノロジー: トラップ[NEWLINE]建設時間: 5ターン[NEWLINE]活用可能な資源: 象牙、毛皮、鹿</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>農場は、最初に建設できるようになる最も一般的な資源活用施設である。あらゆる文明が、農場の建設ができる状態でプレイを開始する。農場はほとんどのタイル上に建設でき、多くの資源タイルの上にも建設することができる。(以下、建設時間はゲーム速度:スタンダードを選択した場合)[NEWLINE][NEWLINE]必要となるテクノロジー:[NEWLINE][NEWLINE]農業(ゲーム開始時から所有)[NEWLINE][NEWLINE]建設可能なタイル: 農場は氷河や山岳、または自然遺産タイルには建設できない。淡水を持つ河川や湖、もしくは他の農場に接していれば、丘陵と砂漠にも建設可能。農場はタイルの食料産出量を1増加させる。[NEWLINE]建設時間: 5ターン[NEWLINE][NEWLINE]森林: 採鉱のテクノロジーを手に入れれば、森林にも農場を建設できるようになる。森林は農場を作るときに伐採される。[NEWLINE]トータルの建設時間: 8ターン[NEWLINE][NEWLINE]ジャングル: 青銅器のテクノロジーを学べば、ジャングルにも農場を建設できるようになる。ジャングルは農場を作るときに伐採される。[NEWLINE]トータルの建設時間: 10ターン[NEWLINE][NEWLINE]湿原: 石工術のテクノロジーを入手すれば、湿原にも農場を建設できるようになる。湿原は農場を作るにあたって干拓される。[NEWLINE]トータルの建設時間: 9ターン[NEWLINE][NEWLINE]活用可能な資源: 農場は小麦を活用することができる。これによって、そのタイルの食料とゴールドの産出量を1ずつ増加させる。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>製材所は森林タイルの生産力を(森林を伐採することなく)1ポイント増加させる。[NEWLINE]必要となるテクノロジー: 機械
+建設時間: 5ターン[NEWLINE]建築できる場所: 森林</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>鉱山は採鉱のテクノロジーを獲得することで建設できるようになる。鉱山を建設すると多くのタイルの生産力が上がり、様々な資源も活用できるようになる。鉱山は農場と同じく非常に重要な施設である。(以下、建設時間はゲーム速度:スタンダードを選択した場合)[NEWLINE][NEWLINE]必要となるテクノロジー: 採鉱[NEWLINE][NEWLINE]建設できる場所: 丘陵のみ。鉱山はタイルが持つ生産力を1ポイント増加させる。[NEWLINE]建設時間: 5ターン[NEWLINE][NEWLINE]森林: 鉱山は森林タイルにも建てることができる。森林は鉱山の建設時に伐採される。[NEWLINE]トータルの建設時間: 8ターン[NEWLINE][NEWLINE]ジャングル: 青銅器のテクノロジーを学べば、ジャングルにも鉱山を建設できるようになる。ジャングルは鉱山の建設時に伐採される。[NEWLINE]トータルの建設時間: 10ターン[NEWLINE][NEWLINE]湿原: 石工術のテクノロジーを獲得すれば、湿原にも鉱山を建設できるようになる。湿原は鉱山の建設にあたって干拓される。[NEWLINE]トータルの建設時間: 9ターン[NEWLINE][NEWLINE]活用可能な資源: 鉱山は、鉄や石炭、アルミニウム、ウラン、宝石、金、そして銀を活用することができる。[NEWLINE]詳細については各資源の項目を参照のこと。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>必要となるテクノロジー: 生物学[NEWLINE]建設時間: 7ターン[NEWLINE]活用可能な資源: 陸上にある石油(海の石油には洋上プラットフォームが必要となる)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>必要となるテクノロジー: 畜産[NEWLINE]建設時間: 6ターン[NEWLINE]活用可能な資源: 馬、家畜</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>必要となるテクノロジー: 石工術[NEWLINE]建設時間: 6ターン[NEWLINE]活用可能な資源: 大理石</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>森林伐採: 3ターン[NEWLINE]ジャングル伐採: 5ターン[NEWLINE]湿原干拓: 5ターン</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>戦略資源と高級資源は他の文明と取引することができる。相手文明は取引有効期間(25ターン)の間、受け取った資源が有する効果を全て享受することができる。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>他の文明と交渉することでゴールドを(一括で、もしくは25ターンにわたって一定量ずつ)獲得することができる。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>ゴールドの支払いや受け取りは数ターンに渡って行うことができる(通常は25ターン)。たとえば、他文明への支払いを1ターンにつき5ゴールドにし、合計25ターン行うといった選択もできる。両者の間で戦争が勃発すると、両者の同意は破棄される。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>都市は定期的に、特定の高級資源の獲得を要求してくる。要求に答えると、その都市で13ターンの間「国王感謝祭」が開催され、その間、都市の成長率が25%増加する。13ターンが経過すると、都市は他の高級資源を求めてくる。その資源を獲得することができれば、再び13ターンの国王感謝祭が開かれることになる。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>社会制度を採用するには、必要な量の文化ポイントを獲得し、ロックを解除する必要がある。最初の社会制度は、文化ポイントを15獲得することで採用可能になる。そこから先は、必要な文化ポイントが少しずつ増加していく。たくさんの社会制度を採用するほど、採用コストも大きくなっていく。現在の文化ポイントと、次の社会制度がいつ利用できるかについては、ステータスバーにある文化アイコンの上にカーソルを合わせることで確認できる。文化ポイントの増やし方については、文化の項目を参照のこと。[NEWLINE][NEWLINE]必要な文化ポイントを獲得すると、ターン開始時にアラートが表示される。通知が来たら、上部右側にある社会制度アイコン（担当相アイコンの隣）をクリックして、社会制度画面を開く。まだ社会制度を選択したくない場合は、右クリックしてその通知を無視することもできる(ただしそのまま選択するのを忘れていても、二度と通知は来ないので注意)。この画面からは新しい分岐を選択したり、解除済みの分岐内にある制度を採用したりすることができる。選択可能なすべての社会制度(ロック解除済みのものだけでなく)は、社会制度画面の下部にある「詳細」をクリックすると確認できる。[NEWLINE][NEWLINE]必要な文化ポイントを獲得したら、「社会制度を採用」ボタンをクリックして分岐を開く。各社会制度を採用する前に、分岐の解除に文化ポイントを消費しなければならない。分岐を選択すると即座にボーナスを獲得できる。さらに分岐内の各制度を採用すると、その制度特有のボーナスを得ることができる。[NEWLINE][NEWLINE]分岐によっては、同時にロック解除またはアクティブ化して併用することが不可能なものもある(たとえば独裁政治と自由など)。また多くの分岐は、一定の時代になることで初めて使用できるようになる。</Text>
+		</Replace>
 	</Language_JA_JP>
 	<Language_KO_KR>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -146876,6 +147076,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>[ICON_PEACE] 신앙을 모으면 위대한 선지자가 출현합니다. 종교를 창시하거나 강화하려면 반드시 위대한 선지자가 필요합니다. [ICON_PEACE] 신앙을 134 이상 모으면 위대한 선지자가 출현할 확률이 있습니다. 위대한 선지자가 출현하면 "종교 창시" 능력으로 맞춤 종교를 창시할 수 있습니다. 다른 위인과 마찬가지로 위대한 선지자도 특별한 타일 시설을 건설하는 능력 등 다른 능력도 가지고 있습니다.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>필요 기술: 덫사냥[NEWLINE]건설 시간: 5턴[NEWLINE]이용 자원: 상아, 모피, 사슴</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>농장은 가장 먼저, 가장 흔히 건설되는 시설입니다. 모든 문명은 농경 방법을 아는 상태에서 게임을 시작합니다. 농장 시설은 대부분의 타일에 건설할 수 있으며, 자원 위에도 건설할 수 있습니다.[NEWLINE]필요 기술: 농업 (게임 시작 시 습득)[NEWLINE]건설 가능: 농장 시설은 빙하, 산악 또는 자연경관 타일에는 건설할 수 없습니다. 언덕과 사막 타일의 경우 해당 타일이 강이나 호수와 같은 수원이나 다른 농장 시설이 인접한 경우에만 건설 가능합니다. 농장은 타일에서 생산되는 생산력을 1 높여줍니다.[NEWLINE]건설 시간: 5턴[NEWLINE]숲: 광업 기술을 배우면 숲이 있는 타일에 농장을 건설할 수 있습니다. 농장이 건설되면 숲은 자동으로 제거됩니다. 총 건설 시간: 8턴[NEWLINE]정글: 청동 기술을 배우면 정글이 있는 타일에 농장을 건설할 수 있습니다. 농장이 건설되면 정글은 자동으로 제거됩니다. 총 건설 시간: 10턴[NEWLINE]습지: 석공술을 배우면 습지가 있는 타일에서 습지를 제거할 수 있습니다. 농장이 건설되면 습지는 자동으로 제거됩니다. 총 건설 시간: 9턴[NEWLINE]이용 자원: 농장은 밀 자원을 이용하며 타일의 식량과 금 생산량을 각각 1씩 높여줍니다.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>제재소는 숲을 파괴하지 않고 숲이 있는 타일의 생산력을 1 높여줍니다.[NEWLINE]필요 기술: 기계
+        건설 시간: 5턴[NEWLINE]건설 가능 지형: 숲</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>문명이 광업 기술을 습득하면 광산 시설 건설을 배우게 됩니다. 광산을 통해 타일의 생산력을 높일 수 있고 새로운 자원도 접할 수 있습니다. 광산은 농장만큼 중요합니다.[NEWLINE]필요 기술: 광업[NEWLINE]건설 시간:5턴[NEWLINE]숲: 숲이 있는 타일에도 광산을 건설할 수 있습니다. 광산이 건설되면 숲은 자동으로 개간됩니다. 총 건설 시간: 8턴[NEWLINE]정글: 청동 기술을 배우면 정글 타일에도 광산을 건설할 수 있습니다. 광산이 건설되면 정글은 자동으로 개간됩니다. 총 건설 시간: 10턴[NEWLINE]습지: 석공술을 배우면 습지 타일에도 광산을 건설할 수 있습니다. 광산이 건설되면 슾지는 자동으로 개간됩니다. 총 건설 시간: 9턴[NEWLINE]이용 자원: 광산을 건설하면 철, 석탄, 알루미늄, 우라늄, 보석, 금, 은이 지도 상에 나타납니다. 자세한 내용은 각 자원에 대한 항목을 참고하십시오.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>필요 기술: 생물학[NEWLINE]건설 시간: 7턴[NEWLINE]이용 자원: 석유 (육지일 경우. 바다에서 발견되는 석유의 경우 해양 유정을 건설해야 함)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>필요 기술: 목축업[NEWLINE]건설 시간: 6턴[NEWLINE]이용 자원: 말, 소</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>필요 기술: 석공술[NEWLINE]건설 시간: 6턴[NEWLINE]이용 자원: 대리석</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>숲 개간: 3턴[NEWLINE]정글 개간: 5턴[NEWLINE]습지 개간: 5턴</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>전략 자원과 사치품을 다른 문명과 교역할 수 있습니다. 상대 문명은 무역이 지속되는 동안(25턴) 해당 자원에 대한 혜택을 모두 누릴 수 있습니다.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>다른 문명과의 협상 중에 금을 얻을 수도 있습니다. 한 번에 받을 수도 있고 총 25턴 동안 턴마다 일정량을 받을 수도 있습니다.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>여러 턴(보통 25턴)에 걸쳐 진행되는 교역을 협상할 수도 있습니다. 예를 들면, 다른 문명에 25턴 동안 매 턴 금을 5씩 지급하기로 협의할 수 있습니다. 두 문명이 전쟁에 돌입하면 이 협정은 파기되며 효력을 상실합니다.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>도시에서는 주기적으로 지도자에게 특정 사치품을 요구합니다. 사치품을 제공하면 도시에서 '황제 사랑 주간'이 13턴 동안 진행되며 도시의 성장률 역시 25% 증가합니다. 13턴이 지나면 도시는 또 다른 사치품을 요구합니다. 이 요구를 충족하면 다시 '황제 사랑 주간'이 13턴 동안 이어집니다.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>문화를 충분히 축적하면 사회 정책을 채택할 수 있게 됩니다. 문화를 15만큼 축적하면 첫 번째 정책을 채택할 수 있으며 다음 정책은 조금 더 많은 문화를 필요로 합니다. 채택한 정책 수가 많을수록 채택 비용이 점점 증가합니다. 현재 보유한 문화와 채택 가능한 다음 정책을 확인하려면 상태 막대에 있는 문화 아이콘에 마우스 커서를 올리십시오. 문화를 축적하는 방법은 문화 섹션에서 확인할 수 있습니다.[NEWLINE][NEWLINE]문화가 충분히 축적되면 플레이어 턴에 알림이 표시됩니다. 화면 우측 상단에 있는 사회 정책 아이콘(고문 옆에 위치)을 클릭하면 사회 정책 패널이 열립니다. 해당 턴에 정책을 선택하고 싶지 않으면 경고창을 오른쪽 클릭하여 끕니다. (다만 이 경우 게임에서 다시 경고해주지 않으므로 주의해야 합니다.) 여기서 새 계열을 선택하거나 열린 계열에서 새로운 정책을 열 수 있습니다. 선택 가능한 모든 정책(열린 정책에만 한정되지 않음)을 모두 확인하려면 패널 아래쪽에 있는 고급 보기 전환을 클릭합니다.[NEWLINE][NEWLINE]필요한 문화를 축적하면 '정책 채택' 버튼을 클릭하여 해당 계열을 살펴볼 수 있습니다. 하지만 정책을 선택하려면 우선 문화를 소모하여 각 정책의 잠금을 해제해야 합니다. 계열을 채택하면 즉시 보너스를 받을 수 있으며, 하위 정책을 선택하면 비슷한 종류의 추가 보너스를 받게 됩니다.[NEWLINE][NEWLINE]전제정치나 평등 같은 일부 계열은 동시에 잠금을 해제하거나 채택할 수 없으며, 특정 시대에 접어들지 않으면 사용할 수 없는 계열도 많습니다.</Text>
+		</Replace>
 	</Language_KO_KR>
 	<Language_PL_PL>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP"> 
@@ -150166,6 +150406,45 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>Wielcy prorocy pojawiają się, gdy zbierzesz odpowiednią ilość [ICON_PEACE] wiary. Tylko oni potrafią zakładać lub rozwijać religię. Po zebraniu co najmniej 134 [ICON_PEACE] pkt. wiary (w szybkiej grze) masz szansę na pozyskanie wielkiego proroka. Gdy już się go doczekasz, możesz stworzyć własną religię, używając jego zdolności „Załóż religię”. Prorocy, tak jak pozostali wielcy ludzie, posiadają także inne zdolności, w tym stworzenie specjalnego ulepszenia.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>Wymagana technologia: łowiectwo[NEWLINE]Czas budowy: 5 tur[NEWLINE]Dostęp do surowców: kość słoniowa, futra, zwierzyna</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>Farma to pierwsze i najpopularniejsze ulepszenie. Wszystkie cywilizacje zaczynają grę z odpowiednią wiedzą potrzebną do budowy farm. To ulepszenie można budować na większości pól i na różnych surowcach:[NEWLINE]Wymagana technologia: rolnictwo (zdobywane na początku gry)[NEWLINE]Można budować: na polach innych niż lód, góry lub cuda natury. Na wzgórzach i pustyniach mogą powstać, tylko jeśli ich pola sąsiadują ze źródłami wody pitnej, takimi jak rzeki, jeziora lub inne farmy. Farmy zwiększają wydajność pola o 1 żywności.[NEWLINE]Czas budowy: 5 tur[NEWLINE]Lasy: farmy można budować na polach lasu po odkryciu technologii górnictwa. Zbudowanie farmy powoduje usunięcie lasu. Całkowity czas budowy: 8 tur[NEWLINE]Dżungla: farmy można budować na polach dżungli po wynalezieniu technologii obróbki brązu. Zbudowanie farmy powoduje usunięcie dżungli. Całkowity czas budowy: 10 tur[NEWLINE]Mokradła: Farmy można budować na polach z mokradłami po wynalezieniu murarstwa. Zbudowanie farmy powoduje usunięcie mokradła. Całkowity czas budowy: 9 tur[NEWLINE]Dostęp do surowców: farmy mają dostęp do zasobów pszenicy, zwiększając przychód z pola o 1 żywności i 1 złota.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>Tartaki zwiększają wydajność zalesionych pól o 1 produkcji, nie niszcząc przy tym lasu.[NEWLINE]Wymagana technologia: mechanika[NEWLINE]Czas budowy: 5 tur[NEWLINE]Można budować w: lasach</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>Kopalnia to ulepszenie, które poznajesz, gdy cywilizacja wynajdzie technologię górnictwa. Można ją wykorzystać do zwiększenia produkcji wielu pól, odblokowuje także różne surowce. Kopalnie są równie istotne, jak farmy.[NEWLINE]Wymagana technologia: górnictwo[NEWLINE]Można budować: tylko na polach ze wzgórzami. Kopalnie zwiększają wydajność pola o 1 produkcji.[NEWLINE]Czas budowy: 5 tur[NEWLINE]Lasy: kopalnie można budować na zalesionych polach. Kiedy powstaje kopalnia, las zostaje usunięty. Całkowity czas budowy: 8 tur.[NEWLINE]Dżungla: kopalnie można budować na polach dżungli po wynalezieniu technologii obróbki brązu. Kiedy powstaje kopalnia, dżungla zostaje usunięta. Całkowity czas budowy: 10 tur[NEWLINE]Mokradła: kopalnie można budować na polach z mokradłami po wynalezieniu technologii murarstwa. Kiedy powstaje kopalnia, mokradła zostają usunięte. Całkowity czas budowy: 9 tur[NEWLINE]Dostęp do surowców: kopalnie odblokowują zasoby żelaza, węgla, aluminium, uranu, kamieni szlachetnych, złota i srebra. Szczegóły znajdziesz w opisach poszczególnych zasobów.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>Wymagana technologia: biologia[NEWLINE]Czas budowy: 7 tur[NEWLINE]Dostęp do surowców: ropa naftowa (na lądzie; na morzu ropę pozyskuje się z platform wiertniczych)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>Wymagana technologia: hodowla zwierząt[NEWLINE]Czas budowy: 6 tur[NEWLINE]Dostęp do surowców: konie, bydło</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>Wymagana technologia: murarstwo[NEWLINE]Czas budowy: 6 tur[NEWLINE]Dostęp do surowców: marmur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>Usunięcie lasu: 3 tury[NEWLINE]Usunięcie dżungli: 5 tur[NEWLINE]Osuszenie mokradeł: 5 tur</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>Istnieje możliwość wymiany handlowej surowców strategicznych i luksusowych. Surowce dostarczane są przez 25 tur.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>Istnieje możliwość wynegocjowania traktatu, który zagwarantuje jednorazowe przekazanie twojej cywilizacji określonej ilości złota lub spowoduje przekazywanie stałej kwoty przez 25 tur.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>Złoto może zostać przekazane również w formie stałego trybutu, który wypłacany jest przez określoną liczbę tur (przeważnie 25). Przykładowo – możesz zgodzić się wypłacać 5 sztuk złota co turę przez 25 tur w zamian za utrzymanie pokoju. Umowy tego typu tracą ważność, jeżeli cywilizacje rozpoczną wojnę.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>Od czasu do czasu miasto może poprosić o określony surowiec luksusowy. Jeśli go dostarczysz, miasto będzie przez 13 tur celebrować „Dzień uwielbienia dla króla” i w tym czasie tempo jego wzrostu zwiększy się o 25%. Gdy te 13 tur dobiegnie końca, miasto będzie się domagać innego surowca luksusowego. Spełnienie prośby sprawi, że miasto przedłuży święto o kolejne 13 tur.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>Możesz się zdecydować na przyjęcie i odblokowanie ustroju społecznego, gdy tylko zbierzesz wystarczająco dużo punktów kultury. Pierwszy staje się dostępny po zdobyciu 15 punktów kultury, a każdy kolejny wymaga ich nieco więcej. Koszt każdego kolejnego rodzaju ustroju zwiększa się. Żeby zobaczyć, ile punktów kultury posiadasz i kiedy następny rodzaj ustroju społecznego stanie się dostępny, przytrzymaj kursor ponad ikoną kultury na pasku informacyjnym. Więcej o zdobywaniu punktów kultury przeczytasz w dziale o kulturze.[NEWLINE][NEWLINE]Gdy już będziesz mieć wystarczająco dużo punktów kultury, otrzymasz podczas swojej tury powiadomienie. Kliknij na ikonę ustrojów społecznych w górnym prawym rogu ekranu (zaraz obok twoich doradców), żeby otworzyć ich panel. Jeśli nie chcesz wybierać ustroju w danej turze, możesz kliknąć prawym klawiszem na powiadomieniu, żeby je odrzucić (gra nie przypomni ci o tym ponownie, więc może to być ryzykowne). Na panelu możesz albo otworzyć nową gałąź ustrojów, albo odblokować nowy rodzaj ustroju w ramach odblokowanej gałęzi. Żeby zobaczyć wszystkie możliwe rodzaje ustrojów (nie tylko te odblokowane przez ciebie), kliknij na przełącznik widoku zaawansowanego znajdujący się u dołu panelu.[NEWLINE][NEWLINE]Kiedy już zdobędziesz wymaganą ilość kultury, kliknij na przycisk „Przyjmij ustrój”, żeby otworzyć wybraną gałąź do badania – uprzednio musisz wydać punkty, by uzyskać dostęp do danej gałęzi, zanim odblokujesz jakikolwiek ustrój. Otwarcie każdej nowej gałęzi da ci natychmiastowe korzyści, razem z poszczególnymi rodzajami ustrojów, z których każdy zapewni więcej premii tej samej natury.[NEWLINE][NEWLINE]Niektóre gałęzie (jak np. Autokracja i Swobody) nie mogą być równocześnie odblokowane i aktywne, a wiele gałęzi staje się dostępnych dopiero, gdy wkroczysz w odpowiednią erę.</Text>
 		</Replace>
 	</Language_PL_PL>
 	<Language_RU_RU>
@@ -156870,6 +157149,46 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_SPECIALISTSANDGP_GREATPROPHET_BODY">
 			<Text>大預言家的誕生是[ICON_PEACE]信仰值累積的成果，其是唯一可創立或強化宗教的單位。當累積到足夠[ICON_PEACE]信仰值（在快速的遊戲中，其至少為134）時，就有機會誕生大預言家。您可使用其「創立宗教」能力以創造您自己的宗教。同其他偉人一樣，大預言家擁有如建造特殊改良設施等其他能力。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_CAMP_HEADING3_BODY">
+			<Text>科技要求：誘捕術[NEWLINE]建造時間：5回合[NEWLINE]可獲得資源：象牙、毛皮、鹿群</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_FARM_HEADING3_BODY">
+			<Text>作為最早也是最常建的改良設施，在遊戲的一開始，所有文明便可建造農場。在大多數單元格及一些資源之上可以修建農場。[NEWLINE]科技要求：農耕技術（遊戲開始便獲得）[NEWLINE]可建地形：農場設施不可建造在浮冰、山嶽或自然奇觀上；其只可建在鄰接河流或湖泊等淡水資源又或另一農場改良設施的丘陵和沙漠上。農場可增加單元格1點食物產出。[NEWLINE]建造時間：5回合[NEWLINE]森林：獲得採礦業科技後，便可清除森林以建造農場。總建造時間：8回合[NEWLINE]叢林：獲得冶銅術後，便可將叢林清除以建造農場。總建造時間：10回合[NEWLINE]濕地：獲得砌造術後，便可將濕地清除以建造農場。總建造時間：9回合[NEWLINE]可獲資源：農場可以獲得小麥資源，增加單元格1點食物和1點金幣的產出。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_LUMBERMILL_HEADING3_BODY">
+			<Text>在森林未破壞的情況下，鋸木場能使有森林的單元格產出增加1生產力。[NEWLINE]科技要求：機械學
+        建造時間：5回合[NEWLINE]可建地形：森林</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_MINE_HEADING3_BODY">
+			<Text>當文明獲得採礦業科技時，便可建造礦場改良設施。其可提高許多單元格的生產力，并解鎖各種不同資源。礦場同農場一樣重要。[NEWLINE]科技要求：採礦業[NEWLINE]可建地形：只可建在丘陵單元格。其將增加單元格1單位的生產力產出。[NEWLINE]建造時間：5回合[NEWLINE]森林：再將森林清除後，便可建造礦場。總建造時間：8回合。[NEWLINE]叢林：獲得冶銅術後，便可清除叢林以建造礦場。總建造時間：10回合[NEWLINE]濕地：獲得砌造術後，便可清除濕地以建造礦場。總建造時間：9回合[NEWLINE]可獲資源：礦場可解鎖鐵、煤炭、鋁材、鈾礦、寶石、黃金和白銀等資源。詳細說明請參考單個資源詞目部分。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_OILWELL_HEADING3_BODY">
+			<Text>科技要求：生物學[NEWLINE]建造時間：7回合[NEWLINE]可獲得資源：石油（陸地上；海上需要鑽油平臺）</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_PASTURE_HEADING3_BODY">
+			<Text>科技要求：畜牧業[NEWLINE]建造時間：6回合[NEWLINE]可獲得資源：馬群、牛群</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_QUARRY_HEADING3_BODY">
+			<Text>科技要求：砌造術[NEWLINE]建造時間：6回合[NEWLINE]可獲得資源：大理石</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_WORKERS_TIMETOCLEARLAND_HEADING3_BODY">
+			<Text>移除森林：3回合[NEWLINE]移除叢林：5回合[NEWLINE]清理濕地：5回合</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_DIPLOMACY_RESOURCES_HEADING3_BODY">
+			<Text>您可與其他文明交易戰略及奢侈品資源。該文明將在貿易協定時間內（25回合），獲得交易資源所提供的全部獎勵。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_DIPLOMACY_HEADING3_BODY">
+			<Text>與另一個文明談判時，您可能會獲得一次性或分回定量（最多25回合）的金幣。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_GOLD_PERTURN_HEADING4_BODY">
+			<Text>您可以進行一場持續一定回合數的交易（通常是25回合）。例如，您可同意每回合向另一文明支付5個單位的金幣並連續25個回合。一旦雙方交戰，此類協定便會失效。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_RESOURCES_CITYREQUESTS_HEADING3_BODY">
+			<Text>城市定期會有特定的奢侈品資源需求。如果您滿足這個需求，城市便會進入長達13回合的「敬王之日」，此期間的城市人口成長率提高25%。在13回合結束後，城市會再次出現另一種奢侈品資源的需求。滿足這個需求後，城市將再次進入13回合的「敬王之日」。</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_SOCIALPOLICY_GAINING_HEADING2_BODY">
+			<Text>當累積足夠文化點數後，您便可以解鎖並採用一項新的社會政策：第一項社會政策將消耗15點文化值，之後的每項政策所需點數將有所增加。每採用的一項新政策，其消耗的文化值將逐步提高。移動遊標至狀態欄的文化圖示上，可看到文明目前累積的文化值及下項政策何時可用。關於累積文化值的詳細說明，請參考「文化」部分。[NEWLINE][NEWLINE]當您累積足夠文化值時，您會在回合內收到提示。點擊右上角的社會政策圖示（位於顧問圖示旁）以開啟社會政策面板。如暫不想選擇政策，可右鍵點擊提示以取消（風險：其後遊戲中，您將不會再收到該提示）。在面板中，您可選擇一條新社會政策分支或在已解鎖的分支中，選擇一項新政策。瀏覽全部可用政策（包括已解鎖項目），請點擊面板底部的「進階視圖」按鈕。[NEWLINE][NEWLINE]當累積所需文化值點數後，點擊「採用政策」按鈕以開啟所選的政策分支並瀏覽。在解鎖任何一項政策前，玩家必須先消耗點數以選擇該政策分支。每選擇一條政策分支，您可馬上得到加成；而其中的各項政策條目，還可提供您更多其他加成。[NEWLINE][NEWLINE]某些政策分支（如獨裁政策和自由制度）不能同時解鎖及啟動，並且許多分支只可在後期的時代才可選擇。</Text>
 		</Replace>
 	</Language_ZH_Hant_HK>
 
