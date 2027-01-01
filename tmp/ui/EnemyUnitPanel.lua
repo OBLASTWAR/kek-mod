@@ -469,13 +469,6 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 			end
 			
-			iModifier = pMyPlayer:GetFoundedReligionEnemyCityCombatMod(pPlot);
-			if (iModifier ~= 0) then
-				controlTable = g_MyCombatDataIM:GetInstance();
-				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_ENEMY_CITY_BELIEF_BONUS" );
-				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
-			end
-			
 			-- Sapper unit modifier
 			if (pMyUnit:IsNearSapper(pCity)) then
 				iModifier = GameDefines["SAPPED_CITY_ATTACK_MODIFIER"];
