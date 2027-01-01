@@ -108,6 +108,7 @@ CvGame::CvGame() :
 	, m_pDiploResponseQuery(NULL)
 	, m_bFOW(true)
 #ifdef REVEAL_MAP_GAME_OVER
+	, m_bReplayHeldBack(false)
 	, m_bEndGameView(false)
 	, m_uiLastOtherHumans(0)
 #endif
@@ -1172,6 +1173,7 @@ void CvGame::uninit()
 	m_bReceivedFirstMission = false;
 #endif
 #ifdef REVEAL_MAP_GAME_OVER
+	m_bReplayHeldBack = false;
 	m_bEndGameView = false;
 	m_uiLastOtherHumans = 0;
 #endif
@@ -7387,6 +7389,14 @@ void CvGame::setWinner(TeamTypes eNewWinner, VictoryTypes eNewVictory)
 #ifdef REVEAL_MAP_GAME_OVER
 		if (m_bEndGameView && getVictory() != NO_VICTORY)
 		{
+#ifdef KEK_REPLAY_ONLY_WITH_END_GAME_MAP
+			// This machine was over before the result came: it gets its replay now
+			if (m_bReplayHeldBack)
+			{
+				m_bReplayHeldBack = false;
+				gDLL->saveReplay();
+			}
+#endif
 			revealMapAtGameEnd();
 		}
 #endif
@@ -12233,6 +12243,10 @@ void CvGame::writeReplay(FDataStream& kStream)
 //	-----------------------------------------------------------------------------------------------
 void CvGame::saveReplay()
 {
+#ifdef KEK_REPLAY_ONLY_WITH_END_GAME_MAP
+	m_bReplayHeldBack = isNetworkMultiPlayer() && !m_bEndGameView;
+	if (!m_bReplayHeldBack)
+#endif
 	gDLL->saveReplay();
 
 	CvPlayerAI& activePlayer = GET_PLAYER(getActivePlayer());
