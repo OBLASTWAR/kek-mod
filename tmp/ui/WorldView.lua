@@ -449,6 +449,134 @@ InterfaceModeMessageHandler[InterfaceModeTypes.INTERFACEMODE_REBASE][MouseEvents
 end
 
 
+-- KEK: what the player is aiming at. A right-click with a ranged unit on an enemy that had just moved away
+-- was sent as a move onto its tile: by the time of the click the game had already moved the enemy, even if
+-- it was still drawn there. So remember the enemy combat unit that was under the mouse since the mouse came
+-- onto this tile. If it is alive and somewhere else at the click, the click was a shot at it: no order.
+-- The same goes for a worker that was under that enemy: without this it was shot, or moved onto, instead.
+-- Clicking again, or moving the mouse off the tile and back, moves there. Only this PC, no order is sent.
+local g_kekAimX, g_kekAimY = -1, -1;
+local g_kekAimPlayer, g_kekAimUnit = -1, -1;
+
+-- Enemies that are only just leaving their tile on screen. The game moves a unit at once, the engine draws it on
+-- the new tile about a frame later and then reports the new position to the UI (80-490 ms after the move at
+-- 7 fps). Until that report, a click on the old tile is a click on the unit. This covers a mouse that came onto the
+-- tile after the game moved the unit, which the aim above can't know.
+local g_kekUnitPos = {};	-- [player][unit] = { x, y } in the game
+local g_kekStillDrawn = {};	-- [player][unit] = { x, y } the tile it is leaving
+for iPlayer = 0, GameDefines.MAX_PLAYERS - 1 do
+	g_kekUnitPos[iPlayer] = {};
+	g_kekStillDrawn[iPlayer] = {};
+	local pPlayer = Players[iPlayer];
+	if pPlayer and pPlayer:IsAlive() then
+		for unit in pPlayer:Units() do
+			g_kekUnitPos[iPlayer][unit:GetID()] = { unit:GetX(), unit:GetY() };
+		end
+	end
+end
+
+GameEvents.UnitSetXY.Add( function( iPlayer, iUnit, x, y )
+	local positions = g_kekUnitPos[iPlayer];
+	if not positions then
+		return;
+	end
+	local old = positions[iUnit];
+	positions[iUnit] = { x, y };
+	if not old or (old[1] == x and old[2] == y) or g_kekStillDrawn[iPlayer][iUnit] then
+		return;		-- several tiles in one move: it is still drawn on the first one
+	end
+	local iTeam = Game.GetActiveTeam();
+	local unit = Players[iPlayer]:GetUnitByID( iUnit );
+	local oldPlot = Map.GetPlot( old[1], old[2] );
+	if unit and oldPlot and unit:IsCombatUnit() and Teams[iTeam]:IsAtWar( unit:GetTeam() )
+		and oldPlot:IsVisible( iTeam, false ) and not unit:IsInvisible( iTeam, false ) then
+		g_kekStillDrawn[iPlayer][iUnit] = old;
+	end
+end );
+
+local function KekUnitRedrawn( iPlayer, iUnit )
+	local drawn = g_kekStillDrawn[iPlayer];
+	if drawn then
+		drawn[iUnit] = nil;
+	end
+end
+Events.LocalMachineUnitPositionChanged.Add( KekUnitRedrawn );
+-- UnitVisibilityChanged and SerialEventUnitTeleportedToHex come with every move, a frame too early to use here.
+Events.UnitVisibilityChanged.Add( function( iPlayer, iUnit, bVisible )
+	if not bVisible then
+		KekUnitRedrawn( iPlayer, iUnit );		-- gone into the fog: no position report
+	end
+end );
+
+local function KekUnitMovedOff( iPlayer, iUnit, plot )
+	local unit = Players[iPlayer]:GetUnitByID( iUnit );
+	return unit and not unit:IsDead() and not unit:IsDelayedDeath() and not unit:AtPlot( plot );
+end
+
+local function KekUpdateAim()
+	local plot = Map.GetPlot( UI.GetMouseOverHex() );
+	if not plot then
+		return;
+	end
+	local x, y = plot:GetX(), plot:GetY();
+	if x ~= g_kekAimX or y ~= g_kekAimY then
+		g_kekAimX, g_kekAimY = x, y;
+		g_kekAimPlayer, g_kekAimUnit = -1, -1;
+		-- The mouse came onto a unit that is only still drawn here: that is the one aimed at, also if the
+		-- screen catches up before the mouse button is released.
+		for iPlayer, units in pairs( g_kekStillDrawn ) do
+			for iUnit, drawn in pairs( units ) do
+				if drawn[1] == x and drawn[2] == y then
+					g_kekAimPlayer, g_kekAimUnit = iPlayer, iUnit;
+				end
+			end
+		end
+	end
+	local iActivePlayer = Game.GetActivePlayer();
+	if plot:GetNumUnits() > 0 and plot:IsVisibleEnemyUnit( iActivePlayer ) then
+		local iTeam = Game.GetActiveTeam();
+		for i = 0, plot:GetNumUnits() - 1 do
+			local unit = plot:GetUnit( i );
+			if unit and unit:IsCombatUnit() and not unit:IsInvisible( iTeam, false ) and Teams[iTeam]:IsAtWar( unit:GetTeam() ) then
+				g_kekAimPlayer, g_kekAimUnit = unit:GetOwner(), unit:GetID();
+				return;
+			end
+		end
+	end
+end
+Events.LocalMachineAppUpdate.Add( KekUpdateAim );
+
+-- True once if the enemy aimed at on this tile has moved away. pUnit: the shooter, nil for a city.
+local function KekAimedEnemyLeft( pUnit, plot )
+	if pUnit and not pUnit:IsRanged() then
+		return false;
+	end
+	local x, y = plot:GetX(), plot:GetY();
+	local bLeft = false;
+	if g_kekAimUnit ~= -1 and x == g_kekAimX and y == g_kekAimY and KekUnitMovedOff( g_kekAimPlayer, g_kekAimUnit, plot ) then
+		g_kekAimPlayer, g_kekAimUnit = -1, -1;
+		bLeft = true;
+	end
+	for iPlayer, units in pairs( g_kekStillDrawn ) do
+		for iUnit, drawn in pairs( units ) do
+			if drawn[1] == x and drawn[2] == y then
+				units[iUnit] = nil;
+				bLeft = bLeft or KekUnitMovedOff( iPlayer, iUnit, plot );
+			end
+		end
+	end
+	if bLeft then
+		-- Another enemy combat unit is there now: the click is for that one.
+		for i = 0, plot:GetNumUnits() - 1 do
+			local unit = plot:GetUnit( i );
+			if unit and unit:IsCombatUnit() and not unit:IsInvisible( Game.GetActiveTeam(), false ) and Teams[Game.GetActiveTeam()]:IsAtWar( unit:GetTeam() ) then
+				return false;
+			end
+		end
+	end
+	return bLeft;
+end
+
 function AirStrike( wParam, lParam )
 	local plot = Map.GetPlot( UI.GetMouseOverHex() );
 	local plotX = plot:GetX();
@@ -462,6 +590,10 @@ function AirStrike( wParam, lParam )
 		return true;
 	end
 		
+	if pHeadSelectedUnit and KekAimedEnemyLeft(pHeadSelectedUnit, plot) then
+		return true;
+	end
+
 	-- should handle the case of units bombarding tiles when they are already at war
 	if pHeadSelectedUnit and pHeadSelectedUnit:CanRangeStrikeAt(plotX, plotY, true, true) then
 		local interfaceMode = UI.GetInterfaceMode();
@@ -510,6 +642,10 @@ function RangeAttack( wParam, lParam )
 		return true;
 	end
 		
+	if pHeadSelectedUnit and KekAimedEnemyLeft(pHeadSelectedUnit, plot) then
+		return true;
+	end
+
 	-- should handle the case of units bombarding tiles when they are already at war
 	if pHeadSelectedUnit and pHeadSelectedUnit:CanRangeStrikeAt(plotX, plotY, true, true) then
 		Game.SelectionListGameNetMessage(GameMessageTypes.GAMEMESSAGE_PUSH_MISSION, MissionTypes.MISSION_RANGE_ATTACK, plotX, plotY, 0, false, bShift);
@@ -557,6 +693,10 @@ function CityBombard( wParam, lParam )
 		return true;
 	end
 		
+	if pHeadSelectedCity and KekAimedEnemyLeft(nil, plot) then
+		return true;
+	end
+
 	if pHeadSelectedCity and pHeadSelectedCity:CanRangeStrike() then
 		if pHeadSelectedCity:CanRangeStrikeAt(plotX,plotY, true, true) then
 			Game.SelectedCitiesGameNetMessage(GameMessageTypes.GAMEMESSAGE_DO_TASK, TaskTypes.TASK_RANGED_ATTACK, plotX, plotY);
@@ -757,6 +897,12 @@ function MovementRButtonUp( wParam, lParam )
 				ClearAllHighlights();
 				return true;
 			end
+		end
+
+		if KekAimedEnemyLeft(pHeadSelectedUnit, plot) then
+			UI.SetInterfaceMode(InterfaceModeTypes.INTERFACEMODE_SELECTION);
+			ClearAllHighlights();
+			return true;
 		end
 
 		-- No visible enemy to bombard, just move

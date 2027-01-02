@@ -2000,4 +2000,15 @@
 // (InGame.lua). Idea from ImmoSS' map pings.
 #define KEK_MAP_PING
 
+// A right-click with a ranged unit on an enemy it can't shoot right now was sent as a move. The
+// game drops that move if the enemy is still there when it runs, but with some ping the enemy
+// can be gone by then and the unit moved onto its tile. Such a click is now sent as an attack.
+// Decided by what is on the tile when the player clicks, on their PC.
+#define KEK_RANGED_CLICK_NEVER_MOVES_ONTO_TARGET
+// A shot at a combat unit no longer hits the civilian under it when the combat unit is gone
+// by the time the order runs: it is cancelled and the attack is kept. Units, planes, cities.
+// The order carries what was aimed at. PCs that run the shot and the target's move in the same order
+// get the same result; this does not fix PCs that run them in a different order (game 9651 T120).
+#define KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+
 #endif

@@ -637,6 +637,15 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 				}
 			}
 
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+			else if(kMissionData.eMissionType == CvTypes::getMISSION_RANGE_ATTACK() && (kMissionData.iFlags & MISSION_MODIFIER_COMBAT_TARGET_ONLY)
+				&& !hUnit->canRangeStrikeAt(kMissionData.iData1, kMissionData.iData2, true, false))
+			{
+				// The combat unit this was aimed at is gone. Keep the attack.
+				bDone = true;
+			}
+#endif
+
 			else if(kMissionData.eMissionType == CvTypes::getMISSION_RANGE_ATTACK())
 			{
 #ifdef FIX_AIR_STRIKE_WHEN_DECLARING_WAR
@@ -1473,7 +1482,12 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 			else if(pkQueueData->eMissionType == CvTypes::getMISSION_RANGE_ATTACK())
 			{
 				MissionData& kMissionData = *hUnit->HeadMissionQueueNode();
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+				if(GC.getMap().plot(kMissionData.iData1, kMissionData.iData2) == NULL
+					|| !hUnit->canRangeStrikeAt(kMissionData.iData1, kMissionData.iData2, true, !(kMissionData.iFlags & MISSION_MODIFIER_COMBAT_TARGET_ONLY)))
+#else
 				if(GC.getMap().plot(kMissionData.iData1, kMissionData.iData2) == NULL || !hUnit->canRangeStrikeAt(kMissionData.iData1, kMissionData.iData2))
+#endif
 				{
 					// Invalid, delete the mission
 					bDelete = true;

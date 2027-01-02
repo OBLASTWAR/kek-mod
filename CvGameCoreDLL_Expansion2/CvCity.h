@@ -719,8 +719,8 @@ public:
 	bool IsHasBuildingThatAllowsRangeStrike() const;
 
 	bool canRangeStrikeAt(int iX, int iY) const;
-	CityTaskResult rangeStrike(int iX, int iY);
-	CvUnit* rangedStrikeTarget(CvPlot* pPlot);
+	CityTaskResult rangeStrike(int iX, int iY, bool bCombatTargetOnly = false);
+	CvUnit* rangedStrikeTarget(CvPlot* pPlot, bool bNoncombatAllowed = true);
 	bool canRangedStrikeTarget(const CvPlot& targetPlot) const;
 
 	int rangeCombatUnitDefense(_In_ const CvUnit* pDefender) const;

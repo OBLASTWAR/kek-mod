@@ -2858,6 +2858,22 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bShift)
 
 	if(pkSelectedUnit != NULL)
 	{
+#ifdef KEK_RANGED_CLICK_NEVER_MOVES_ONTO_TARGET
+		// The UI comes here when the unit can't shoot the plot now (out of range, attack used up, not set up).
+		// A ranged unit can't move onto an enemy, so a move order is dropped if the enemy is still there when it
+		// runs. With some ping the enemy can be gone by then, and the unit moved onto its tile. The click was
+		// meant for the enemy: send it as an attack, which never moves the unit.
+		if(pkSelectedUnit->isRanged() && pkSelectedUnit->getDomainType() != DOMAIN_AIR)
+		{
+			UnitHandle pTarget = pPlot->getBestDefender(NO_PLAYER, pkSelectedUnit->getOwner(), pkSelectedUnit, true, false, false, false);
+			if(pPlot->isVisible(pkSelectedUnit->getTeam())
+				&& ((pTarget && !pTarget->isInvisible(getActiveTeam(), false)) || pPlot->isEnemyCity(*pkSelectedUnit)))
+			{
+				selectionListGameNetMessage(GAMEMESSAGE_PUSH_MISSION, CvTypes::getMISSION_RANGE_ATTACK(), pPlot->getX(), pPlot->getY(), 0, false, bShift);
+				return;
+			}
+		}
+#endif
 		if(pkSelectedUnit->CanSwapWithUnitHere(*pPlot))
 		{
 			selectionListGameNetMessage(GAMEMESSAGE_SWAP_UNITS, CvTypes::getMISSION_SWAP_UNITS(), pPlot->getX(), pPlot->getY(), 0, false, bShift);
@@ -2898,6 +2914,22 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 						return;
 					}
 					iFlags |= MISSION_MODIFIER_LATE_IN_TIMED_TURN;
+				}
+			}
+#endif
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+			// Planes attack with a move order.
+			if (eMessage == GAMEMESSAGE_PUSH_MISSION && ((MissionTypes)iData2 == CvTypes::getMISSION_RANGE_ATTACK()
+				|| ((MissionTypes)iData2 == CvTypes::getMISSION_MOVE_TO() && pkSelectedUnit->getDomainType() == DOMAIN_AIR)))
+			{
+				CvPlot* pTargetPlot = GC.getMap().plot(iData3, iData4);
+				if (pTargetPlot && !pTargetPlot->isCity())
+				{
+					UnitHandle pTarget = pTargetPlot->getBestDefender(NO_PLAYER, pkSelectedUnit->getOwner(), pkSelectedUnit, true, false, false, false);
+					if (pTarget && !pTarget->isInvisible(getActiveTeam(), false))
+					{
+						iFlags |= MISSION_MODIFIER_COMBAT_TARGET_ONLY;
+					}
 				}
 			}
 #endif
@@ -3051,6 +3083,18 @@ void CvGame::selectedCitiesGameNetMessage(int eMessage, int iData2, int iData3, 
 					break;
 
 				case GAMEMESSAGE_DO_TASK:
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+					// bOption on a city's ranged attack: aimed at a combat unit, do not hit a civilian instead.
+					if((TaskTypes)iData2 == TASK_RANGED_ATTACK)
+					{
+						CvPlot* pTargetPlot = GC.getMap().plot(iData3, iData4);
+						if(pTargetPlot)
+						{
+							const CvUnit* pTarget = pSelectedCity->rangedStrikeTarget(pTargetPlot, false);
+							bOption = pTarget && !pTarget->isInvisible(getActiveTeam(), false);
+						}
+					}
+#endif
 					gDLL->sendDoTask(pSelectedCity->GetID(), ((TaskTypes)iData2), iData3, iData4, bOption, bAlt, bShift, bCtrl);
 					break;
 

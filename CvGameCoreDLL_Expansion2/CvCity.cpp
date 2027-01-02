@@ -1940,7 +1940,11 @@ CityTaskResult CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOpt
 		break;
 
 	case TASK_RANGED_ATTACK:
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+		eResult = rangeStrike(iData1, iData2, bOption);
+#else
 		eResult = rangeStrike(iData1,iData2);
+#endif
 		break;
 
 	case TASK_CREATE_PUPPET:
@@ -15830,7 +15834,7 @@ bool CvCity::canRangeStrikeAt(int iX, int iY) const
 }
 
 //	----------------------------------------------------------------------------
-CityTaskResult CvCity::rangeStrike(int iX, int iY)
+CityTaskResult CvCity::rangeStrike(int iX, int iY, bool bCombatTargetOnly)
 {
 	VALIDATE_OBJECT
 	CvUnit* pDefender;
@@ -15844,6 +15848,12 @@ CityTaskResult CvCity::rangeStrike(int iX, int iY)
 	}
 
 	if(!canRangeStrikeAt(iX, iY))
+	{
+		return eResult;
+	}
+
+	// The combat unit this was aimed at is gone. Keep the attack.
+	if(bCombatTargetOnly && rangedStrikeTarget(pPlot, false) == NULL)
 	{
 		return eResult;
 	}
@@ -15911,10 +15921,10 @@ bool CvCity::canRangedStrikeTarget(const CvPlot& targetPlot) const
 }
 
 //	--------------------------------------------------------------------------------
-CvUnit* CvCity::rangedStrikeTarget(CvPlot* pPlot)
+CvUnit* CvCity::rangedStrikeTarget(CvPlot* pPlot, bool bNoncombatAllowed)
 {
 	VALIDATE_OBJECT
-	UnitHandle pDefender = pPlot->getBestDefender(NO_PLAYER, getOwner(), NULL, true, false, false, /*bNoncombatAllowed*/ true);
+	UnitHandle pDefender = pPlot->getBestDefender(NO_PLAYER, getOwner(), NULL, true, false, false, bNoncombatAllowed);
 
 	if(pDefender)
 	{

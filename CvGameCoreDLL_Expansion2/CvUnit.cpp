@@ -20033,7 +20033,11 @@ bool CvUnit::UnitAttack(int iX, int iY, int iFlags, int iSteps)
 			// Air mission
 			if(getDomainType() == DOMAIN_AIR && GetBaseCombatStrength() == 0)
 			{
+#ifdef KEK_RANGED_SHOT_KEEPS_TARGET_KIND
+				if(canRangeStrikeAt(iX, iY, true, !(iFlags & MISSION_MODIFIER_COMBAT_TARGET_ONLY)))
+#else
 				if(canRangeStrikeAt(iX, iY))
+#endif
 				{
 					CvUnitCombat::AttackAir(*this, *pDestPlot, (iFlags &  MISSION_MODIFIER_NO_DEFENSIVE_SUPPORT)?CvUnitCombat::ATTACK_OPTION_NO_DEFENSIVE_SUPPORT:CvUnitCombat::ATTACK_OPTION_NONE);
 					bAttack = true;

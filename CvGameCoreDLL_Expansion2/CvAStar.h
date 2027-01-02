@@ -50,6 +50,9 @@ typedef void(*CvAEnd)(const void*, CvAStar*);
 // turn (TURN_TIMER_RULES_DETERMINISTIC), so every client applies the same
 // no-capture restriction instead of reading its own clock.
 #define MISSION_MODIFIER_LATE_IN_TIMED_TURN (0x00010000)
+// Set by the issuing client on a ranged attack aimed at a combat unit
+// (KEK_RANGED_SHOT_KEEPS_TARGET_KIND): do not hit a civilian instead.
+#define MISSION_MODIFIER_COMBAT_TARGET_ONLY (0x00020000)
 
 #define MOVE_MAXIMIZE_EXPLORE				(0x00000080)
 //
