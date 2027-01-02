@@ -93,7 +93,7 @@ function UseTeamBanner( team, iActiveTeam, playerID )
 end
 
 -------------------------------------------------
--- KEK: the end-game full view (the game has a result, and One More Turn after it; not for a killed player while others play on). The DLL reveals every
+-- KEK: the end-game full view (the game is over for this player, and One More Turn after it; not if they loaded the save alone). The DLL reveals every
 -- plot then, so every city banner is shown. Stock otherwise shows a banner only from fog
 -- events: one created in black fog stayed hidden when its plot's event didn't come again.
 -------------------------------------------------

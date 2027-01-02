@@ -192,6 +192,7 @@ protected:
 	static int lGetGameState(lua_State* L);
 	static int lSetGameState(lua_State* L);
 	static int lIsEndGameView(lua_State* L);
+	static int lKekSetLeftGame(lua_State* L);
 
 	static int lGetVotesNeededForDiploVictory(lua_State* L);
 	static int lIsUnitedNationsActive(lua_State* L);

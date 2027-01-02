@@ -11730,6 +11730,17 @@ void CvMPVotingSystem::DoUpdateProposalStatus(int iProposalID)
 	}
 }
 
+// Did this player's own IRR pass?
+bool CvMPVotingSystem::IsIrrPassed(PlayerTypes ePlayerID) const
+{
+	for (ProposalList::const_iterator it = m_vProposals.begin(); it != m_vProposals.end(); ++it)
+	{
+		if (it->eType == PROPOSAL_IRR && it->eStatus == STATUS_PASSED && it->bComplete && it->eProposalSubject == ePlayerID)
+			return true;
+	}
+	return false;
+}
+
 // The one human left in the game once a passed IRR's subject steps aside, or
 // NO_PLAYER. Seats whose own IRR passed earlier count as gone even if they
 // are still seated. GDR's "IRR (1v1)" win reads the same rule.

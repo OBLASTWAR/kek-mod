@@ -201,6 +201,7 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 	Method(GetGameState);
 	Method(SetGameState);
 	Method(IsEndGameView);
+	Method(KekSetLeftGame);
 
 	Method(GetVotesNeededForDiploVictory);
 	Method(IsUnitedNationsActive);
@@ -1313,6 +1314,13 @@ int CvLuaGame::lIsEndGameView(lua_State* L)
 {
 	lua_pushboolean(L, GC.getGame().isRevealAllView(GC.getGame().getActiveTeam()) && !GC.getGame().isDebugMode());
 	return 1;
+}
+//------------------------------------------------------------------------------
+//void KekSetLeftGame(); KEK: the "kicked" popup is up, this machine is out of the network game
+int CvLuaGame::lKekSetLeftGame(lua_State* /*L*/)
+{
+	GC.getGame().KekSetLeftGame();
+	return 0;
 }
 //------------------------------------------------------------------------------
 //int GetVotesNeededForDiploVictory();

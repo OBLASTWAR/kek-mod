@@ -17,6 +17,8 @@ PopupLayouts[ButtonPopupTypes.BUTTONPOPUP_KICKED] = function(popupInfo)
 		
 	SetPopupText(popupText);
 	Events.EndGameShow(EndGameTypes.Loss, -1)
+	-- after a passed IRR the DLL now shows the end-game map
+	Game.KekSetLeftGame()
 		
 	-- Initialize 'OK' button.
 	local OnOK = function()

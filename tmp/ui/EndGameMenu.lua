@@ -300,7 +300,7 @@ Controls.DemographicsButton:RegisterCallback( Mouse.eLClick, OnDemographics );
 
 ----------------------------------------------------------------
 -- KEK: the replay shows the whole map and everybody's graphs, so in network games it comes
--- together with the end-game map (not for a killed player while the others play on).
+-- together with the end-game map (not for someone who loaded the save alone).
 ----------------------------------------------------------------
 function IsReplayAllowed()
 	return not Game.IsNetworkMultiPlayer() or Game.IsEndGameView();

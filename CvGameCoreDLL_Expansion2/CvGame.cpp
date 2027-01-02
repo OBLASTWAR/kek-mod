@@ -110,7 +110,9 @@ CvGame::CvGame() :
 #ifdef REVEAL_MAP_GAME_OVER
 	, m_bReplayHeldBack(false)
 	, m_bEndGameView(false)
-	, m_uiLastOtherHumans(0)
+	, m_bOtherHumanSeen(false)
+	, m_bKekLeftGame(false)
+	, m_bKekLeftGameViewPending(false)
 #endif
 	, m_bArchaeologyTriggered(false)
 	, m_lastTurnAICivsProcessed(-1)
@@ -1175,7 +1177,9 @@ void CvGame::uninit()
 #ifdef REVEAL_MAP_GAME_OVER
 	m_bReplayHeldBack = false;
 	m_bEndGameView = false;
-	m_uiLastOtherHumans = 0;
+	m_bOtherHumanSeen = false;
+	m_bKekLeftGame = false;
+	m_bKekLeftGameViewPending = false;
 #endif
 	m_iTurnSlice = 0;
 	m_iCutoffSlice = 0;
@@ -1669,6 +1673,7 @@ void CvGame::update()
 {
 #ifdef REVEAL_MAP_GAME_OVER
 	updateOtherHumanSeen();
+	updateViewAfterLeaving();
 #endif
 	// Hang watchdog heartbeat (plan/CRASH_REPORTER_PLAN.md Phase 2).
 	KekCrashReporter_Heartbeat();
@@ -6093,7 +6098,7 @@ bool CvGame::isDebugMode() const
 }
 
 //	--------------------------------------------------------------------------------
-// End-game full view: once the game has a result, and through One More Turn after it, this machine
+// End-game full view: once the game is over for this player, and through One More Turn after it, this machine
 // draws the whole map with no fog of war for its own team (units, improvements, roads, borders,
 // city banners), so players can see what everyone was doing. Debug mode still reveals as stock.
 // Display only: it feeds the bDebug view queries (fog drawing, revealed owner/improvement/
@@ -6118,61 +6123,76 @@ bool CvGame::isEndGameView() const
 }
 
 //	--------------------------------------------------------------------------------
-// The view must not help anyone spy on a game that others still play. "Game over" alone is not
-// enough: a killed player's own machine is over while the rest play on, and so is a save someone
-// loads alone and retires from. It takes a result (setWinner, the same on every machine) and
-// other humans in it, see isEndGameViewAllowed.
+// True once nothing this machine does with the view can reach a game that others play: the game has a
+// result, or this machine is out of it. Not for a killed player who is still connected.
+bool CvGame::isEndGameViewSettled()
+{
+	return m_bEndGameView && (m_bKekLeftGame || (getGameState() == GAMESTATE_OVER && getVictory() != NO_VICTORY));
+}
+
+//	--------------------------------------------------------------------------------
+// Someone who loads a save alone could end it there (retire, or pass a scrap, CC or IRR) to see the
+// map of a game that others still play. So the view needs another human connected at some point since
+// this machine started or loaded the game. Everyone who really played gets it, also after an IRR.
 void CvGame::updateOtherHumanSeen()
 {
-	if(!isNetworkMultiPlayer())
+	if(m_bOtherHumanSeen || !isNetworkMultiPlayer())
 		return;
 
-	unsigned int uiOthers = 0;
 	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 	{
 		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
 		if((PlayerTypes)iI != getActivePlayer() && kPlayer.isHuman() && !kPlayer.isObserver() && kPlayer.isConnected())
 		{
-			uiOthers |= 1u << iI;
+			m_bOtherHumanSeen = true;
+			return;
 		}
 	}
-	// nobody else connected (any more): keep who was there last
-	if(uiOthers != 0)
-		m_uiLastOtherHumans = uiOthers;
 }
 
 //	--------------------------------------------------------------------------------
-// A player who left (IRR, disconnect) keeps a copy of the running game, is its host, and could kick
-// everyone there and end it with a scrap. So another human has to be connected when the result comes,
-// or the last ones who were have been eliminated (a won 1v1: the loser is dropped right away).
 bool CvGame::isEndGameViewAllowed()
 {
-	if(!isNetworkMultiPlayer())
-		return false;
-
 	updateOtherHumanSeen();
-	if(m_uiLastOtherHumans == 0)
-		return false;
+	return isNetworkMultiPlayer() && m_bOtherHumanSeen;
+}
 
-	bool bAllEliminated = true;
-	for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+//	--------------------------------------------------------------------------------
+// The "kicked" popup is up: this machine is out of the network game and runs on alone.
+void CvGame::KekSetLeftGame()
+{
+	m_bKekLeftGame = true;
+	m_bKekLeftGameViewPending = true;
+}
+
+//	--------------------------------------------------------------------------------
+// After a passed IRR the host kicks the player. Their game never becomes "over", so nothing else shows
+// them the map. Checked every update: the kick can arrive before the vote's result. A plain kick or a
+// lost connection shows nothing, that player may come back.
+void CvGame::updateViewAfterLeaving()
+{
+	if(!m_bKekLeftGameViewPending)
+		return;
+
+	if(m_bEndGameView || (isEndGameViewAllowed() && GetMPVotingSystem()->IsIrrPassed(getActivePlayer())))
 	{
-		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
-		if((PlayerTypes)iI != getActivePlayer() && kPlayer.isHuman() && !kPlayer.isObserver() && kPlayer.isConnected())
-			return true;
-		if((m_uiLastOtherHumans & (1u << iI)) != 0 && kPlayer.isAlive())
-			bAllEliminated = false;
+		m_bKekLeftGameViewPending = false;
+		m_bEndGameView = true;
+		revealMapAtGameEnd();
 	}
-	return bAllEliminated;
 }
 
 //	--------------------------------------------------------------------------------
 void CvGame::revealMapAtGameEnd()
 {
 	CvMap& kMap = GC.getMap();
-	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	// The real revealed bits are game state: a killed player who is still connected only gets the view
+	if (m_bKekLeftGame || getVictory() != NO_VICTORY)
 	{
-		kMap.setRevealedPlots((TeamTypes)iI, true, true);
+		for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			kMap.setRevealedPlots((TeamTypes)iI, true, true);
+		}
 	}
 	kMap.updateDeferredFog();
 
@@ -7785,8 +7805,18 @@ void CvGame::setGameState(GameStateTypes eNewValue)
 				}
 			}
 
+#ifdef REVEAL_MAP_GAME_OVER
+			m_bEndGameView = m_bEndGameView || isEndGameViewAllowed();
+#endif
 			saveReplay();
 			showEndGameSequence();
+#ifdef REVEAL_MAP_GAME_OVER
+			// With a result setWinner does it
+			if (m_bEndGameView && getVictory() == NO_VICTORY)
+			{
+				revealMapAtGameEnd();
+			}
+#endif
 #ifdef DEV_RECORDING_STATISTICS
 			generateReplayKeys(); // Recreates key tables with up-to-date xml data; may be called just once and then commented out to increase performance
 			exportReplayDatasets();

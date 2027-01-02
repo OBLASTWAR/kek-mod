@@ -1381,6 +1381,7 @@ public:
 	PlayerTypes GetProposalOwner(int iProposalID);
 	PlayerTypes GetProposalSubject(int iProposalID);
 	PlayerTypes GetLastHumanAfterIrr(int iProposalID);
+	bool IsIrrPassed(PlayerTypes ePlayerID) const;
 	bool GetProposalCompletion(int iProposalID);
 	bool GetVoterEligibility(int iProposalID, PlayerTypes ePlayerID);
 	bool GetVoterHasVoted(int iProposalID, PlayerTypes ePlayerID);
